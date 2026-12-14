@@ -5,7 +5,7 @@
 \subsection{Designs}
 \label{sec:designs}
 
-Every design uses the same model, the same tool data and the same output format; only the call structure differs (Figure~\ref{fig:designs}).
+Every design uses the same model, tool data and output format; only the call structure differs (Figure~\ref{fig:designs}; full descriptions in Appendix~\ref{app:design}). The \design{single agent} receives the request and the raw tool data, writes the whole plan in one call, and revises it while its budget allows (up to three rounds), a strong baseline that self-refines to the teams' cap. Three \emph{one-call controls} add, respectively, the sentence that ends each day-by-day call (``Respect every requirement \ldots\ on EVERY day''), a ``Rules for today:'' line under every day (removed before grading), and a sentence saying that the departure day needs a meal (RQ11). In \design{day by day}, a skeleton call writes the frame and a one-line outline per day, and further calls write $k$ days each ($k=3$ by default; $k\in\{1,3,5,7,D\}$ in RQ8), seeing only the request and the skeleton; a variant issues the same calls as turns of one conversation, removing only the context reset (RQ9). The \design{pipeline} runs five specialists in a fixed order (flight, hotel, weather, itinerary, final; on TravelPlanner four tool specialists and a planner); \design{team, day by day} lets its itinerary agent write three days per call; the \design{supervisor hub} has an LLM route work and review the plan. TripMate adds four zero-token check points that compare outputs with the raw tool data; TravelPlanner adds an LLM verifier or a rule guardrail in the same position.
 
 \begin{figure}[t]
 \centering
@@ -14,85 +14,37 @@ Every design uses the same model, the same tool data and the same output format;
 \label{fig:designs}
 \end{figure}
 
-\begin{description}[leftmargin=1.2em, labelindent=0em, itemsep=1pt]
-\item[Single agent, one call.] The agent receives the request and the raw tool data, drafts the whole plan, then reviews and revises it while its token budget allows (TripMate: up to three revisions; TravelPlanner: up to three tool-using review rounds). This is the baseline of both testbeds, and it is a strong one: self-refinement to the same cap as the teams.
-\item[One-call controls.] \design{EVERY-day line} adds to the one-call prompt the sentence that ends each day-by-day call (``Respect every requirement in the request on EVERY day, including food, transport and hotel rules.''). \design{Rules restated} asks the agent to open every day with a line ``Rules for today:'' that restates the requirements; these lines are removed before grading, so they cannot satisfy a check. \design{Departure-day sentence} tells the agent that the last day needs a meal that follows the food rule (RQ11).
-\item[Single agent, day by day.] A first call writes a skeleton: the frame of the plan (summary, flights, hotels, weather, budget) and a one-line outline per day. Further calls write the detailed days, $k$ days per call; each of these calls receives the request and the agent's own skeleton, not the raw tool data and not the days written earlier, and ends with the instruction for those days. We use $k=3$ by default and vary $k\in\{1,3,5,7,D\}$ in RQ8, where $k=D$ means that one call writes all days.
-\item[Day by day in one conversation.] The same calls as before, issued as turns of one conversation, so that the first prompt with the tool data, the skeleton and every earlier day stay in context (RQ9). Each turn repeats the request and the day instruction. Only the context reset is removed.
-\item[Team: sequential pipeline.] Five specialists in a fixed order (flight, hotel, weather, itinerary, final); each reads the request, its slice of the tool data and the outputs of earlier agents. TravelPlanner uses four tool specialists and a planner.
-\item[Team, day by day.] The pipeline with decomposed writing: the itinerary agent writes three days per call and the final agent writes only the frame.
-\item[Team: supervisor hub.] An LLM supervisor routes work among the same specialists and reviews the result.
-\item[Verification.] TripMate adds four zero-token check points that compare an agent's output with the raw tool data (Section~\ref{sec:verification}). TravelPlanner adds either an LLM verifier that re-queries each specialist's findings or a rule guardrail in the same position.
-\end{description}
-
 \subsection{The equal-compute rule}
 \label{sec:compute}
 
-Let $T_d(x)$ be all tokens (prompt, completion and hidden reasoning) that design $d$ spends on request $x$. On TravelPlanner every design runs under one cap, $T_d(x)\le B=250$k, checked before each call, with 20k tokens reserved to finalize. On TripMate the single agent and the hub are capped at $1.25\,\bar T_{\mathrm{pipe}}(x)$, the pipeline's mean tokens on the same trip and model; optional steps (revisions, review rounds) run only if they fit. For the long trips the reference is the Claude Haiku pipeline on the same trip.
-
-The cap binds optional steps only. The calls of a day-by-day design are mandatory, so such a design can exceed the rule, and we report where it does (Table~\ref{tab:tokens}). With three days per call the generalist is \num{tr_single_dbd} times the pipeline on average and \num{ob_single_dbd} runs exceed $1.25\times$; with five or seven days per call, or all days in one call, no run exceeds it; with one day per call, and in the one-conversation arm, every run does. We therefore treat the 1-day and one-conversation arms as mechanism probes and base cost claims on the arms that stay inside the rule. Tokens, calls and dollars are reported for every arm.
-
-\begin{table}[t]
-\centering\small
-\setlength{\tabcolsep}{4.5pt}
-\caption{\textbf{Compute of the long-trip arms relative to the five-agent pipeline} (Claude Haiku~5.5, trips L01--L12, 36 runs per arm; the pipeline uses \num{pipe6_tok} tokens per plan and the cap of the single-agent arms averages \num{budget6_tok}).}
-\label{tab:tokens}
-\begin{tabular}{@{}lccccccccc@{}}
-\toprule
- & One & + EVERY- & + rules & \multicolumn{5}{c}{Skeleton, then days per call} & One con- \\
-\cmidrule(lr){5-9}
- & call & day line & restated & all & 7 & 5 & 3 & 1 & versation \\
-\midrule
-Tokens $/$ pipeline tokens & \num{tr_single} & \num{tr_single_emph} & \num{tr_single_restate} & \num{tr_single_kall} & \num{tr_single_k7} & \num{tr_single_k5} & \num{tr_single_dbd} & \num{tr_single_k1} & \num{tr_single_conv} \\
-Runs above $1.25\times$ (of 36) & \num{obn_single} & \num{obn_single_emph} & \num{obn_single_restate} & \num{obn_single_kall} & \num{obn_single_k7} & \num{obn_single_k5} & \num{obn_single_dbd} & \num{obn_single_k1} & \num{obn_single_conv} \\
-\bottomrule
-\end{tabular}
-\end{table}
+Let $T_d(x)$ be all tokens (prompt, completion and hidden reasoning) that design $d$ spends on request $x$. On TravelPlanner every design runs under one cap, $T_d(x)\le B=250$k, checked before each call, with 20k tokens reserved to finalize. On TripMate the single agent and the hub are capped at $1.25\,\bar T_{\mathrm{pipe}}(x)$, the pipeline's mean tokens on the same trip and model; optional steps run only if they fit. The calls of a day-by-day design are mandatory, so it can exceed the rule: with three days per call the generalist uses \num{tr_single_dbd} times the pipeline's tokens, with five or more days per call no run exceeds $1.25\times$, and the 1-day and one-conversation arms always do (Table~\ref{tab:tokens}). Those two arms are mechanism probes; cost claims rest on the arms inside the rule.
 
 \subsection{Testbeds}
 \label{sec:testbeds}
 
-\paragraph{TripMate.} TripMate is a five-agent travel planner (LangGraph) built for this study. A request states origin, destinations, dates, a budget and up to three further requirements. The benchmark has 15 trips in three tiers: easy (2--3 days, one city), medium (4--5 days, two cities, a hotel rule) and hard (7--9 days, three cities, a hotel rule, a transport rule and a daily food rule such as ``vegetarian food every day''); 12 held-out trips written before RQ5; and 24 long trips (10--14 days, three or four cities, three requirements each), 12 written before RQ6 and 12 before its replication. All requests come from one template and are parsed into checks by one parser (Table~\ref{tab:tasks} lists the long trips). Hotel (Tavily) and weather (OpenWeather) results were fetched once and frozen, so every design sees identical data. AviationStack's free plan returned no airport or airline data, so every design received the same notice and flight details are the models' own estimates. Models: Llama~3.3~70B and Llama~3.1~8B through OpenRouter (temperature 0.3), Claude Haiku~5.5 and Claude Sonnet~5.5 through the Anthropic API (which accepts no sampling parameters for these models; extended thinking is off for Haiku, and Sonnet runs with the minimal setting the API accepts). Haiku writes longer answers than Llama and hit the per-agent output caps that had been tuned for Llama; from that point on we ran Claude with every cap multiplied by three (marked \dag\ where both variants are shown).
+\paragraph{TripMate.} A five-agent planner (LangGraph) built for this study, with 15 benchmark trips in three tiers (easy: 2--3 days, one city; medium: 4--5 days, two cities, a hotel rule; hard: 7--9 days, three cities, hotel, transport and daily food rules such as ``vegetarian food every day''), 12 held-out trips and 24 long trips (10--14 days), each set written before its first experiment. Hotel and weather data were fetched once and frozen; the airport service returned no data, so flight details are the models' estimates. Models: Llama~3.3~70B and 3.1~8B (OpenRouter, temperature 0.3), Claude Haiku~5.5 and Sonnet~5.5 (Anthropic API). Claude ran with every per-agent output cap tripled after Haiku hit caps tuned for Llama (\dag).
 
-\paragraph{TravelPlanner.} All 180 validation queries (three difficulty tiers $\times$ three trip lengths) in the tool-use setting, scored by the unmodified official evaluator \citep{xie2024travelplanner}. A plan passes if it meets all eight commonsense constraints and every applicable hard constraint. Claude Haiku~5.5 and Sonnet~5.5 each ran every query in every design (1,440 episodes), with adaptive thinking counted inside the cap. The validation set has been public since 2024, so absolute pass rates may be inflated by contamination; the paired comparison of designs on one model is less exposed to it, and the TripMate trips were written for this study.
-
-\begin{figure}[t]
-\centering
-\input{figs/arch}
-\caption{\textbf{Experimental architecture.} Inputs are frozen before a run. The model client counts every token and enforces caps before each call. Every plan is saved with its usage record, graded (four TripMate graders, the official TravelPlanner evaluator and, on a sample, an LLM judge), and analysed by scripts that also write every table, figure and in-text number of this paper.}
-\label{fig:arch}
-\end{figure}
+\paragraph{TravelPlanner.} All 180 validation queries (3 tiers $\times$ 3 trip lengths $\times$ 20) in the tool-use setting, scored by the unmodified official evaluator \citep{xie2024travelplanner}; a plan passes if it meets all eight commonsense and every applicable hard constraint. Haiku and Sonnet ran every query in every design (1,440 episodes), with adaptive thinking counted inside the cap. The set has been public since 2024, so absolute pass rates may be inflated; paired comparisons on one model are less exposed, and the TripMate trips are new.
 
 \subsection{Experiments}
 \label{sec:experiments}
 
-Table~\ref{tab:experiments} lists the experiments in the order they were run. RQ1 and RQ3 are the comparisons at matched compute and the error-propagation study in both testbeds. RQ4 to RQ11 take the team apart inside TripMate; each of them has a dated plan, written before its first run, that states arms, hypotheses, tests, decision rules and a cost cap (Section~\ref{sec:prespec}).
+Table~\ref{tab:experiments} lists the experiments in the order they were run. RQ1 and RQ3 compare designs at matched compute and test error propagation in both testbeds; RQ4 to RQ11 take the team apart inside TripMate, each with a dated plan written before its first run (Section~\ref{sec:prespec}).
 
 \input{tables/tab_experiments}
 
-\subsection{Graders}
+\subsection{Graders and day-level measurement}
 \label{sec:graders}
-
-A TripMate plan is \emph{valid} if every check derived from the request passes: the number of days, every city, a stated total within budget, hotels that are named and present in the search results, every required feature mentioned, and every daily rule present in every day. We report four graders.
-\emph{Reported}: the grader fixed before the experiments; it is the primary measure throughout.
-\emph{Strict}: a day section ends at the next non-day heading and must contain text. A validity audit (Section~\ref{sec:validity}) had shown that the reported grader counts the budget and advice sections after the last day as part of that day, so that a last day without the daily rule can go unnoticed.
-\emph{Structural}: the strict grader with the day count taken only from the day headings, which must be exactly Day~1 to Day~$D$; it ignores day numbers mentioned in prose.
-\emph{Departure exempt}: the strict grader, except that the last day need not state the daily rule. On the long trips this variant agrees with the reported grader on \num{agree_g0_g3_long}\% of plans (\num{agree_g0_g3_long_n}), which characterizes what the reported grader measures there.
-The three variants were added after data had been seen and serve as sensitivity analyses. An independent LLM judge (Claude Sonnet~5.5) rated each requirement on a stratified sample of 200 plans.
-
-\subsection{Day-level measurement}
 \label{sec:daylevel}
 
-For every plan of a trip with a daily food rule (the hard and the long trips) we split the plan into day sections with the strict splitter and record, for each day, whether its text states the rule (the word ``vegetarian'', ``vegan'', ``halal'' or ``gluten-free'' of the request). This gives \num{n_dayplans} plans and \num{n_days} day observations. We distinguish the last day, Day~$D$, from the \emph{ordinary} days 1 to $D-1$. For days that miss the rule we also record whether the day names any meal, using a fixed list of meal words (Appendix~\ref{app:anatomy}). These analyses were not planned in advance and are exploratory; RQ8, RQ9 and RQ11 were then designed to test what they suggested.
+A TripMate plan is \emph{valid} if every check derived from the request passes: the number of days, every city, a stated total within budget, hotels present in the search results, every required feature, and every daily rule in every day. The \emph{reported} grader was fixed before the experiments and is primary throughout. Three stricter variants, added after an audit, serve as sensitivity analyses: \emph{strict} ends a day at the next non-day heading and requires text in it; \emph{structural} also takes the day count from the headings only; \emph{departure exempt} does not require the rule on the last day (details in Appendix~\ref{app:design}). An LLM judge (Claude Sonnet~5.5) rated each requirement on 200 stratified plans. For the day-level analysis we split every plan of a trip with a daily food rule into days with the strict splitter and record whether each day states the rule (\num{n_dayplans} plans, \num{n_days} days), separating the last day from the \emph{ordinary} days; this analysis was exploratory, and RQ8, RQ9 and RQ11 were designed to test what it suggested.
 
 \subsection{Statistics}
 \label{sec:stats}
 
-\paragraph{TravelPlanner.} Fixed before any run: exact McNemar tests of each team against the single agent \citep{mcnemar1947} with Holm correction \citep{holm1979}, Cochran's $Q$ \citep{cochran1950}, Wilson intervals \citep{wilson1927} and BCa bootstrap intervals \citep{efron1987}.
-
-\paragraph{TripMate.} The unit of analysis is the trip: for each trip and arm we average validity over repeats. Contrasts are paired over trips and reported with a percentile bootstrap 95\% interval (10,000 resamples of trips, seed 0) and an exact two-sided sign test; trips whose two means are equal count as ties and are dropped by the sign test. Where two models are pooled the unit is the trip--model pair. A paired sign-flip permutation test on the mean difference (exact up to 16 pairs, 200,000 random flips above) is reported next to the sign test because the sign test ignores the size of differences; it was added post hoc. Holm correction is applied within the families declared in the plans. Per-arm rates carry Wilson intervals, which treat runs as independent and are descriptive. Day-level proportions carry a bootstrap over trips. For the roles effect the plans state an equivalence margin of $\pm15$\pp; we call two arms equivalent only if the whole interval lies inside the margin \citep{lakens2017}. A linear-probability GEE with trip clusters \citep{liang1986} is used as a robustness check, and agreement with the LLM judge is summarized with Cohen's $\kappa$ \citep{cohen1960}.
+On TravelPlanner, fixed before any run: exact McNemar tests of each team against the single agent \citep{mcnemar1947} with Holm correction \citep{holm1979}, Cochran's $Q$ \citep{cochran1950}, Wilson \citep{wilson1927} and BCa intervals \citep{efron1987}. On TripMate the unit is the trip (validity averaged over repeats; the trip--model pair where two models are pooled): paired percentile bootstrap 95\% intervals (10,000 resamples, seed 0), exact sign tests with ties dropped, a post-hoc sign-flip permutation test, and Holm correction within the declared families. The roles effect has an equivalence margin of $\pm15$\pp\ \citep{lakens2017}; GEE models \citep{liang1986} and Cohen's $\kappa$ \citep{cohen1960} serve as robustness checks.
 
 \subsection{Pre-specification, timing and deviations}
 \label{sec:prespec}
 
-Each experiment from RQ4 on was written down before its first run in a plan file kept in the repository (\path{part1_tripmate/docs/bridge_preregistration.md}), with dated amendments. The plans were not deposited in a public registry. Their timing therefore rests on file-system and run-log timestamps of one machine (Figure~\ref{fig:timeline}, Appendix~\ref{app:plan}), and we describe the experiments as \emph{pre-specified}, not pre-registered. Two corrections were made while this manuscript was prepared, and both are recorded in the plan file. First, the headings of the original plan and of three early amendments carried clock times that had been typed from memory and were later than the runs they preceded; file creation times show that the plan preceded the runs, the headings were corrected, and an erratum was appended. Second, an exact comparison of floating-point trip means in the sign-test code had counted four tied trips as differences in one RQ6 test; the corrected result is reported here and changes one $p$-value (Section~\ref{sec:factorial}). Appendix~\ref{app:plan} lists every hypothesis with its outcome and every deviation, including analyses added after data had been seen.
+Each experiment from RQ4 on was written down before its first run in a plan file in the repository, with dated amendments. The plans were not deposited in a public registry, so their timing rests on file-system and run-log timestamps (Figure~\ref{fig:timeline}), and we call them \emph{pre-specified}, not pre-registered. Two errors in our own record were corrected while this manuscript was prepared: clock times in early plan headings had been typed from memory, and a floating-point comparison had miscounted four tied trips in one sign test, which changes one $p$-value (Section~\ref{sec:factorial}). Appendix~\ref{app:plan} lists every hypothesis with its outcome and every deviation.
