@@ -17,8 +17,10 @@
 % lane 3: measurement
 \node[mea] (evid)   at (28,-46)  {\textbf{Saved evidence}\\every plan, token and call count, dollars, truncation flags, timestamps};
 \node[mea] (grade)  at (67,-46)  {\textbf{Graders}\\reported, strict, structural, departure-exempt; official TravelPlanner evaluator; LLM judge on a sample};
-\node[mea] (stats)  at (106,-46) {\textbf{Statistics}\\exact paired tests, Holm, bootstrap over trips, GEE, day-level and Markov analyses};
-\node[mea] (paper)  at (145,-46) {\textbf{Generated artifacts}\\every table, figure and in-text number; the routing policy of the prototype};
+\providecommand{\CourseMode}{0}%
+\ifnum\CourseMode=1 \def\archstats{exact paired tests, Holm, bootstrap over trips, day-level analysis}\def\archart{every table and figure; the routing policy of the prototype}\else \def\archstats{exact paired tests, Holm, bootstrap over trips, GEE, day-level and Markov analyses}\def\archart{every table, figure and in-text number; the routing policy of the prototype}\fi
+\node[mea] (stats)  at (106,-46) {\textbf{Statistics}\\\archstats};
+\node[mea] (paper)  at (145,-46) {\textbf{Generated artifacts}\\\archart};
 % arrows
 \draw[->] (tasks) -- (runner);
 \draw[->] (tools) -- (design);

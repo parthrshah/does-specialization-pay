@@ -1,10 +1,11 @@
 """
 analysis/figures_course.py
 ==========================
-Two compact figures for the 12-page course report (paper/figures/cf_*.pdf). They show the same data as
-Figures 7 and 9 of the extended manuscript, laid out for the narrower NeurIPS page, and add the Claude
-Sonnet factorial and the departure-day control as panels or rows. Reads results/journal/*.csv (written by
-analysis/journal_stats.py); no model calls.
+Figures for the course report (paper/figures/cf_*.pdf), drawn at the width they are printed on the 5.5-inch
+NeurIPS page. cf_factorial, cf_lastday and cf_cost lay out data of the extended manuscript for that page (adding the
+Claude Sonnet factorial and the departure-day control as panels or rows); cf_regimes, cf_bridge, cf_errors,
+cf_chunks and cf_tplength are narrower versions of shared figures. Reads results/journal/*.csv (written by
+analysis/journal_stats.py) and the other result files; no model calls.
 """
 from __future__ import annotations
 
@@ -217,6 +218,7 @@ def fig_narrow():
     F.fig_bridge(width=5.0, name="cf_bridge", titles=("Llama 3.1 8B", "Claude Haiku 5.5", "Haiku, caps ×3†"))
     F.fig_errors(width=4.75, name="cf_errors", titles=("(a) TripMate pipeline", "(b) TravelPlanner, Haiku"))
     FJ.fig_chunks(width=5.45, name="cf_chunks", save_fn=save, compact=True)
+    FJ.fig_part2_days(width=4.9, name="cf_tplength", save_fn=save, legend_ax=1, legend_ncol=2)
 
 
 if __name__ == "__main__":

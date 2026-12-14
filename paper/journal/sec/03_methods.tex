@@ -59,7 +59,7 @@ Runs above $1.25\times$ (of 36) & \num{obn_single} & \num{obn_single_emph} & \nu
 \begin{figure}[t]
 \centering
 \input{figs/arch}
-\caption{\textbf{Experimental architecture.} Inputs are frozen before a run. The model client counts every token and enforces caps before each call. Every plan is saved with its usage record, graded by four graders of increasing strictness, and analysed by scripts that also write every table, figure and in-text number of this paper.}
+\caption{\textbf{Experimental architecture.} Inputs are frozen before a run. The model client counts every token and enforces caps before each call. Every plan is saved with its usage record, graded (four TripMate graders, the official TravelPlanner evaluator and, on a sample, an LLM judge), and analysed by scripts that also write every table, figure and in-text number of this paper.}
 \label{fig:arch}
 \end{figure}
 

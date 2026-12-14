@@ -4,7 +4,7 @@ scripts/make_paper_sources.py
 Write self-contained LaTeX source folders (for Overleaf or a journal submission system), one per paper:
 
     python scripts/make_paper_sources.py OUT_DIR
-        OUT_DIR/course_report/   the 12-page course report (NeurIPS style); main file: main.tex
+        OUT_DIR/course_report/   the course report (NeurIPS style); main file: main.tex
         OUT_DIR/journal/         the extended manuscript (TMLR style); main file: main.tex
 
 Each folder compiles on its own with `latexmk -pdf main.tex`: files that the repository shares between the

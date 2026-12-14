@@ -1,7 +1,7 @@
 """
 scripts/short_bib.py
 ====================
-Write paper/references_short.bib for the 12-page course report: the shared bibliography with author lists
+Write paper/references_short.bib for the course report: the shared bibliography with author lists
 of more than four names cut to the first three plus "and others" (printed as "et al.") and without the
 optional `note` fields (arXiv numbers of published papers, earlier titles). The extended manuscript uses the
 full entries in paper/references.bib.

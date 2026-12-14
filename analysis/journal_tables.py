@@ -638,7 +638,7 @@ def tab_robust():
             L.append(r"\addlinespace")
     L += [r"\bottomrule", r"\end{tabular}", r"\end{table}"]
     w("tab_robustj.tex", L)
-    # compact variant for the 12-page course report: the contrasts its text relies on
+    # compact variant for the course report: the contrasts its text relies on
     C = [r"\begin{table}[t]", r"\centering\footnotesize", r"\setlength{\tabcolsep}{4pt}",
          r"\caption{\textbf{No conclusion changes under four graders.} Points with paired bootstrap 95\% "
          r"intervals over trips (trip--model pairs where two models are pooled). \emph{Reported}: fixed before the "

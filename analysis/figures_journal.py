@@ -479,9 +479,9 @@ def fig_timeline():
 
 
 # ------------------------------------------------------------------ J9: TravelPlanner by trip length
-def fig_part2_days():
+def fig_part2_days(width=6.5, name="jf_part2_days", save_fn=None, legend_ax=1, legend_ncol=1):
     d = rows(P2 / "main" / "summary_by_days.csv")
-    fig, axes = plt.subplots(1, 2, figsize=(6.5, 2.0), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(width, 2.0), sharey=True)
     lab = {"single": "Single + self-refine", "sequential": "Sequential team", "supervisor": "Supervisor hub",
            "supervisor_verify": "Hub + LLM verifier"}
     col = {"single": C["single"], "sequential": C["team"], "supervisor": C["hub"], "supervisor_verify": C["verify"]}
@@ -503,9 +503,10 @@ def fig_part2_days():
         ax.set_ylim(40, 102)
         grid(ax)
     axes[0].set_ylabel("Final pass rate (%)")
-    axes[1].legend(loc="lower left", fontsize=6.3)
+    extra = {"ncol": legend_ncol, "columnspacing": 0.8, "handlelength": 1.6} if legend_ncol > 1 else {}
+    axes[legend_ax].legend(loc="lower left", fontsize=6.3, **extra)
     fig.tight_layout(w_pad=0.8)
-    save(fig, "jf_part2_days")
+    (save_fn or save)(fig, name)
 
 
 if __name__ == "__main__":
