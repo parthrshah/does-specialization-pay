@@ -3,16 +3,18 @@ experiments/config.py
 =====================
 All experiment settings in one place. Change numbers here, not in the code.
 
-RUN MATRIX (255 runs in total)
-------------------------------
+RUN MATRIX OF THE ORIGINAL LLAMA STUDY (300 runs; --models llama70b,llama8b --only rq1,rq2,rq3)
+------------------------------------------------------------------------------------------
 Model llama70b (meta-llama/llama-3.3-70b-instruct):
   RQ1  15 tasks x 3 conditions (pipeline, single, hub) x 2 repeats   =  90
   RQ2   5 hard tasks x hub with 1/2/3 review rounds x 2 repeats      =  30
   RQ3  15 tasks x pipeline x verification off/on x 2 repeats         =  60
 Model llama8b (meta-llama/llama-3.1-8b-instruct):
-  RQ1  15 tasks x 3 conditions x 1 repeat                            =  45
+  RQ1  15 tasks x 3 conditions x 2 repeats (repeat 2 added Dec 14)   =  90
   RQ3  15 tasks x pipeline x verification off/on x 1 repeat          =  30
-                                                             TOTAL   = 255
+                                                             TOTAL   = 300
+The later experiments (RQ1L, RQ3L, RQ3v2, RQ4-RQ11, Claude models) are defined further down and in
+docs/bridge_preregistration.md.
 
 PHASES (the runner does them in this order)
 -------------------------------------------

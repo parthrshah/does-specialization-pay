@@ -3,7 +3,7 @@
 `policy.json` is generated from the experiment results by `analysis/make_policy.py`. For each model
 and difficulty tier it records how often each equal-compute design produced a valid plan, and
 which design to use. The router never guesses: a model without TripMate evidence falls back to the
-design that won the controlled Part 2 study (single agent), and says so.
+design that led the controlled Part 2 study (single agent), and says so.
 """
 from __future__ import annotations
 
@@ -56,7 +56,7 @@ class Router:
         mp = self.model_policy(model_key)
         if not mp:
             return Decision("single", True, self.policy.get("fallback_rationale", "No TripMate evidence for "
-                            "this model: using the single agent, which won the controlled Part 2 study."), rows)
+                            "this model: using the single agent, which led every team in the controlled Part 2 study."), rows)
         design = mp["recommended"][tier]
         # the decision rule pools medium and hard trips (see analysis/make_policy.py); quote what it used
         tiers = ("medium", "hard") if tier in ("medium", "hard") else ("easy",)

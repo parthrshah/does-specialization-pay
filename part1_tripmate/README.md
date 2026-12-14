@@ -8,7 +8,7 @@ TripMate is also the testbed for our research question:
 
 The repository contains both the **web app** and the **experiment harness** that compares three agent architectures under the same token budget.
 
-**Team 46** · Mayura Zadane, Parth R. Shah, Ashish Jaiswal · Khoury College of Computer Sciences, Northeastern University · supervised by Prof. Ryan Rad · December 2026
+**Team 46** · Parth R. Shah, Mayura Zadane, Ashish Jaiswal · Khoury College of Computer Sciences, Northeastern University · supervised by Prof. Ryan Rad · December 2026
 
 ---
 
@@ -126,7 +126,7 @@ flowchart LR
 ```mermaid
 flowchart LR
     T["tasks.json<br/>15 trips<br/>easy · medium · hard"] --> C["cache_tools.py<br/>fetch tool data once"]
-    C --> R["run_experiments.py<br/>255 runs, 5 in parallel"]
+    C --> R["run_experiments.py<br/>300 runs (RQ1–RQ3), 5 in parallel"]
     R --> CSV[("results.csv<br/>+ plans/*.md")]
     CSV --> RG["regrade.py<br/>re-grade saved plans"]
     RG --> A["analyze.py<br/>tables + charts"]
@@ -137,26 +137,24 @@ flowchart LR
 
 ## Results (Part 1)
 
-Part 1 ran **255 runs** on TripMate (December 6–7, 2026) with **Llama 3.3 70B** and **Llama 3.1 8B** through OpenRouter, for a total cost of **$0.35**. Numbers below use the corrected grades from `regrade.py` (see [Known limitations](#known-limitations)).
+The original Part 1 study ran **300 runs** on TripMate (RQ1–RQ3, 15 trips) with **Llama 3.3 70B** and **Llama 3.1 8B** through OpenRouter, for a total cost of **$0.36**. Numbers below use the corrected grades from `regrade.py` (see [Known limitations](#known-limitations)) and match the final report ([`paper/main.pdf`](../paper/main.pdf)), which adds Claude models, long trips and the follow-up experiments.
 
 | Question | Finding |
 | --- | --- |
-| **RQ1: complexity** | All designs passed every easy trip. On medium and hard trips the pipeline beat the single agent on 9 trip-model pairs and lost on none (sign test p = 0.004). |
-| **RQ2: structure** | More supervisor review rounds added 32–61% more tokens with no gain in plan quality. |
-| **RQ3: error spread** | Without verification, a planted fake fact reached the final plan in 20% (70B) and 67% (8B) of runs. With the four checkpoints on: 0 of 45. |
+| **RQ1: complexity** | Easy trips: 59 of 60 runs valid across the three designs. Over all 15 trips, pooling both Llama models, the pipeline leads the single agent by +25.0 points (95% CI +10 to +40; 10 trip-model pairs better, 1 worse; sign test p = 0.012) and the hub by +21.7 points (p = 0.021). |
+| **RQ2: structure** | One, two or three supervisor review rounds (70B, 5 hard trips × 2 repeats): 7, 8 and 6 valid plans of 10. Extra rounds cost 22–23% more tokens with no measurable gain. |
+| **RQ3: error spread** | Without verification, a planted fake fact reached the final plan in 20% (70B, 6 of 30) and 67% (8B, 10 of 15) of pipeline runs. With the four checkpoints on: 0 of 45. |
 
-**Valid plans (every rule met), RQ1:**
+**Valid plans (every rule met), RQ1, 15 trips × 2 repeats:**
 
 | Model | Single agent | Pipeline | Supervisor hub |
 | --- | --- | --- | --- |
 | Llama 3.3 70B | 77% | 97% | 97% |
-| Llama 3.1 8B | 67% | 100% | 87% |
+| Llama 3.1 8B | 67% | 97% | 90% |
 
-The single agent's main failure was dropping "every day" diet rules (vegetarian, vegan, halal, gluten-free) on long trips, in 60% of its hard-trip runs.
+The single agent's main failure was dropping "every day" diet rules (vegetarian, vegan, halal, gluten-free) on long trips: 11 of its 20 hard-trip runs.
 
-**Compared with Part 2** (TravelPlanner benchmark, Claude Haiku and Sonnet, 250,000 tokens per query), the result flips: there the single agent passed the most plans. Our reading is that **whether specialization pays depends on the setting**: with a small budget and smaller models, splitting the work helped; with a large budget and stronger models, one agent that checks its own work did better. Rule-based verification helped in both.
-
-These are pilot-study results: 15 trips with 1–2 repeats each.
+**Compared with Part 2** (TravelPlanner benchmark, Claude Haiku and Sonnet, 250,000 tokens per query), the result flips: there the single agent passed the most plans. The follow-up experiments in the report trace the TripMate gain to **decomposition, not specialization**: the same single agent, writing its plan three days per call at the same budget, reaches 90% valid plans on medium and hard trips with Llama 3.1 8B (55% in one call), within 5 points of the pipeline. Rule-based verification helped in both settings, provided the checks fail closed.
 
 ---
 
@@ -194,7 +192,7 @@ These are pilot-study results: 15 trips with 1–2 repeats each.
 │   └── json_utils.py             # Safe JSON parsing and text matching
 ├── experiments/
 │   ├── tasks.json                # 15 trip requests with their rules
-│   ├── config.py                 # Models, repeats, budget, the 255-run plan
+│   ├── config.py                 # Models, repeats, budget, run plans
 │   ├── cache_tools.py            # Fetch tool data once
 │   ├── run_experiments.py        # Run every experiment, one CSV row per run
 │   └── analyze.py                # Summary tables and charts
@@ -281,14 +279,14 @@ Run every command from the project folder. The experiments do **not** need Postg
 | 1. Free test with a fake model | `python experiments/cache_tools.py --mock`<br/>`python experiments/run_experiments.py --mock --pilot` | 1 min | $0 |
 | 2. Cache real tool data | `python experiments/cache_tools.py` | 3–5 min | free tiers |
 | 3. Real pilot (6 runs) | `python experiments/run_experiments.py --pilot` | 5 min | about $0.01 |
-| 4. Full experiment (255 runs) | `python experiments/run_experiments.py` | 60–90 min | about $0.35 |
+| 4. Original Llama study (300 runs) | `python experiments/run_experiments.py --models llama70b,llama8b --only rq1,rq2,rq3` | about 80 min | about $0.36 |
 | 5. Re-grade saved plans | `python experiments/regrade.py` | seconds | $0 |
 | 6. Tables and charts | `python experiments/analyze.py --regraded` | seconds | $0 |
 
 - **Resuming:** stop with `Ctrl + C` at any time. Running the same command again skips finished runs and retries failed ones.
 - **Spending limit:** the runner stops starting new runs after `MAX_SPEND_USD` ($6 by default, or `--max-spend`).
 - **Fewer parallel runs:** `--workers 3` if you see rate-limit errors.
-- **Partial runs:** `--models llama70b` or `--only rq1,rq3`.
+- **Subsets:** `--models llama70b` or `--only rq1,rq3`. Without `--models` and `--only`, the runner plans every model and experiment in `experiments/config.py`, including the Claude and bridging runs (about $2 in total; see the top-level README).
 
 Outputs go to `experiments/results/`:
 
@@ -297,7 +295,7 @@ Outputs go to `experiments/results/`:
 | `results.csv` | One row per run: tokens, cost, plan quality, verification counts |
 | `results_regraded.csv` | The same rows, graded with the current checker |
 | `plans/*.md` | Every final plan, readable |
-| `analysis/` | `summary.md`, CSV tables and four charts |
+| `analysis_regraded/` | `summary.md`, CSV tables and four charts (`analysis/` without `--regraded`) |
 
 ---
 

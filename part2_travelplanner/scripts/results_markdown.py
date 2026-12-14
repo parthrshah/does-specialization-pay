@@ -233,7 +233,7 @@ def variance_section(d: Path) -> list[str]:
         return [
             "## Run-to-run variance",
             "",
-            "Not run yet: no variance episodes were found in runs/.",
+            "No variance episodes were found in runs/.",
             "",
         ]
     v = pd.read_csv(f)
@@ -273,6 +273,27 @@ def readme_block(d: Path) -> list[str]:
                 f"{pct(r.final_pass)} | ${r.cost_usd_mean:.4f} | {delta} |"
             )
     worst = con.loc[con["fpr_diff"].idxmin()]
+    days = pd.read_csv(d / "main" / "summary_by_days.csv")
+    days = days[(days["fault"] == "none") & (days["cap"] == days["cap"].max())]
+    at3 = days[days["days"] == 3].pivot_table(index="model", columns="condition", values="final_pass")
+    gap3 = 100 * at3.drop(columns="single").sub(at3["single"], axis=0).abs().to_numpy().max()
+    rq3 = ""
+    f3 = d / "rq3" / "propagation.csv"
+    if f3.exists():
+        p = pd.read_csv(f3)
+        p = p[p["model"] == p["model"].iloc[0]].set_index("condition")
+        unchecked = p.loc[[c for c in ("single", "sequential", "supervisor") if c in p.index], "rate"]
+        guard = "supervisor_verify+guardrail"
+        rq3 = (
+            f" In the RQ3 error-injection run ({MODEL.get(p['model'].iloc[0], p['model'].iloc[0])}, "
+            f"{int(p['injected'].max())} queries per condition), one planted wrong entity reached the final plan in "
+            f"{100 * unchecked.min():.0f}–{100 * unchecked.max():.0f}% of runs without a check, "
+            f"{int(p.loc['supervisor_verify', 'propagated'])} of {int(p.loc['supervisor_verify', 'injected'])} "
+            "with the LLM verifier"
+            + (f" and {int(p.loc[guard, 'propagated'])} of {int(p.loc[guard, 'injected'])} with the rule guardrail"
+               if guard in p.index else "")
+            + "; on clean runs the verifier did not raise quality."
+        )
     out += [
         "",
         "**Specialization did not pay.** With the same model, tools and token cap, the single agent with "
@@ -280,10 +301,9 @@ def readme_block(d: Path) -> list[str]:
         f"lowest cost per plan. Every team condition was worse on the mean (largest gap: "
         f"{100 * worst['fpr_diff']:+.1f} points final pass, {LABEL[worst['condition']]}, "
         f"{MODEL.get(worst['model'], worst['model'])}) and cost {cq[cq['condition'] != 'single']['cost_vs_single'].min():.1f}–"
-        f"{cq['cost_vs_single'].max():.1f}× as much. The team penalty sits in longer trips: at 3 days the teams "
-        "are level with the single agent; at 5 and 7 days they fall behind (exploratory). In the partial RQ3 run "
-        "(preliminary), the LLM verifier kept injected wrong entities out of the final plan, but on clean runs "
-        "it did not raise quality.",
+        f"{cq['cost_vs_single'].max():.1f}× as much. The team penalty sits in longer trips: at 3 days every team "
+        f"is within {gap3:.0f} points of the single agent; at 5 and 7 days the teams fall behind (exploratory)."
+        + rq3,
         "",
         "Full tables, tests and caveats: [results/RESULTS.md](results/RESULTS.md). The planning API's routing "
         "policy, derived from these runs, picks the single agent for every tier and trip length.",

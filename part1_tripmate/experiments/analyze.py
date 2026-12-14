@@ -4,11 +4,12 @@ experiments/analyze.py
 Turns results.csv into summary tables and 4 poster-ready charts.
 
 Usage:
-    python experiments/analyze.py            # real results
-    python experiments/analyze.py --pilot    # pilot results
-    python experiments/analyze.py --mock     # mock results (for testing)
+    python experiments/analyze.py              # real results (grades as recorded)
+    python experiments/analyze.py --regraded   # real results, corrected grades (after regrade.py)
+    python experiments/analyze.py --pilot      # pilot results
+    python experiments/analyze.py --mock       # mock results (for testing)
 
-Output (experiments/results/analysis/ or analysis_mock/ ...):
+Output (experiments/results/analysis/, analysis_regraded/, analysis_mock/ ...):
     summary.md                   all tables in one readable file
     rq1_by_tier.csv              plan quality per model / condition / tier
     compute_by_condition.csv     tokens, calls, cost per condition (equal-compute check)
@@ -64,9 +65,12 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--mock", action="store_true")
     parser.add_argument("--pilot", action="store_true")
+    parser.add_argument("--regraded", action="store_true",
+                        help="read results_regraded.csv (corrected grades from regrade.py)")
     args = parser.parse_args()
 
-    name = "results" + ("_mock" if args.mock else "") + ("_pilot" if args.pilot else "")
+    name = ("results" + ("_mock" if args.mock else "") + ("_pilot" if args.pilot else "")
+            + ("_regraded" if args.regraded else ""))
     df = load(config.RESULTS_DIR / f"{name}.csv")
     out = config.RESULTS_DIR / name.replace("results", "analysis")
     out.mkdir(parents=True, exist_ok=True)

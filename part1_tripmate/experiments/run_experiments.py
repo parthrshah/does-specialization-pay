@@ -5,9 +5,10 @@ Runs every experiment automatically and records one CSV row per run.
 
 Usage (from the project folder):
     python experiments/run_experiments.py --mock --pilot   # free test, 6 fake runs
-    python experiments/run_experiments.py --mock           # free test, all 255 fake runs
+    python experiments/run_experiments.py --mock           # free test, every planned run with a fake model
     python experiments/run_experiments.py --pilot          # 6 real runs (~2-4 min, a few cents)
-    python experiments/run_experiments.py                  # all 255 real runs
+    python experiments/run_experiments.py                  # every planned run, all models (about $2)
+    python experiments/run_experiments.py --models llama70b,llama8b --only rq1,rq2,rq3   # original Llama study, 300 runs
 
 Useful options:
     --models llama70b            only one model

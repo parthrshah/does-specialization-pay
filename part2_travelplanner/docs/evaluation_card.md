@@ -6,9 +6,10 @@ following the reporting practice recommended by the PACE audit of multi-agent ev
 
 ## Result in one line
 
-At an equal 250k-token cap, the single agent with self-refinement beat all three team topologies on
-both Claude Haiku 5.5 and Claude Sonnet 5.5 (180 queries each), at the lowest cost per
-plan. Numbers, tests and caveats: `results/RESULTS.md`.
+At an equal 250k-token cap, the single agent with self-refinement had the highest final-pass rate,
+ahead of all three team topologies on both Claude Haiku 5.5 and Claude Sonnet 5.5 (180 queries each;
+5 of the 6 Holm-corrected contrasts significant), at the lowest cost per plan. Numbers, tests and
+caveats: `results/RESULTS.md`.
 
 ## Claim under test
 
@@ -41,8 +42,8 @@ absolute scores but affects every condition on the same model equally.
 
 ## Models and settings
 
-Claude Haiku 5.5 (all 180 queries; RQ3 and anytime runs only partly finished, variance not run)
-and Claude Sonnet 5.5 (all 180 queries, run in a cell-balanced order). Effort `medium`, adaptive thinking,
+Claude Haiku 5.5 (all 180 queries, plus the RQ3 error-injection, separate-cap and run-to-run
+variance runs) and Claude Sonnet 5.5 (all 180 queries, run in a cell-balanced order). Effort `medium`, adaptive thinking,
 no sampling parameters (not accepted by these models), automatic prompt caching.
 
 ## Statistics (fixed before any LLM run)

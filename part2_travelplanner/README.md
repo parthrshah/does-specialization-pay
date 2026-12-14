@@ -33,7 +33,7 @@ repository holds two things:
 | Claude Sonnet 5.5 · 180 | Supervisor hub | 0.970 | 87.2% | $0.1769 | -7.8 pts (0.005) |
 | Claude Sonnet 5.5 · 180 | Supervisor + LLM verify | 0.964 | 86.7% | $0.2581 | -8.3 pts (0.005) |
 
-**Specialization did not pay.** With the same model, tools and token cap, the single agent with self-refinement had the highest constraint satisfaction and final pass rate on both models, at the lowest cost per plan. Every team condition was worse on the mean (largest gap: -13.3 points final pass, Sequential, Claude Sonnet 5.5) and cost 1.5–4.1× as much. The team penalty sits in longer trips: at 3 days the teams are level with the single agent; at 5 and 7 days they fall behind (exploratory). In the partial RQ3 run (preliminary), the LLM verifier kept injected wrong entities out of the final plan, but on clean runs it did not raise quality.
+**Specialization did not pay.** With the same model, tools and token cap, the single agent with self-refinement had the highest constraint satisfaction and final pass rate on both models, at the lowest cost per plan. Every team condition was worse on the mean (largest gap: -13.3 points final pass, Sequential, Claude Sonnet 5.5) and cost 1.5–4.1× as much. The team penalty sits in longer trips: at 3 days every team is within 5 points of the single agent; at 5 and 7 days the teams fall behind (exploratory). In the RQ3 error-injection run (Claude Haiku 5.5, 63 queries per condition), one planted wrong entity reached the final plan in 40–68% of runs without a check, 1 of 63 with the LLM verifier and 0 of 63 with the rule guardrail; on clean runs the verifier did not raise quality.
 
 Full tables, tests and caveats: [results/RESULTS.md](results/RESULTS.md). The planning API's routing policy, derived from these runs, picks the single agent for every tier and trip length.
 <!-- /RESULTS -->
@@ -48,6 +48,10 @@ python -m parity stats             # 180 queries = 3 tiers x 3 trip lengths x 20
 python -m parity greedy            # feasibility oracle: every query is solvable (180/180)
 python -m parity power             # minimum detectable effect for 180 paired queries
 ```
+
+The download fills `data/`. `third_party/travelplanner/database` is a link to `data/database`
+(the official evaluator reads `../database/`), so it resolves once the download has run. Without
+the data, the tests that need it are skipped with that message.
 
 Real runs (Claude): put `ANTHROPIC_API_KEY` in `.env` (a dedicated key with a spend limit), then
 
