@@ -23,7 +23,7 @@
 \node[iso] (iV) at (149,-21.5)  {Planted false facts; rule checks vs.\ an LLM verifier\\(RQ3)};
 % ---- row 3: findings
 \node[fnd, fill=gray!10]   (fR) at (27,-44.5)   {\textbf{No measurable gain.}\\Roles main effect \num{c_pooled_g0_roles} points\\(95\% CI \num{c_pooled_g0_roles_ci})};
-\node[fnd, fill=gray!10]   (fC) at (57.5,-44.5) {\textbf{Not needed for compliance.}\\\num{kp_single_conv_g0}\% valid without a reset, \num{kp_single_dbd_g0}\% with;\\a reset uses \num{kp_tokratio_conv_dbd}$\times$ fewer tokens};
+\node[fnd, fill=gray!10]   (fC) at (57.5,-44.5) {\textbf{Not needed for compliance.}\\\num{kp_single_conv_g0}\% valid without a reset, \num{kp_single_dbd_g0}\% with;\\no reset costs \num{kp_tokratio_conv_dbd}$\times$ the tokens};
 \node[fnd, fill=green!12]  (fD) at (88,-44.5)   {\textbf{The main driver.}\\\num{c_pooled_g0_dec} points (\num{c_pooled_g0_dec_wl} trips);\\\num{kp_share_call_g0}\% of the gain from one separate call for the days};
 \node[fnd, fill=red!7]     (fH) at (118.5,-44.5){\textbf{A cost.}\\Lost fields and inconsistent frames; 1.5--4.1$\times$ the dollars per plan};
 \node[fnd, fill=green!12]  (fV) at (149,-44.5)  {\textbf{Works if fail-closed.}\\Planted facts passed on: \num{ck_closed_llama} and \num{ck_closed_haiku};\\fail-open: \num{ck_open}};

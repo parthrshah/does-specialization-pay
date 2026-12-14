@@ -641,7 +641,8 @@ def tab_robust():
     # compact variant for the 12-page course report: the contrasts its text relies on
     C = [r"\begin{table}[t]", r"\centering\footnotesize", r"\setlength{\tabcolsep}{4pt}",
          r"\caption{\textbf{No conclusion changes under four graders.} Points with paired bootstrap 95\% "
-         r"intervals over trips. \emph{Reported}: fixed before the experiments; \emph{Strict}: a day ends at the next "
+         r"intervals over trips (trip--model pairs where two models are pooled). \emph{Reported}: fixed before the "
+         r"experiments; \emph{Strict}: a day ends at the next "
          r"heading and must have content; \emph{Structural}: day count from the headings; \emph{Departure exempt}: "
          r"the last day need not state the rule. ``Long'': Claude Haiku~5.5, 24 long trips. Sign test: "
          r"$^{*}p<0.05$, $^{**}p<0.01$, $^{***}p<0.001$.}",
