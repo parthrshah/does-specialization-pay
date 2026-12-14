@@ -171,7 +171,7 @@ Runs & \num{n_part1} & 2,439 episodes \\
 \subsection{Experiments and statistics}
 \label{sec:experiments}
 Table~\ref{tab:experiments} answers the question in three steps: whether a team wins at equal compute (RQ1), which ingredient explains the result (RQ4--RQ11, one factor at a time inside TripMate) and whether errors spread (RQ3). Each experiment from RQ4 on was written down, with dated amendments, before its first run (\texttt{part1\_tripmate/docs/bridge\_preregistration.md}); the plans are not in a public registry, so we call them \emph{pre-specified}. Two one-call controls remove a confound in our prompts: the day-by-day calls end with ``Respect every requirement \ldots\ on EVERY day'', so \emph{+\,EVERY-day line} adds that sentence to the one-call prompt, and \emph{+\,rules restated} writes ``Rules for today:'' under every day (removed before grading). A post-hoc run raised Haiku's output caps, tuned for Llama, $\times3$ (\dag).
-\textbf{Statistics.} TravelPlanner, fixed before any run: exact McNemar tests against the single agent (Holm), Cochran's $Q$, Wilson and BCa intervals. TripMate: the unit is the trip; exact sign tests and paired bootstrap 95\% CIs (10,000 resamples, seed 0), Holm within each confirmatory family. Settings and seeds: Appendix~\ref{app:repro}.
+\textbf{Statistics.} TravelPlanner, fixed before any run: exact McNemar tests against the single agent (Holm), Cochran's $Q$, Wilson and BCa intervals. TripMate: the unit is the trip; exact sign tests and paired bootstrap 95\% CIs (10,000 resamples, seed 0), Holm within each confirmatory family. Settings and seeds: Appendix~\ref{app:repro}; pipeline: Fig.~\ref{fig:arch}.
 
 \textbf{Pivots from the proposal.} The proposal planned one testbed, two models, a supervisor verification step and a live-API case study, with the system's design unchanged. (i) Following instructor feedback, the single agent self-refines up to the team's token cap, and \S\ref{sec:testbeds} states dataset size per tier and scoring. (ii) TravelPlanner with its official evaluator was added, so the verdict does not rest on our grader alone. (iii) The testbeds disagreed, so we added day-by-day arms (a design change) and RQ4--RQ11 to find the cause; review rounds (RQ2) became secondary. (iv) Four models, zero-token rule checks next to the LLM verifier, frozen tool data instead of the case study, and a router prototype.
 
@@ -216,7 +216,7 @@ RQ3 & Does one planted false fact reach the plan? & pipeline, check points off o
 \label{sec:regime}
 \textbf{A single agent leads on TravelPlanner with Claude; a team leads on TripMate with Llama} (Fig.~\ref{fig:regimes}, Table~\ref{tab:main}).
 
-\emph{TravelPlanner.} With Haiku the single agent passes 77.8\% of plans against 65.6--71.1\% for the teams (sequential $-$10.6\pp, $p=0.004$; supervisor\,+\,verifier $-$12.2\pp, $p=0.004$; supervisor $-$6.7\pp, $p=0.088$; Holm). With Sonnet the order holds (95.0\% vs.\ 81.7--87.2\%, all $p\le0.005$). Teams need 12--29 calls per plan against about 6, so their plans cost 1.5--4.1$\times$ as much. The gap widens with trip length (Sonnet sequential team: within 5 points on 3-day, 24 behind on 7-day trips), and a 40k-token budget does not rescue the teams (single 50\% vs.\ 6\% and 0\%; $p<0.001$).
+\emph{TravelPlanner.} With Haiku the single agent passes 77.8\% of plans against 65.6--71.1\% for the teams (sequential $-$10.6\pp, $p=0.004$; supervisor\,+\,verifier $-$12.2\pp, $p=0.004$; supervisor $-$6.7\pp, $p=0.088$; Holm). With Sonnet the order holds (95.0\% vs.\ 81.7--87.2\%, all $p\le0.005$). Teams need 12--29 calls per plan against about 6, so their plans cost 1.5--4.1$\times$ as much (Fig.~\ref{fig:cost}b). The gap widens with trip length (Fig.~\ref{fig:tplength}; Sonnet sequential team: within 5 points on 3-day, 24 behind on 7-day trips), and a 40k-token budget does not rescue the teams (single 50\% vs.\ 6\% and 0\%; $p<0.001$).
 
 \emph{TripMate.} With Llama the order reverses: the pipeline is valid in 96.7\% of runs on both models, the single agent in 66.7\% (8B) and 76.7\% (70B). Pooled, the pipeline leads by $+$25.0\pp\ (95\% CI $+$10 to $+$40; 10 trip--model pairs better, 1 worse; $p=0.012$) and the hub by $+$21.7\pp\ ($p=0.021$), although the single agent used slightly \emph{more} tokens. The gap sits on medium and hard trips.
 \textbf{So what:} neither ``teams win'' nor ``one agent wins'' holds in general. Testbed and model family change together here (TravelPlanner used Claude models only), so \S\ref{sec:mech} separates them inside TripMate: with Claude Haiku the team's edge disappears there too, so the flip tracks the model more than the testbed.
@@ -259,7 +259,7 @@ RQ3 & Does one planted false fact reach the plan? & pipeline, check points off o
 \subsection{One dedicated writing call does the work; a context reset only saves tokens}
 \label{sec:unit}
 \textbf{The active ingredient is a separate call for the days, not small units or a fresh context} (Fig.~\ref{fig:chunks}). After the skeleton, writing \emph{all} days in one further call gives \num{kp_single_kall_g0}\% valid plans at \num{kp_tokratio_kall_single}$\times$ the one-call agent's tokens, \num{kp_share_call_g0}\% of the gain. Three days per call adds \num{kpc_g0_dbd_kall_0}\pp; one day per call stitches worse at \num{kp_tokratio_k1_dbd}$\times$ the tokens. Writing inside one conversation, with nothing reset, gives \num{kp_single_conv_g0}\% vs.\ \num{kp_single_dbd_g0}\% at \num{kp_tokratio_conv_dbd}$\times$ the tokens. Both results replicated on the 12 new trips under criteria fixed in advance. The 3-day arm used \num{tr_single_dbd}$\times$ the pipeline's tokens, just above the rule; arms with five or more days per call stay inside it.
-\textbf{Decomposition is also the cheapest route to a valid plan}: \num{cost_single_kall_pervalid} cents per strict-valid plan for a skeleton plus one writing call vs.\ \num{cost_single_pervalid} cents for one call.
+\textbf{Decomposition is also the cheapest route to a valid plan} (Fig.~\ref{fig:cost}a): \num{cost_single_kall_pervalid} cents per strict-valid plan for a skeleton plus one writing call vs.\ \num{cost_single_pervalid} cents for one call.
 
 \begin{figure}[t]
   \centering
@@ -371,5 +371,26 @@ For builders (Fig.~\ref{fig:decision}): one agent that self-reviews within the b
 \textbf{RQ6b, RQ7--RQ11} (Amendments 6--8): each written before its runs; cost caps respected; the day-level analysis is exploratory.
 \textbf{Day-by-day tokens 1.27$\times$ the pipeline}: above the $1.25\times$ rule; reported next to arms that stay inside it.
 \textbf{Stricter graders, LLM judge}: post-hoc audit; sensitivity analyses only.
+
+\section{Additional figures}
+\label{app:figs}
+\begin{figure}[h]
+\centering
+\resizebox{\linewidth}{!}{\input{journal/figs/arch}}
+\caption{\textbf{How the equal-compute rule is enforced and every result is reproduced.} Inputs are frozen before a run; the model client counts every token and enforces the caps before each call; every plan is saved with its usage record, graded (four TripMate graders, the official TravelPlanner evaluator, an LLM judge on a sample) and analysed by the scripts that also write the tables and figures.}
+\label{fig:arch}
+\end{figure}
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.9\linewidth]{figures/cf_tplength.pdf}
+  \caption{\textbf{On TravelPlanner the single agent's lead grows with trip length.} Final pass rate by trip length with 95\% CIs (60 queries per point; exploratory, not pre-specified).}
+  \label{fig:tplength}
+\end{figure}
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.95\linewidth]{figures/cf_cost.pdf}
+  \caption{\textbf{The most valid designs are also among the cheapest.} (a) TripMate long trips, Claude Haiku~5.5: dedicated-call designs with five or more days per call are cheaper and more often valid than every one-call design. (b) TravelPlanner: final pass rate (95\% CIs) against cost per plan.}
+  \label{fig:cost}
+\end{figure}
 
 \end{document}
