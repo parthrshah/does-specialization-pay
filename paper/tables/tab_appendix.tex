@@ -1,0 +1,50 @@
+\begin{table}[h]
+\centering\small
+\caption{\textbf{TravelPlanner final pass by trip length} (exploratory, not pre-registered; 60 queries per cell).}
+\label{tab:days}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Model & Design & 3 days & 5 days & 7 days \\
+\midrule
+Haiku 5.5 & Single + self-refine & 80\% & 77\% & 77\% \\
+ & Sequential & 85\% & 60\% & 57\% \\
+ & Supervisor hub & 83\% & 67\% & 63\% \\
+ & Supervisor + verifier & 78\% & 62\% & 57\% \\
+\addlinespace
+Sonnet 5.5 & Single + self-refine & 95\% & 93\% & 97\% \\
+ & Sequential & 90\% & 82\% & 73\% \\
+ & Supervisor hub & 93\% & 87\% & 82\% \\
+ & Supervisor + verifier & 98\% & 87\% & 75\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering\small
+\caption{\textbf{TravelPlanner at separate token caps} (Claude Haiku 5.5, the 36 pilot queries; final pass, mean tokens used).}
+\label{tab:caps}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Design & 40k cap & 80k cap & 160k cap \\
+\midrule
+Single + self-refine & 50\% \,(27k, n=36) & 67\% \,(46k, n=36) & 64\% \,(60k, n=36) \\
+Sequential & 36\% \,(35k, n=36) & 61\% \,(54k, n=36) & 61\% \,(63k, n=36) \\
+Supervisor hub & 6\% \,(36k, n=36) & 58\% \,(63k, n=36) & 75\% \,(84k, n=36) \\
+Supervisor + verifier & 0\% \,(36k, n=36) & 31\% \,(72k, n=36) & 53\% \,(102k, n=36) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering\small
+\caption{\textbf{Run-to-run variance} (Claude Haiku 5.5, 18 queries $\times$ 3 repeats; Claude 5.5 accepts no temperature).}
+\label{tab:variance}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Design & Queries & Same pass/fail in all repeats & Within-query SD of constraint sat. & Token CV \\
+\midrule
+Single + self-refine & 18 & 83\% & 0.035 & 0.15 \\
+Supervisor hub & 18 & 61\% & 0.063 & 0.21 \\
+\bottomrule
+\end{tabular}
+\end{table}

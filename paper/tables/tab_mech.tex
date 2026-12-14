@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3.5pt}
+\caption{\textbf{What closes the gap (TripMate, medium and hard trips).} Valid plans (\%) and mean tokens per run; 10 trips $\times$ 2 repeats per cell (RQ1/RQ4), 12 new trips $\times$ 2 repeats (RQ5, caps $\times3$). Budget arms give the single agent 2.5$\times$ or 5$\times$ the pipeline's tokens (Haiku: 5$\times$ only); day by day keeps the 1.25$\times$ rule. \dag\ post hoc, output caps $\times3$.}
+\label{tab:mech}
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Pipeline} & \multicolumn{2}{c}{Single 1.25$\times$} & \multicolumn{2}{c}{Single 2.5$\times$} & \multicolumn{2}{c}{Single 5$\times$} & \multicolumn{2}{c}{Single, day by day} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}
+Model & valid & tokens & valid & tokens & valid & tokens & valid & tokens & valid & tokens \\
+\midrule
+\multicolumn{11}{@{}l}{\textit{RQ1 + RQ4: the 15 original trips}} \\
+Llama 3.1 8B & 95 & 9.4k & 55 & 9.5k & 45 & 20.5k & 55 & 29.9k & 90 & 7.5k \\
+Claude Haiku 5.5 & 60 & 16.2k & 70 & 18.6k & -- & -- & 70 & 60.2k & 95 & 16.6k \\
+Claude Haiku 5.5\dag & 80 & 17.1k & 90 & 19.1k & -- & -- & -- & -- & 100 & 16.8k \\
+\addlinespace
+\multicolumn{11}{@{}l}{\textit{RQ5: 12 new held-out trips, caps $\times3$}} \\
+Claude Haiku 5.5 & 79 & 17.5k & 79 & 19.3k & -- & -- & -- & -- & 92 & 16.8k \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,11 @@
+# Calibration pilot: natural token spend per condition at a cap that should rarely bind.
+extends: base.yaml
+name: pilot_haiku
+models: ["anthropic:claude-haiku-5-5"]
+per_cell: 4                # 36 queries x 4 conditions = 144 episodes
+sample_seed: 0
+budgets: [{cap: 250000, reserve: 20000}]
+max_spend_usd: 5
+# As run (before the pilot-driven fixes in docs/methodology.md):
+route_max_out: 1024
+concurrency: 24

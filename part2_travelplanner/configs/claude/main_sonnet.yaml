@@ -1,0 +1,9 @@
+# Main sweep, model B: the same 180 queries in a balanced order (round-robin over the 3 x 3
+# cells). The spend cap stops it at the largest balanced, fully paired prefix it can afford.
+extends: base.yaml
+name: main_sonnet
+models: ["anthropic:claude-sonnet-5-5"]
+sample_seed: 0
+budgets: [{cap: 250000, reserve: 20000}]
+concurrency: 8            # bounds the overshoot past the spend cap (in-flight episodes finish)
+max_spend_usd: 113.75

@@ -1,0 +1,19 @@
+{
+ "model": "anthropic:claude-haiku-5-5",
+ "n": 45,
+ "parsed": 45,
+ "accuracy": {
+  "org": 1.0,
+  "dest": 1.0,
+  "days": 1.0,
+  "visiting_city_number": 1.0,
+  "dates": 1.0,
+  "people_number": 1.0,
+  "budget": 1.0,
+  "local_constraint": 1.0,
+  "tier": 1.0,
+  "all": 1.0
+ },
+ "cost_usd": 0.0074,
+ "examples_of_errors": []
+}

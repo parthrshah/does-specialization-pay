@@ -1,0 +1,17 @@
+.env
+*.env
+!.env.example
+.secrets/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+part2_travelplanner/data/*
+!part2_travelplanner/data/.gitkeep
+paper/*.aux
+paper/*.log
+paper/*.blg
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz

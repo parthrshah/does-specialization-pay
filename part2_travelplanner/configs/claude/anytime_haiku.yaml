@@ -1,0 +1,12 @@
+# Validates anytime curves: pilot queries re-run with separate caps around the pilot's natural
+# spend (pooled p25 / p50 / p90 ~ 40k / 80k / 160k). 36 x 4 x 3 = 432 episodes.
+extends: base.yaml
+name: anytime_haiku
+models: ["anthropic:claude-haiku-5-5"]
+per_cell: 4
+sample_seed: 0
+budgets:
+  - {cap: 40000, reserve: 8000}
+  - {cap: 80000, reserve: 12000}
+  - {cap: 160000, reserve: 20000}
+max_spend_usd: 3.9

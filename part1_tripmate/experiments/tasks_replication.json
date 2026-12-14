@@ -1,0 +1,188 @@
+[
+ {
+  "id": "R-M01",
+  "tier": "medium",
+  "request": "Plan a 6-day trip from Chicago to Lisbon and Porto, May 3-8 2027, under $2,200. Hotels must include free breakfast.",
+  "days": 6,
+  "cities": [
+   "Lisbon",
+   "Porto"
+  ],
+  "budget_usd": 2200,
+  "must_mention": [
+   "breakfast"
+  ]
+ },
+ {
+  "id": "R-M02",
+  "tier": "medium",
+  "request": "Plan a 5-day trip from Seoul to Osaka and Kyoto, October 4-8 2027, under $1,900. Hotels must be near a train station.",
+  "days": 5,
+  "cities": [
+   "Osaka",
+   "Kyoto"
+  ],
+  "budget_usd": 1900,
+  "must_mention": [
+   "train station"
+  ]
+ },
+ {
+  "id": "R-M03",
+  "tier": "medium",
+  "request": "Plan a 4-day trip from Delhi to Singapore and Kuala Lumpur, March 12-15 2027, under $1,500. Hotels must have a pool.",
+  "days": 4,
+  "cities": [
+   "Singapore",
+   "Kuala Lumpur"
+  ],
+  "budget_usd": 1500,
+  "must_mention": [
+   "pool"
+  ]
+ },
+ {
+  "id": "R-M04",
+  "tier": "medium",
+  "request": "Plan a 5-day trip from Toronto to Madrid and Barcelona, September 20-24 2027, under $2,400. Hotels must be 4-star.",
+  "days": 5,
+  "cities": [
+   "Madrid",
+   "Barcelona"
+  ],
+  "budget_usd": 2400,
+  "must_mention": [
+   "4-star"
+  ]
+ },
+ {
+  "id": "R-M05",
+  "tier": "medium",
+  "request": "Plan a 6-day trip from Sydney to Bangkok and Chiang Mai, February 1-6 2027, under $1,800. Hotels must offer a family room.",
+  "days": 6,
+  "cities": [
+   "Bangkok",
+   "Chiang Mai"
+  ],
+  "budget_usd": 1800,
+  "must_mention": [
+   "family room"
+  ]
+ },
+ {
+  "id": "R-M06",
+  "tier": "medium",
+  "request": "Plan a 4-day trip from Doha to Abu Dhabi and Dubai, November 5-8 2027, under $1,400. Hotels must be near a metro station.",
+  "days": 4,
+  "cities": [
+   "Abu Dhabi",
+   "Dubai"
+  ],
+  "budget_usd": 1400,
+  "must_mention": [
+   "metro"
+  ]
+ },
+ {
+  "id": "R-H01",
+  "tier": "hard",
+  "request": "Plan an 8-day trip from Chicago to Tokyo, Osaka and Kyoto, April 10-17 2027, under $3,600. Hotels with free breakfast, travel between cities by train, and vegan food every day.",
+  "days": 8,
+  "cities": [
+   "Tokyo",
+   "Osaka",
+   "Kyoto"
+  ],
+  "budget_usd": 3600,
+  "must_mention": [
+   "breakfast",
+   "train",
+   "vegan"
+  ]
+ },
+ {
+  "id": "R-H02",
+  "tier": "hard",
+  "request": "Plan a 9-day trip from London to Lisbon, Porto and Madrid, July 1-9 2027, under $2,800. 4-star hotels only, travel between cities by train, and halal food every day.",
+  "days": 9,
+  "cities": [
+   "Lisbon",
+   "Porto",
+   "Madrid"
+  ],
+  "budget_usd": 2800,
+  "must_mention": [
+   "4-star",
+   "train",
+   "halal"
+  ]
+ },
+ {
+  "id": "R-H03",
+  "tier": "hard",
+  "request": "Plan a 7-day trip from Mumbai to Bangkok, Phuket and Chiang Mai, January 8-14 2027, under $2,000. Hotels with a pool, domestic flights between cities, and gluten-free food every day.",
+  "days": 7,
+  "cities": [
+   "Bangkok",
+   "Phuket",
+   "Chiang Mai"
+  ],
+  "budget_usd": 2000,
+  "must_mention": [
+   "pool",
+   "domestic flight",
+   "gluten-free"
+  ]
+ },
+ {
+  "id": "R-H04",
+  "tier": "hard",
+  "request": "Plan an 8-day trip from Toronto to Rome, Florence and Venice, May 15-22 2027, under $3,300. Hotels near a metro station, travel between cities by train, and vegetarian food every day.",
+  "days": 8,
+  "cities": [
+   "Rome",
+   "Florence",
+   "Venice"
+  ],
+  "budget_usd": 3300,
+  "must_mention": [
+   "metro",
+   "train",
+   "vegetarian"
+  ]
+ },
+ {
+  "id": "R-H05",
+  "tier": "hard",
+  "request": "Plan a 9-day trip from Dubai to Singapore, Kuala Lumpur and Bali, August 2-10 2027, under $2,700. Hotels with free breakfast, budget flights between cities, and halal food every day.",
+  "days": 9,
+  "cities": [
+   "Singapore",
+   "Kuala Lumpur",
+   "Bali"
+  ],
+  "budget_usd": 2700,
+  "must_mention": [
+   "breakfast",
+   "flight",
+   "halal"
+  ]
+ },
+ {
+  "id": "R-H06",
+  "tier": "hard",
+  "request": "Plan a 7-day trip from Boston to Barcelona, Madrid and Lisbon, October 11-17 2027, under $2,900. Hotels with a family room, travel between cities by train, and vegan food every day.",
+  "days": 7,
+  "cities": [
+   "Barcelona",
+   "Madrid",
+   "Lisbon"
+  ],
+  "budget_usd": 2900,
+  "must_mention": [
+   "family room",
+   "train",
+   "vegan"
+  ]
+ }
+]

@@ -1,0 +1,19 @@
+# Validates the anytime curves. A snapshot taken at b tokens inside a cap-48k run is
+# not the same experiment as a run whose cap IS b (the agent cannot plan for a
+# smaller budget). Re-run the pilot queries with separate caps and compare each
+# condition's final score with its snapshot score at the same b (paired by query).
+# 36 queries x 4 conditions x 3 caps = 432 episodes. Re-set caps from the pilot.
+name: anytime_check
+models: ["TBD:model-a"]
+conditions: [single, sequential, supervisor, supervisor_verify]
+split: validation
+per_cell: 4
+sample_seed: 0                    # same 36 queries as the pilot
+budgets:
+  - {cap: 12000, reserve: 4000}
+  - {cap: 24000, reserve: 6000}
+  - {cap: 48000, reserve: 6000}
+refine_rounds: 3
+verify: llm
+faults: [{mode: none, target: random}]
+concurrency: 6

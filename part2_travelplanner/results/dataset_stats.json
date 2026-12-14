@@ -1,0 +1,45 @@
+{
+ "n": 180,
+ "cells": {
+  "easy-3d": 20,
+  "easy-5d": 20,
+  "easy-7d": 20,
+  "medium-3d": 20,
+  "medium-5d": 20,
+  "medium-7d": 20,
+  "hard-3d": 20,
+  "hard-5d": 20,
+  "hard-7d": 20
+ },
+ "hard_constraints_per_query_by_level": {
+  "easy": 1.0,
+  "medium": 2.0,
+  "hard": 4.0
+ },
+ "local_constraints": {
+  "hard:cuisine": 26,
+  "hard:house rule": 57,
+  "hard:room type": 46,
+  "hard:transportation": 51,
+  "medium:cuisine": 22,
+  "medium:house rule": 20,
+  "medium:room type": 18
+ },
+ "people": {
+  "1": 60,
+  "4": 11,
+  "2": 70,
+  "7": 7,
+  "8": 6,
+  "5": 7,
+  "3": 16,
+  "6": 3
+ },
+ "budget_usd": {
+  "min": 900,
+  "median": 4100,
+  "max": 23800
+ },
+ "applicable_hard_checks": 420,
+ "commonsense_checks": 1440
+}

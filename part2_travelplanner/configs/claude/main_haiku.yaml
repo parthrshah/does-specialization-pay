@@ -1,0 +1,8 @@
+# Main sweep, model A: all 180 validation queries x 4 conditions = 720 episodes.
+# Cap B_high = 250k (>= the 90th percentile of every condition's natural spend in the pilot).
+extends: base.yaml
+name: main_haiku
+models: ["anthropic:claude-haiku-5-5"]
+sample_seed: 0
+budgets: [{cap: 250000, reserve: 20000}]
+max_spend_usd: 15

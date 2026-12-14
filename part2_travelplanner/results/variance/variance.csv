@@ -1,0 +1,3 @@
+model,condition,queries,final_pass_agreement,micro_within_sd_mean,token_cv_mean
+anthropic:claude-haiku-5-5,single,18,0.8333333333333334,0.03521854749318179,0.14987825152959483
+anthropic:claude-haiku-5-5,supervisor,18,0.6111111111111112,0.06339067806277514,0.20795178737333875

@@ -1,0 +1,7 @@
+pytest==9.1.1
+pytest-asyncio==1.5.0
+ruff==0.16.9
+# optional extras
+langchain-groq==1.2.1        # other providers (Groq)
+langchain-openai==1.8.5
+langwatch-scenario==1.7.1    # tests/scenario (simulated-user smoke tests; need API keys)

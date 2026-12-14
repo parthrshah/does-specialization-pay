@@ -1,0 +1,39 @@
+{
+ "model": "anthropic:claude-haiku-5-5",
+ "n": 180,
+ "parsed": 180,
+ "accuracy": {
+  "org": 1.0,
+  "dest": 1.0,
+  "days": 1.0,
+  "visiting_city_number": 1.0,
+  "dates": 1.0,
+  "people_number": 1.0,
+  "budget": 1.0,
+  "local_constraint": 0.9944,
+  "tier": 1.0,
+  "all": 0.9944
+ },
+ "cost_usd": 0.029,
+ "examples_of_errors": [
+  {
+   "idx": 163,
+   "diff": {
+    "local_constraint": [
+     {
+      "house rule": "visitors",
+      "cuisine": null,
+      "room type": "private room",
+      "transportation": "no flight"
+     },
+     {
+      "house rule": "visitors",
+      "cuisine": null,
+      "room type": "not shared room",
+      "transportation": "no flight"
+     }
+    ]
+   }
+  }
+ ]
+}

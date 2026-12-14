@@ -1,0 +1,115 @@
+{
+  "airports": "Mock airport list: BOS, DXB, LHR, CDG, NRT, BKK, SIN, FCO, MAD, LIS",
+  "airlines": "Mock airline list: Emirates, Qatar Airways, Lufthansa, JAL, Thai Airways",
+  "hotels": {
+    "Abu Dhabi": "Name: Abu Dhabi Central Hotel in Abu Dhabi | price $90/night | near metro and train station, free breakfast, pool, family room, 4-star\nName: Royal Abu Dhabi Suites in Abu Dhabi | price $130/night | near metro and train station, free breakfast, pool, family room, 4-star\nName: Abu Dhabi Riverside Inn in Abu Dhabi | price $170/night | near metro and train station, free breakfast, pool, family room, 4-star",
+    "Bali": "Name: Bali Central Hotel in Bali | price $90/night | near metro and train station, free breakfast, pool, family room, 4-star\nName: Royal Bali Suites in Bali | price $130/night | near metro and train station, free breakfast, pool, family room, 4-star\nName: Bali Riverside Inn in Bali | price $170/night | near metro and train station, free breakfast, pool, family room, 4-star",
+    "Bangkok": "Name: Bangkok Central Hotel in Bangkok | price $90/night | near metro and train station, free breakfast, pool, family room, 4-star\nName: Royal Bangkok Suites in Bangkok | price $130/night | near metro and train station, free breakfast, pool, family room, 4-star\nName: Bangkok Riverside Inn in Bangkok | price $170/night | near metro and train station, free breakfast, pool, family room, 4-star",
+    "Barcelona": "Name: Barcelona Central Hotel in Barcelona | price $90/night | near metro and train station, free breakfast, pool, family room, 4-star\nName: Royal Barcelona Suites in Barcelona | price $130/night | near metro and train station, free breakfast, pool, family room, 4-star\nName: Barcelona Riverside Inn in Barcelona | price $170/night | near metro and train station, free breakfast, pool, family room, 4-star",
+    "Chiang Mai": "Name: Chiang Mai Central Hotel in Chiang Mai | price $90/night | near metro and train station, free breakfast, pool, family room, 4-star\nName: Royal Chiang Mai Suites in Chiang Mai | price $130/night | near metro and train station, free breakfast, pool, family room, 4-star\nName: Chiang Mai Riverside Inn in Chiang Mai | price $170/night | near metro and train station, free breakfast, pool, family room, 4-star",
+    "Dubai": "Name: Dubai Central Hotel in Dubai | price $90/night | near metro and train station, free breakfast, pool, family room, 4-star\nName: Royal Dubai Suites in Dubai | price $130/night | near metro and train station, free breakfast, pool, family room, 4-star\nName: Dubai Riverside Inn in Dubai | price $170/night | near metro and train station, free breakfast, pool, family room, 4-star",
+    "Florence": "Name: Florence Central Hotel in Florence | price $90/night | near metro and train station, free breakfast, pool, family room, 4-star\nName: Royal Florence Suites in Florence | price $130/night | near metro and train station, free breakfast, pool, family room, 4-star\nName: Florence Riverside Inn in Florence | price $170/night | near metro and train station, free breakfast, pool, family room, 4-star",
+    "Kuala Lumpur": "Name: Kuala Lumpur Central Hotel in Kuala Lumpur | price $90/night | near metro and train station, free breakfast, pool, family room, 4-star\nName: Royal Kuala Lumpur Suites in Kuala Lumpur | price $130/night | near metro and train station, free breakfast, pool, family room, 4-star\nName: Kuala Lumpur Riverside Inn in Kuala Lumpur | price $170/night | near metro and train station, free breakfast, pool, family room, 4-star",
+    "Kyoto": "Name: Kyoto Central Hotel in Kyoto | price $90/night | near metro and train station, free breakfast, pool, family room, 4-star\nName: Royal Kyoto Suites in Kyoto | price $130/night | near metro and train station, free breakfast, pool, family room, 4-star\nName: Kyoto Riverside Inn in Kyoto | price $170/night | near metro and train station, free breakfast, pool, family room, 4-star",
+    "Lisbon": "Name: Lisbon Central Hotel in Lisbon | price $90/night | near metro and train station, free breakfast, pool, family room, 4-star\nName: Royal Lisbon Suites in Lisbon | price $130/night | near metro and train station, free breakfast, pool, family room, 4-star\nName: Lisbon Riverside Inn in Lisbon | price $170/night | near metro and train station, free breakfast, pool, family room, 4-star",
+    "Madrid": "Name: Madrid Central Hotel in Madrid | price $90/night | near metro and train station, free breakfast, pool, family room, 4-star\nName: Royal Madrid Suites in Madrid | price $130/night | near metro and train station, free breakfast, pool, family room, 4-star\nName: Madrid Riverside Inn in Madrid | price $170/night | near metro and train station, free breakfast, pool, family room, 4-star",
+    "Miami": "Name: Miami Central Hotel in Miami | price $90/night | near metro and train station, free breakfast, pool, family room, 4-star\nName: Royal Miami Suites in Miami | price $130/night | near metro and train station, free breakfast, pool, family room, 4-star\nName: Miami Riverside Inn in Miami | price $170/night | near metro and train station, free breakfast, pool, family room, 4-star",
+    "Osaka": "Name: Osaka Central Hotel in Osaka | price $90/night | near metro and train station, free breakfast, pool, family room, 4-star\nName: Royal Osaka Suites in Osaka | price $130/night | near metro and train station, free breakfast, pool, family room, 4-star\nName: Osaka Riverside Inn in Osaka | price $170/night | near metro and train station, free breakfast, pool, family room, 4-star",
+    "Paris": "Name: Paris Central Hotel in Paris | price $90/night | near metro and train station, free breakfast, pool, family room, 4-star\nName: Royal Paris Suites in Paris | price $130/night | near metro and train station, free breakfast, pool, family room, 4-star\nName: Paris Riverside Inn in Paris | price $170/night | near metro and train station, free breakfast, pool, family room, 4-star",
+    "Phuket": "Name: Phuket Central Hotel in Phuket | price $90/night | near metro and train station, free breakfast, pool, family room, 4-star\nName: Royal Phuket Suites in Phuket | price $130/night | near metro and train station, free breakfast, pool, family room, 4-star\nName: Phuket Riverside Inn in Phuket | price $170/night | near metro and train station, free breakfast, pool, family room, 4-star",
+    "Porto": "Name: Porto Central Hotel in Porto | price $90/night | near metro and train station, free breakfast, pool, family room, 4-star\nName: Royal Porto Suites in Porto | price $130/night | near metro and train station, free breakfast, pool, family room, 4-star\nName: Porto Riverside Inn in Porto | price $170/night | near metro and train station, free breakfast, pool, family room, 4-star",
+    "Rome": "Name: Rome Central Hotel in Rome | price $90/night | near metro and train station, free breakfast, pool, family room, 4-star\nName: Royal Rome Suites in Rome | price $130/night | near metro and train station, free breakfast, pool, family room, 4-star\nName: Rome Riverside Inn in Rome | price $170/night | near metro and train station, free breakfast, pool, family room, 4-star",
+    "Singapore": "Name: Singapore Central Hotel in Singapore | price $90/night | near metro and train station, free breakfast, pool, family room, 4-star\nName: Royal Singapore Suites in Singapore | price $130/night | near metro and train station, free breakfast, pool, family room, 4-star\nName: Singapore Riverside Inn in Singapore | price $170/night | near metro and train station, free breakfast, pool, family room, 4-star",
+    "Tokyo": "Name: Tokyo Central Hotel in Tokyo | price $90/night | near metro and train station, free breakfast, pool, family room, 4-star\nName: Royal Tokyo Suites in Tokyo | price $130/night | near metro and train station, free breakfast, pool, family room, 4-star\nName: Tokyo Riverside Inn in Tokyo | price $170/night | near metro and train station, free breakfast, pool, family room, 4-star",
+    "Toronto": "Name: Toronto Central Hotel in Toronto | price $90/night | near metro and train station, free breakfast, pool, family room, 4-star\nName: Royal Toronto Suites in Toronto | price $130/night | near metro and train station, free breakfast, pool, family room, 4-star\nName: Toronto Riverside Inn in Toronto | price $170/night | near metro and train station, free breakfast, pool, family room, 4-star",
+    "Venice": "Name: Venice Central Hotel in Venice | price $90/night | near metro and train station, free breakfast, pool, family room, 4-star\nName: Royal Venice Suites in Venice | price $130/night | near metro and train station, free breakfast, pool, family room, 4-star\nName: Venice Riverside Inn in Venice | price $170/night | near metro and train station, free breakfast, pool, family room, 4-star"
+  },
+  "weather": {
+    "Abu Dhabi": {
+      "current": "{\"city\": \"Abu Dhabi\", \"temperature_c\": 29, \"condition\": \"clear sky\"}",
+      "forecast": "{\"city\": \"Abu Dhabi\", \"forecast\": [{\"date\": \"2027-01-01\", \"temperature_c\": 30, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-02\", \"temperature_c\": 31, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-03\", \"temperature_c\": 29, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-04\", \"temperature_c\": 30, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-05\", \"temperature_c\": 31, \"weather\": \"few clouds\"}]}"
+    },
+    "Bali": {
+      "current": "{\"city\": \"Bali\", \"temperature_c\": 29, \"condition\": \"clear sky\"}",
+      "forecast": "{\"city\": \"Bali\", \"forecast\": [{\"date\": \"2027-01-01\", \"temperature_c\": 30, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-02\", \"temperature_c\": 31, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-03\", \"temperature_c\": 29, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-04\", \"temperature_c\": 30, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-05\", \"temperature_c\": 31, \"weather\": \"few clouds\"}]}"
+    },
+    "Bangkok": {
+      "current": "{\"city\": \"Bangkok\", \"temperature_c\": 29, \"condition\": \"clear sky\"}",
+      "forecast": "{\"city\": \"Bangkok\", \"forecast\": [{\"date\": \"2027-01-01\", \"temperature_c\": 30, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-02\", \"temperature_c\": 31, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-03\", \"temperature_c\": 29, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-04\", \"temperature_c\": 30, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-05\", \"temperature_c\": 31, \"weather\": \"few clouds\"}]}"
+    },
+    "Barcelona": {
+      "current": "{\"city\": \"Barcelona\", \"temperature_c\": 29, \"condition\": \"clear sky\"}",
+      "forecast": "{\"city\": \"Barcelona\", \"forecast\": [{\"date\": \"2027-01-01\", \"temperature_c\": 30, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-02\", \"temperature_c\": 31, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-03\", \"temperature_c\": 29, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-04\", \"temperature_c\": 30, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-05\", \"temperature_c\": 31, \"weather\": \"few clouds\"}]}"
+    },
+    "Chiang Mai": {
+      "current": "{\"city\": \"Chiang Mai\", \"temperature_c\": 29, \"condition\": \"clear sky\"}",
+      "forecast": "{\"city\": \"Chiang Mai\", \"forecast\": [{\"date\": \"2027-01-01\", \"temperature_c\": 30, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-02\", \"temperature_c\": 31, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-03\", \"temperature_c\": 29, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-04\", \"temperature_c\": 30, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-05\", \"temperature_c\": 31, \"weather\": \"few clouds\"}]}"
+    },
+    "Dubai": {
+      "current": "{\"city\": \"Dubai\", \"temperature_c\": 29, \"condition\": \"clear sky\"}",
+      "forecast": "{\"city\": \"Dubai\", \"forecast\": [{\"date\": \"2027-01-01\", \"temperature_c\": 30, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-02\", \"temperature_c\": 31, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-03\", \"temperature_c\": 29, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-04\", \"temperature_c\": 30, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-05\", \"temperature_c\": 31, \"weather\": \"few clouds\"}]}"
+    },
+    "Florence": {
+      "current": "{\"city\": \"Florence\", \"temperature_c\": 11, \"condition\": \"clear sky\"}",
+      "forecast": "{\"city\": \"Florence\", \"forecast\": [{\"date\": \"2027-01-01\", \"temperature_c\": 12, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-02\", \"temperature_c\": 13, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-03\", \"temperature_c\": 11, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-04\", \"temperature_c\": 12, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-05\", \"temperature_c\": 13, \"weather\": \"few clouds\"}]}"
+    },
+    "Kuala Lumpur": {
+      "current": "{\"city\": \"Kuala Lumpur\", \"temperature_c\": 29, \"condition\": \"clear sky\"}",
+      "forecast": "{\"city\": \"Kuala Lumpur\", \"forecast\": [{\"date\": \"2027-01-01\", \"temperature_c\": 30, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-02\", \"temperature_c\": 31, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-03\", \"temperature_c\": 29, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-04\", \"temperature_c\": 30, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-05\", \"temperature_c\": 31, \"weather\": \"few clouds\"}]}"
+    },
+    "Kyoto": {
+      "current": "{\"city\": \"Kyoto\", \"temperature_c\": 9, \"condition\": \"clear sky\"}",
+      "forecast": "{\"city\": \"Kyoto\", \"forecast\": [{\"date\": \"2027-01-01\", \"temperature_c\": 10, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-02\", \"temperature_c\": 11, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-03\", \"temperature_c\": 9, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-04\", \"temperature_c\": 10, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-05\", \"temperature_c\": 11, \"weather\": \"few clouds\"}]}"
+    },
+    "Lisbon": {
+      "current": "{\"city\": \"Lisbon\", \"temperature_c\": 15, \"condition\": \"clear sky\"}",
+      "forecast": "{\"city\": \"Lisbon\", \"forecast\": [{\"date\": \"2027-01-01\", \"temperature_c\": 16, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-02\", \"temperature_c\": 17, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-03\", \"temperature_c\": 15, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-04\", \"temperature_c\": 16, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-05\", \"temperature_c\": 17, \"weather\": \"few clouds\"}]}"
+    },
+    "Madrid": {
+      "current": "{\"city\": \"Madrid\", \"temperature_c\": 12, \"condition\": \"clear sky\"}",
+      "forecast": "{\"city\": \"Madrid\", \"forecast\": [{\"date\": \"2027-01-01\", \"temperature_c\": 13, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-02\", \"temperature_c\": 14, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-03\", \"temperature_c\": 12, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-04\", \"temperature_c\": 13, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-05\", \"temperature_c\": 14, \"weather\": \"few clouds\"}]}"
+    },
+    "Miami": {
+      "current": "{\"city\": \"Miami\", \"temperature_c\": 29, \"condition\": \"clear sky\"}",
+      "forecast": "{\"city\": \"Miami\", \"forecast\": [{\"date\": \"2027-01-01\", \"temperature_c\": 30, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-02\", \"temperature_c\": 31, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-03\", \"temperature_c\": 29, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-04\", \"temperature_c\": 30, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-05\", \"temperature_c\": 31, \"weather\": \"few clouds\"}]}"
+    },
+    "Osaka": {
+      "current": "{\"city\": \"Osaka\", \"temperature_c\": 11, \"condition\": \"clear sky\"}",
+      "forecast": "{\"city\": \"Osaka\", \"forecast\": [{\"date\": \"2027-01-01\", \"temperature_c\": 12, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-02\", \"temperature_c\": 13, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-03\", \"temperature_c\": 11, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-04\", \"temperature_c\": 12, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-05\", \"temperature_c\": 13, \"weather\": \"few clouds\"}]}"
+    },
+    "Paris": {
+      "current": "{\"city\": \"Paris\", \"temperature_c\": 9, \"condition\": \"clear sky\"}",
+      "forecast": "{\"city\": \"Paris\", \"forecast\": [{\"date\": \"2027-01-01\", \"temperature_c\": 10, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-02\", \"temperature_c\": 11, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-03\", \"temperature_c\": 9, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-04\", \"temperature_c\": 10, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-05\", \"temperature_c\": 11, \"weather\": \"few clouds\"}]}"
+    },
+    "Phuket": {
+      "current": "{\"city\": \"Phuket\", \"temperature_c\": 29, \"condition\": \"clear sky\"}",
+      "forecast": "{\"city\": \"Phuket\", \"forecast\": [{\"date\": \"2027-01-01\", \"temperature_c\": 30, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-02\", \"temperature_c\": 31, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-03\", \"temperature_c\": 29, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-04\", \"temperature_c\": 30, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-05\", \"temperature_c\": 31, \"weather\": \"few clouds\"}]}"
+    },
+    "Porto": {
+      "current": "{\"city\": \"Porto\", \"temperature_c\": 13, \"condition\": \"clear sky\"}",
+      "forecast": "{\"city\": \"Porto\", \"forecast\": [{\"date\": \"2027-01-01\", \"temperature_c\": 14, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-02\", \"temperature_c\": 15, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-03\", \"temperature_c\": 13, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-04\", \"temperature_c\": 14, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-05\", \"temperature_c\": 15, \"weather\": \"few clouds\"}]}"
+    },
+    "Rome": {
+      "current": "{\"city\": \"Rome\", \"temperature_c\": 14, \"condition\": \"clear sky\"}",
+      "forecast": "{\"city\": \"Rome\", \"forecast\": [{\"date\": \"2027-01-01\", \"temperature_c\": 15, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-02\", \"temperature_c\": 16, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-03\", \"temperature_c\": 14, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-04\", \"temperature_c\": 15, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-05\", \"temperature_c\": 16, \"weather\": \"few clouds\"}]}"
+    },
+    "Singapore": {
+      "current": "{\"city\": \"Singapore\", \"temperature_c\": 29, \"condition\": \"clear sky\"}",
+      "forecast": "{\"city\": \"Singapore\", \"forecast\": [{\"date\": \"2027-01-01\", \"temperature_c\": 30, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-02\", \"temperature_c\": 31, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-03\", \"temperature_c\": 29, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-04\", \"temperature_c\": 30, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-05\", \"temperature_c\": 31, \"weather\": \"few clouds\"}]}"
+    },
+    "Tokyo": {
+      "current": "{\"city\": \"Tokyo\", \"temperature_c\": 10, \"condition\": \"clear sky\"}",
+      "forecast": "{\"city\": \"Tokyo\", \"forecast\": [{\"date\": \"2027-01-01\", \"temperature_c\": 11, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-02\", \"temperature_c\": 12, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-03\", \"temperature_c\": 10, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-04\", \"temperature_c\": 11, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-05\", \"temperature_c\": 12, \"weather\": \"few clouds\"}]}"
+    },
+    "Toronto": {
+      "current": "{\"city\": \"Toronto\", \"temperature_c\": 4, \"condition\": \"clear sky\"}",
+      "forecast": "{\"city\": \"Toronto\", \"forecast\": [{\"date\": \"2027-01-01\", \"temperature_c\": 5, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-02\", \"temperature_c\": 6, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-03\", \"temperature_c\": 4, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-04\", \"temperature_c\": 5, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-05\", \"temperature_c\": 6, \"weather\": \"few clouds\"}]}"
+    },
+    "Venice": {
+      "current": "{\"city\": \"Venice\", \"temperature_c\": 8, \"condition\": \"clear sky\"}",
+      "forecast": "{\"city\": \"Venice\", \"forecast\": [{\"date\": \"2027-01-01\", \"temperature_c\": 9, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-02\", \"temperature_c\": 10, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-03\", \"temperature_c\": 8, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-04\", \"temperature_c\": 9, \"weather\": \"few clouds\"}, {\"date\": \"2027-01-05\", \"temperature_c\": 10, \"weather\": \"few clouds\"}]}"
+    }
+  },
+  "mock": true,
+  "created": "2026-12-04 18:23"
+}

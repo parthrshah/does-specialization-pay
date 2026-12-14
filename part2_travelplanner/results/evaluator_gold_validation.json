@@ -1,0 +1,19 @@
+{
+ "what": "Official TravelPlanner constraint checks run through parity.evaluation on the 45 human-annotated training plans",
+ "metrics": {
+  "n": 45,
+  "Delivery Rate": 1.0,
+  "Commonsense Micro": 0.9972222222222222,
+  "Commonsense Macro": 0.9777777777777777,
+  "Hard Micro": 1.0,
+  "Hard Macro": 1.0,
+  "Final Pass Rate": 0.9777777777777777,
+  "Constraint Satisfaction (mean micro)": 0.9981481481481481
+ },
+ "failures": {
+  "42": {
+   "Within Current City": false
+  }
+ },
+ "note": "Gold plan 42 lists San Angelo attractions on a San Antonio day (upstream annotation error)."
+}

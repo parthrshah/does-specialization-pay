@@ -1,0 +1,9 @@
+# RQ3: one canary entity injected per episode; 63 queries (7 per cell) x 4 conditions.
+extends: base.yaml
+name: rq3_haiku
+models: ["anthropic:claude-haiku-5-5"]
+per_cell: 7
+sample_seed: 1
+budgets: [{cap: 250000, reserve: 20000}]
+faults: [{mode: canary, target: random}]
+max_spend_usd: 6

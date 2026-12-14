@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TripMate Router · evidence-routed travel planning</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">✈</div>
+    <div>
+      <h1>TripMate Router</h1>
+      <p>Plans a trip with the agent design that the evidence says works best for your model, then grades the plan.</p>
+    </div>
+  </div>
+  <div class="meta-pills">
+    <span class="pill">Team 46 · CS 6180</span>
+    <span class="pill" id="modePill">checking…</span>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button class="tab active" data-view="plan" role="tab">Plan a trip</button>
+  <button class="tab" data-view="replay" role="tab">Replay recorded runs <span class="muted">(no key needed)</span></button>
+  <button class="tab" data-view="about" role="tab">How it works</button>
+</nav>
+
+<main>
+  <!-- ======================= PLAN ======================= -->
+  <section id="view-plan" class="view active">
+    <div class="grid">
+      <div class="card">
+        <h2>Your request</h2>
+        <textarea id="req" rows="4" maxlength="1500">Plan a 7-day trip from Boston to Lisbon, Porto and Madrid, June 1-7 2027, under $3,000. Hotels near a metro station, travel between cities by train, and vegetarian food every day.</textarea>
+        <div class="examples" id="examples"></div>
+        <div class="controls">
+          <label>Model
+            <select id="model"></select>
+          </label>
+          <label>Design
+            <select id="design">
+              <option value="auto">Auto (evidence-based)</option>
+              <option value="single">Single agent</option>
+              <option value="single_dbd">Single agent, day by day</option>
+              <option value="pipeline">Specialist pipeline</option>
+              <option value="hub">Supervisor hub</option>
+            </select>
+          </label>
+          <label class="toggle"><input type="checkbox" id="verify" checked> Verification checkpoints</label>
+        </div>
+        <div class="actions">
+          <button id="planBtn" class="primary">Plan trip</button>
+          <button id="compareBtn" class="ghost">Compare single vs. pipeline</button>
+        </div>
+        <p class="hint" id="cityHint"></p>
+      </div>
+
+      <div class="card">
+        <h2>What the plan will be graded on</h2>
+        <div id="specView" class="spec"><p class="muted">Type a request…</p></div>
+        <h3>Why this design</h3>
+        <div id="decision" class="decision muted">–</div>
+        <table class="evidence" id="evidence"></table>
+      </div>
+    </div>
+
+    <div id="status" class="status hidden"></div>
+    <div id="results"></div>
+  </section>
+
+  <!-- ======================= REPLAY ======================= -->
+  <section id="view-replay" class="view">
+    <div class="card">
+      <h2>Recorded experiment runs</h2>
+      <p class="muted">Every run in the paper saved its final plan. Pick a benchmark trip and a model to compare the
+        designs' real outputs, grades and compute. Grades use the corrected checker.</p>
+      <div class="controls">
+        <label>Trip <select id="rTask"></select></label>
+        <label>Model <select id="rModel"></select></label>
+      </div>
+      <p id="rRequest" class="request-text"></p>
+      <div id="rRuns" class="runs"></div>
+    </div>
+    <div id="rDetail"></div>
+  </section>
+
+  <!-- ======================= ABOUT ======================= -->
+  <section id="view-about" class="view">
+    <div class="card prose">
+      <h2>How it works</h2>
+      <ol>
+        <li><b>Parse.</b> The request becomes a checklist (days, cities, budget, hotel/transport/food rules) using the
+          same rules as the benchmark grader.</li>
+        <li><b>Route.</b> <code>policy.json</code>, generated from our experiments, says which design produced the most
+          valid plans for this model and difficulty <i>at equal compute</i>.</li>
+        <li><b>Plan.</b> The chosen design runs the same agents, prompts and token-budget rule as the experiments: the
+          single agent and the hub get 1.25&times; the pipeline's tokens.</li>
+        <li><b>Verify.</b> Four zero-token checkpoints compare every hotel and weather claim with the raw tool data and
+          remove what they cannot find. In our runs they stopped every planted error.</li>
+        <li><b>Grade.</b> The plan is checked against the checklist, with tokens, calls, cost and latency reported.</li>
+      </ol>
+      <p>Research question: <i>with compute held equal, when does a team of specialist agents beat a single agent?</i>
+        The answer depends on the regime; see the paper and <code>README.md</code>.</p>
+    </div>
+  </section>
+</main>
+
+<footer>Mayura Zadane · Parth R. Shah · Ashish Jaiswal · Khoury College of Computer Sciences, Northeastern University ·
+  supervised by Prof. Ryan Rad</footer>
+<script src="/static/app.js"></script>
+</body>
+</html>

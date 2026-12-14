@@ -1,0 +1,20 @@
+# Calibration pilot (Day 1). Purpose: measure how many tokens each condition
+# actually uses when the cap does not bind, then fix the budget grid for the
+# main sweep (B_low/B_mid/B_high around the median first-draft cost).
+# Also checks: truncated calls (finish_reason=length), estimate-vs-provider prompt
+# ratio (EST_SAFETY), schema-repair rate. 36 queries x 4 conditions = 144 episodes.
+name: pilot
+models: ["TBD:model-a"]          # pass --model provider:model, e.g. groq:openai/gpt-oss-120b
+conditions: [single, sequential, supervisor, supervisor_verify]
+split: validation
+per_cell: 4                       # 4 per (tier x duration) cell = 36 queries
+sample_seed: 0
+budgets: [{cap: 96000, reserve: 8000}]   # generous: observe, don't bind
+refine_rounds: 3
+verify: llm
+faults: [{mode: none, target: random}]
+concurrency: 4
+rpm: null                         # set to your provider limits
+tpm: null
+# model_kwargs: {"groq:openai/gpt-oss-120b": {reasoning_effort: low}}
+# step_max_out: 2048

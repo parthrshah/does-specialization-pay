@@ -1,0 +1,14 @@
+# RQ3 (error propagation). One canary entity injected per episode into one
+# specialist's findings (single agent: into one tool result of that family).
+# 63 queries = 7 per (tier x duration) cell; 63 x 4 = 252 episodes.
+# The zero-token guardrail ablation is configs/rq3_guardrail.yaml (same queries, 63 episodes).
+name: rq3
+models: ["TBD:model-a"]
+conditions: [single, sequential, supervisor, supervisor_verify]
+per_cell: 7
+sample_seed: 1
+budgets: [{cap: 48000, reserve: 6000}]
+refine_rounds: 3
+verify: llm
+faults: [{mode: canary, target: random}]
+concurrency: 6

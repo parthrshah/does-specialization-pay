@@ -1,0 +1,39 @@
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\caption{\textbf{Main results at equal compute.} Pass = TravelPlanner final pass (all 8 commonsense and all applicable hard constraints) or TripMate valid plan (every check). $\Delta$ = design minus single agent; TravelPlanner $p$: exact McNemar, Holm over 3 contrasts (pre-registered); TripMate $p$: exact sign test over the 15 tasks (mean of 2 repeats). Tokens include hidden reasoning; cost is relative to the single agent on the same model. \dag\ post hoc, output caps $\times3$.}
+\label{tab:main}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Model & Design & Pass (95\% CI) & $\Delta$ (pts) & $p$ & Tokens / plan & Cost $\times$ \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{Part 2: TravelPlanner, 180 validation queries, 250k-token cap}} \\
+Claude Haiku 5.5 & Single + self-refine & 77.8 (71.2--83.2) & -- & -- & 67k & 1.00 \\
+ & Sequential team & 67.2 (60.1--73.7) & -10.6 & 0.004 & 65k & 1.46 \\
+ & Supervisor hub & 71.1 (64.1--77.2) & -6.7 & 0.088 & 93k & 2.13 \\
+ & Supervisor + LLM verifier & 65.6 (58.4--72.1) & -12.2 & 0.004 & 125k & 3.08 \\
+\addlinespace
+Claude Sonnet 5.5 & Single + self-refine & 95.0 (90.8--97.3) & -- & -- & 41k & 1.00 \\
+ & Sequential team & 81.7 (75.4--86.6) & -13.3 & $<$0.001 & 49k & 1.96 \\
+ & Supervisor hub & 87.2 (81.6--91.3) & -7.8 & 0.005 & 68k & 2.82 \\
+ & Supervisor + LLM verifier & 86.7 (80.9--90.9) & -8.3 & 0.005 & 92k & 4.11 \\
+\addlinespace
+\multicolumn{7}{@{}l}{\textit{Part 1: TripMate, 15 trips $\times$ 2 repeats, budget 1.25$\times$ the pipeline's tokens}} \\
+Llama 3.1 8B & Single + self-revision & 66.7 (48.8--80.8) & -- & -- & 8.2k & 1.00 \\
+ & Pipeline (5 agents) & 96.7 (83.3--99.4) & +30.0 & 0.125 & 8.1k & 1.09 \\
+ & Supervisor hub & 90.0 (74.4--96.5) & +23.3 & 0.219 & 8.3k & 1.08 \\
+\addlinespace
+Llama 3.3 70B & Single + self-revision & 76.7 (59.1--88.2) & -- & -- & 8.0k & 1.00 \\
+ & Pipeline (5 agents) & 96.7 (83.3--99.4) & +20.0 & 0.125 & 7.1k & 0.60 \\
+ & Supervisor hub & 96.7 (83.3--99.4) & +20.0 & 0.125 & 7.4k & 0.99 \\
+\addlinespace
+Claude Haiku 5.5 & Single + self-revision & 76.7 (59.1--88.2) & -- & -- & 15.9k & 1.00 \\
+ & Pipeline (5 agents) & 73.3 (55.6--85.8) & -3.3 & 1.000 & 14.2k & 0.95 \\
+ & Supervisor hub & 66.7 (48.8--80.8) & -10.0 & 0.625 & 14.3k & 0.97 \\
+\addlinespace
+Claude Haiku 5.5\dag & Single + self-revision & 93.3 (78.7--98.2) & -- & -- & 16.3k & 1.00 \\
+ & Pipeline (5 agents) & 86.7 (70.3--94.7) & -6.7 & 1.000 & 14.8k & 0.98 \\
+ & Supervisor hub & 93.3 (78.7--98.2) & +0.0 & 1.000 & 15.1k & 1.00 \\
+\bottomrule
+\end{tabular}
+\end{table}

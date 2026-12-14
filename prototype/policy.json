@@ -1,0 +1,274 @@
+{
+ "generated": "2026-12-14 13:18 UTC",
+ "source": "part1_tripmate/experiments/results: results_regraded.csv + results_rq5_regraded.csv (Llama: RQ1, RQ4, RQ5; Claude Haiku: RQ1L, RQ5; corrected grader)",
+ "rule": "Derive the prototype's routing policy from the TripMate experiment results.\n\nRule (fixed before looking at RQ4 results, see docs/bridge_preregistration.md):\n* Candidates: the equal-compute designs (pipeline, hub, single, single_dbd). Budget-sweep arms\n  (single_2.5x, single_5x) use more compute and are never recommended by default.\n* Medium and hard tiers: pool both tiers (20 runs per design and model) and pick the design\n  with the highest valid-plan rate; ties go to the design with fewer tokens per run.\n* Easy tier: every design is near ceiling, so pick the cheapest design whose valid-plan rate\n  is within 5 points of the best.",
+ "fallback_rationale": "No TripMate evidence for this model, so the router uses the single agent, which led every team in the controlled Part 2 study (TravelPlanner, Claude).",
+ "budget_factor": 1.25,
+ "models": {
+  "haiku": {
+   "label": "Claude Haiku 5.5",
+   "recommended": {
+    "easy": "single_dbd",
+    "medium": "single_dbd",
+    "hard": "single_dbd"
+   },
+   "evidence": {
+    "pipeline": {
+     "easy": {
+      "valid": 1.0,
+      "n": 10,
+      "tokens": 10192,
+      "cost_usd": 0.002458
+     },
+     "medium": {
+      "valid": 1.0,
+      "n": 22,
+      "tokens": 14936,
+      "cost_usd": 0.003508
+     },
+     "hard": {
+      "valid": 0.591,
+      "n": 22,
+      "tokens": 19680,
+      "cost_usd": 0.00448
+     }
+    },
+    "hub": {
+     "easy": {
+      "valid": 1.0,
+      "n": 10,
+      "tokens": 10344,
+      "cost_usd": 0.002446
+     },
+     "medium": {
+      "valid": 1.0,
+      "n": 10,
+      "tokens": 15360,
+      "cost_usd": 0.003307
+     },
+     "hard": {
+      "valid": 0.8,
+      "n": 10,
+      "tokens": 19724,
+      "cost_usd": 0.004104
+     }
+    },
+    "single": {
+     "easy": {
+      "valid": 1.0,
+      "n": 10,
+      "tokens": 10586,
+      "cost_usd": 0.002522
+     },
+     "medium": {
+      "valid": 1.0,
+      "n": 22,
+      "tokens": 16610,
+      "cost_usd": 0.003536
+     },
+     "hard": {
+      "valid": 0.682,
+      "n": 22,
+      "tokens": 21841,
+      "cost_usd": 0.004222
+     }
+    },
+    "single_dbd": {
+     "easy": {
+      "valid": 1.0,
+      "n": 10,
+      "tokens": 6851,
+      "cost_usd": 0.001632
+     },
+     "medium": {
+      "valid": 0.955,
+      "n": 22,
+      "tokens": 13405,
+      "cost_usd": 0.002955
+     },
+     "hard": {
+      "valid": 0.955,
+      "n": 22,
+      "tokens": 20166,
+      "cost_usd": 0.004127
+     }
+    }
+   },
+   "reference_tokens": {
+    "easy": 10192,
+    "medium": 14980,
+    "hard": 19248
+   }
+  },
+  "llama70b": {
+   "label": "Llama 3.3 70B",
+   "recommended": {
+    "easy": "pipeline",
+    "medium": "pipeline",
+    "hard": "pipeline"
+   },
+   "evidence": {
+    "pipeline": {
+     "easy": {
+      "valid": 1.0,
+      "n": 10,
+      "tokens": 4714,
+      "cost_usd": 0.000818
+     },
+     "medium": {
+      "valid": 1.0,
+      "n": 10,
+      "tokens": 7176,
+      "cost_usd": 0.001189
+     },
+     "hard": {
+      "valid": 0.9,
+      "n": 10,
+      "tokens": 9556,
+      "cost_usd": 0.001765
+     }
+    },
+    "hub": {
+     "easy": {
+      "valid": 1.0,
+      "n": 10,
+      "tokens": 4949,
+      "cost_usd": 0.00147
+     },
+     "medium": {
+      "valid": 1.0,
+      "n": 10,
+      "tokens": 7322,
+      "cost_usd": 0.002164
+     },
+     "hard": {
+      "valid": 0.9,
+      "n": 10,
+      "tokens": 9820,
+      "cost_usd": 0.002579
+     }
+    },
+    "single": {
+     "easy": {
+      "valid": 1.0,
+      "n": 10,
+      "tokens": 5060,
+      "cost_usd": 0.00138
+     },
+     "medium": {
+      "valid": 0.9,
+      "n": 10,
+      "tokens": 8068,
+      "cost_usd": 0.002446
+     },
+     "hard": {
+      "valid": 0.4,
+      "n": 10,
+      "tokens": 10893,
+      "cost_usd": 0.002459
+     }
+    }
+   },
+   "reference_tokens": {
+    "easy": 4714,
+    "medium": 7176,
+    "hard": 9556
+   }
+  },
+  "llama8b": {
+   "label": "Llama 3.1 8B",
+   "recommended": {
+    "easy": "single_dbd",
+    "medium": "pipeline",
+    "hard": "pipeline"
+   },
+   "evidence": {
+    "pipeline": {
+     "easy": {
+      "valid": 1.0,
+      "n": 10,
+      "tokens": 5492,
+      "cost_usd": 0.000181
+     },
+     "medium": {
+      "valid": 1.0,
+      "n": 10,
+      "tokens": 7916,
+      "cost_usd": 0.000245
+     },
+     "hard": {
+      "valid": 0.9,
+      "n": 10,
+      "tokens": 10909,
+      "cost_usd": 0.000377
+     }
+    },
+    "hub": {
+     "easy": {
+      "valid": 1.0,
+      "n": 10,
+      "tokens": 5622,
+      "cost_usd": 0.000181
+     },
+     "medium": {
+      "valid": 1.0,
+      "n": 10,
+      "tokens": 8385,
+      "cost_usd": 0.000252
+     },
+     "hard": {
+      "valid": 0.7,
+      "n": 10,
+      "tokens": 11030,
+      "cost_usd": 0.000369
+     }
+    },
+    "single": {
+     "easy": {
+      "valid": 0.9,
+      "n": 10,
+      "tokens": 5683,
+      "cost_usd": 0.000197
+     },
+     "medium": {
+      "valid": 0.6,
+      "n": 10,
+      "tokens": 7970,
+      "cost_usd": 0.000213
+     },
+     "hard": {
+      "valid": 0.5,
+      "n": 10,
+      "tokens": 11076,
+      "cost_usd": 0.00033
+     }
+    },
+    "single_dbd": {
+     "easy": {
+      "valid": 1.0,
+      "n": 10,
+      "tokens": 3617,
+      "cost_usd": 9.7e-05
+     },
+     "medium": {
+      "valid": 0.9,
+      "n": 10,
+      "tokens": 6105,
+      "cost_usd": 0.000154
+     },
+     "hard": {
+      "valid": 0.9,
+      "n": 10,
+      "tokens": 8973,
+      "cost_usd": 0.000222
+     }
+    }
+   },
+   "reference_tokens": {
+    "easy": 5492,
+    "medium": 7916,
+    "hard": 10909
+   }
+  }
+ }
+}

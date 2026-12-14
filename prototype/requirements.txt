@@ -1,0 +1,12 @@
+# TripMate Router prototype (tested with Python 3.13)
+fastapi==0.165.0
+uvicorn==0.54.0
+pydantic==2.13.5
+langgraph==1.2.25
+langchain-core==1.8.5
+langchain-openai==1.8.5      # OpenRouter (Llama) client
+anthropic==2.16.0            # Claude client
+python-dotenv==1.2.3
+# tests
+pytest==9.1.1
+httpx==0.29.0

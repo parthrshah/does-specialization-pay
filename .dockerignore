@@ -1,0 +1,11 @@
+.git
+**/__pycache__
+**/.pytest_cache
+**/.env
+part2_travelplanner
+paper
+results
+analysis
+docs
+part1_tripmate/excalidraw
+part1_tripmate/experiments/results/analysis*

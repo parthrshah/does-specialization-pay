@@ -1,0 +1,12 @@
+.env
+.secrets/
+__pycache__/
+*.pyc
+data/
+!runs/.gitkeep
+results/dryrun_*/
+*.duckdb
+*.building
+.pytest_cache/
+.ruff_cache/
+runs/*.checks/

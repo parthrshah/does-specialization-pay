@@ -1,0 +1,15 @@
+model,design,daily,mention,days,hotels_grounded
+haiku,hub,9,1,3,
+haiku,pipeline,8,1,4,
+haiku,single,6,,4,
+haiku,single_5x,6,,,1
+haiku,single_dbd,,,3,
+llama70b,hub,1,,,
+llama70b,pipeline,1,,,
+llama70b,single,6,1,,
+llama8b,hub,3,,,
+llama8b,pipeline,1,1,,
+llama8b,single,5,5,1,
+llama8b,single_2.5x,8,8,1,
+llama8b,single_5x,5,5,2,
+llama8b,single_dbd,1,1,,

@@ -1,0 +1,13 @@
+# RQ3 ablation: the same 63 queries and canaries as rq3.yaml, but the verifier is the
+# deterministic, zero-token guardrail (re-query every named entity in the sandbox).
+# Only supervisor_verify changes, so only that arm is re-run: 63 episodes.
+name: rq3_guardrail
+models: ["TBD:model-a"]
+conditions: [supervisor_verify]
+per_cell: 7
+sample_seed: 1
+budgets: [{cap: 48000, reserve: 6000}]
+refine_rounds: 3
+verify: guardrail
+faults: [{mode: canary, target: random}]
+concurrency: 6

@@ -1,0 +1,11 @@
+# RQ3 ablation: same queries and canaries, verification by the zero-token deterministic guardrail.
+extends: base.yaml
+name: rq3_guardrail_haiku
+models: ["anthropic:claude-haiku-5-5"]
+conditions: [supervisor_verify]
+verify: guardrail
+per_cell: 7
+sample_seed: 1
+budgets: [{cap: 250000, reserve: 20000}]
+faults: [{mode: canary, target: random}]
+max_spend_usd: 1.5

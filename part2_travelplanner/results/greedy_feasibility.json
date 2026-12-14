@@ -1,0 +1,43 @@
+{
+ "what": "Feasibility oracle, not a baseline: a greedy rule-based planner (no LLM) that reads the structured constraint fields (dates, cities, budget, local constraints), which the LLM agents never see; they only get the natural-language query. Scored by the official checks. Shows that every validation task is solvable through our sandbox and tool API and that the scorer accepts correct plans.",
+ "overall": {
+  "n": 180,
+  "Delivery Rate": 1.0,
+  "Commonsense Micro": 1.0,
+  "Commonsense Macro": 1.0,
+  "Hard Micro": 1.0,
+  "Hard Macro": 1.0,
+  "Final Pass Rate": 1.0,
+  "Constraint Satisfaction (mean micro)": 1.0
+ },
+ "easy": {
+  "n": 60,
+  "Delivery Rate": 1.0,
+  "Commonsense Micro": 1.0,
+  "Commonsense Macro": 1.0,
+  "Hard Micro": 1.0,
+  "Hard Macro": 1.0,
+  "Final Pass Rate": 1.0,
+  "Constraint Satisfaction (mean micro)": 1.0
+ },
+ "medium": {
+  "n": 60,
+  "Delivery Rate": 1.0,
+  "Commonsense Micro": 1.0,
+  "Commonsense Macro": 1.0,
+  "Hard Micro": 1.0,
+  "Hard Macro": 1.0,
+  "Final Pass Rate": 1.0,
+  "Constraint Satisfaction (mean micro)": 1.0
+ },
+ "hard": {
+  "n": 60,
+  "Delivery Rate": 1.0,
+  "Commonsense Micro": 1.0,
+  "Commonsense Macro": 1.0,
+  "Hard Micro": 1.0,
+  "Hard Macro": 1.0,
+  "Final Pass Rate": 1.0,
+  "Constraint Satisfaction (mean micro)": 1.0
+ }
+}

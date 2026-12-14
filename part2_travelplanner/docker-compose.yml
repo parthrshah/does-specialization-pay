@@ -1,0 +1,17 @@
+services:
+  planner:
+    build: .
+    image: parity-planner:1.0.0
+    env_file: .env            # ANTHROPIC_API_KEY, PLANNER_API_KEYS, limits (see .env.example)
+    ports:
+      - "127.0.0.1:8000:8000" # bind locally; put a TLS-terminating proxy in front for public use
+    volumes:
+      - ./data:/app/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 6g          # the official evaluator keeps ~2 GB of tables in memory

@@ -1,0 +1,7 @@
+model_key,condition,tier,runs,valid_rate,constraint_pass,tokens
+llama70b,hub,easy,1,1.0,1.0,4840.0
+llama70b,hub,hard,1,0.0,0.889,9989.0
+llama70b,pipeline,easy,1,1.0,1.0,4913.0
+llama70b,pipeline,hard,1,0.0,0.889,9415.0
+llama70b,single,easy,1,1.0,1.0,5177.0
+llama70b,single,hard,1,0.0,0.889,10376.0

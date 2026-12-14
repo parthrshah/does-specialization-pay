@@ -1,0 +1,75 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "does-specialization-pay"
+version = "1.0.0"
+description = "Compute-parity harness and planning API: multi-agent vs single-agent travel planning (TravelPlanner, LangGraph, Claude)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Mayura Zadane" }, { name = "Parth R. Shah" }, { name = "Ashish Jaiswal" }]
+dependencies = [
+  "langgraph>=1.2,<2",
+  "langchain>=1.5,<2",
+  "langchain-core>=1.8,<2",
+  "anthropic>=2.16,<3",
+  "duckdb>=2.0,<3",
+  "pandas>=3.0,<4",
+  "numpy>=2.5,<3",
+  "scipy>=1.18,<2",
+  "statsmodels>=0.15,<1",
+  "matplotlib>=3.11,<4",
+  "pydantic>=2.13,<3",
+  "PyYAML>=6.0,<7",
+  "tqdm>=4.70,<5",
+]
+
+[project.optional-dependencies]
+service = ["fastapi>=0.165,<1", "uvicorn>=0.54,<1", "httpx>=0.29,<1"]
+other-providers = ["langchain-groq>=1.2,<2", "langchain-openai>=1.8,<2"]
+dev = ["pytest>=9.1,<10", "pytest-asyncio>=1.5,<2", "ruff>=0.16,<1", "httpx>=0.29,<1"]
+scenario = ["langwatch-scenario>=1.7,<2"]
+
+[project.scripts]
+parity = "parity.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["parity*"]
+
+[tool.setuptools.package-data]
+"parity.service" = ["static/*.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+markers = ["slow: loads the full evaluator database (tens of seconds)"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = ["third_party"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "BLE", "SIM", "RUF"]
+ignore = [
+  "S101",   # asserts are used for invariants and in tests
+  "S603",   # subprocess calls use fixed argument lists
+  "S311",   # random is used for experimental sampling, not security
+  "B008",   # FastAPI Depends() in defaults is the framework idiom
+  "RUF001", "RUF002", "RUF003",  # typographic characters in prompts and docs are intentional
+  "SIM108", "SIM105",
+  "RUF005",  # [a] + b concatenation is clearer than unpacking in prompt-building code
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S", "B", "E501"]
+# Prompts, tool descriptions/outputs and SQL are experimental protocol: kept verbatim on one line.
+"parity/prompts.py" = ["E501"]
+"parity/tools.py" = ["E501"]
+"parity/baselines.py" = ["E501"]
+"parity/sandbox.py" = ["E501"]
+"parity/agents/*.py" = ["E501"]
+"scripts/results_markdown.py" = ["E501"]  # Markdown table templates
+"parity/cli.py" = ["S310"]  # downloads from fixed Hugging Face URLs

@@ -1,0 +1,16 @@
+# Shared settings for every Claude run. Held constant across conditions (only topology varies).
+# Claude 5.5 models reject sampling parameters, so no temperature is sent; thinking is adaptive
+# and its depth is fixed by effort=medium (Anthropic's recommended start for agentic tool use).
+conditions: [single, sequential, supervisor, supervisor_verify]
+split: validation
+refine_rounds: 3
+verify: llm
+faults: [{mode: none, target: random}]
+seeds: [0]
+temperature: null
+model_kwargs: {effort: medium}
+step_max_out: 4096      # thinking counts toward max_tokens, so steps get room to think
+plan_max_out: 16000
+plan_min_out: 3000      # a plan call needs at least this much room, else the episode finalizes
+route_max_out: 4096      # pilot: 12% of routing replies were cut off mid-thinking at 1024
+concurrency: 32

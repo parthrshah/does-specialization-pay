@@ -1,0 +1,137 @@
+\begin{thebibliography}{17}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Cemri et~al.(2025)Cemri, Pan, Yang, Agrawal, Chopra, Tiwari, Keutzer,
+  Parameswaran, Klein, Ramchandran, Zaharia, Gonzalez, and
+  Stoica]{cemri2025mast}
+M.~Cemri, M.~Z. Pan, S.~Yang, L.~A. Agrawal, B.~Chopra, R.~Tiwari, K.~Keutzer,
+  A.~Parameswaran, D.~Klein, K.~Ramchandran, M.~Zaharia, J.~E. Gonzalez, and
+  I.~Stoica.
+\newblock Why do multi-agent {LLM} systems fail?
+\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS),
+  Datasets and Benchmarks Track}, 2025.
+
+\bibitem[Chen et~al.(2024)Chen, Davis, Hanin, Bailis, Stoica, Zaharia, and
+  Zou]{chen2024morecalls}
+L.~Chen, J.~Q. Davis, B.~Hanin, P.~Bailis, I.~Stoica, M.~Zaharia, and J.~Zou.
+\newblock Are more {LLM} calls all you need? towards the scaling properties of
+  compound {AI} systems.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, 2024.
+
+\bibitem[Choi et~al.(2026)Choi, Yoon, Chen, Jha, and Pfister]{choi2026atlas}
+J.~Choi, J.~Yoon, J.~Chen, S.~Jha, and T.~Pfister.
+\newblock {ATLAS}: Constraints-aware multi-agent collaboration for real-world
+  travel planning.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2026.
+\newblock arXiv:2509.25586.
+
+\bibitem[Du et~al.(2024)Du, Li, Torralba, Tenenbaum, and
+  Mordatch]{du2024debate}
+Y.~Du, S.~Li, A.~Torralba, J.~B. Tenenbaum, and I.~Mordatch.
+\newblock Improving factuality and reasoning in language models through
+  multiagent debate.
+\newblock In \emph{Proceedings of the 41st International Conference on Machine
+  Learning (ICML)}, volume 235 of \emph{PMLR}, pages 11733--11763, 2024.
+
+\bibitem[Huang et~al.(2024)Huang, Chen, Mishra, Zheng, Yu, Song, and
+  Zhou]{huang2024selfcorrect}
+J.~Huang, X.~Chen, S.~Mishra, H.~S. Zheng, A.~W. Yu, X.~Song, and D.~Zhou.
+\newblock Large language models cannot self-correct reasoning yet.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2024.
+
+\bibitem[Jwalapuram et~al.(2026)Jwalapuram, Lin, Li, Jiao, Wang, Ming, Ke, Qin,
+  Carenini, and Joty]{jwalapuram2026illusion}
+P.~Jwalapuram, H.~Lin, C.~Li, F.~Jiao, S.~Wang, Y.~Ming, Z.~Ke, C.~Qin,
+  G.~Carenini, and S.~Joty.
+\newblock The illusion of multi-agent advantage.
+\newblock \emph{arXiv preprint arXiv:2606.13003}, 2026.
+
+\bibitem[Kapoor et~al.(2025)Kapoor, Stroebl, Siegel, Nadgir, and
+  Narayanan]{kapoor2025agents}
+S.~Kapoor, B.~Stroebl, Z.~S. Siegel, N.~Nadgir, and A.~Narayanan.
+\newblock {AI} agents that matter.
+\newblock \emph{Transactions on Machine Learning Research}, 2025.
+
+\bibitem[Kim et~al.(2026)Kim, Gu, Park, Park, Schmidgall, Heydari, Yan, Zhang,
+  Zhuang, Liu, Malhotra, Liang, Park, Yang, Xu, Du, Patel, Althoff, McDuff, and
+  Liu]{kim2026capable}
+Y.~Kim, K.~Gu, C.~Park, C.~Park, S.~Schmidgall, A.~A. Heydari, Y.~Yan,
+  Z.~Zhang, Y.~Zhuang, Y.~Liu, M.~Malhotra, P.~P. Liang, H.~W. Park, Y.~Yang,
+  X.~Xu, Y.~Du, S.~Patel, T.~Althoff, D.~McDuff, and X.~Liu.
+\newblock Capable language models can outgrow the benefits of collaboration.
+\newblock \emph{Nature Machine Intelligence}, 8:\penalty0 1157--1172, 2026.
+\newblock \doi{10.1038/s42256-026-01268-y}.
+\newblock Preprint: Towards a Science of Scaling Agent Systems,
+  arXiv:2512.08296.
+
+\bibitem[Li et~al.(2024)Li, Zhang, Yu, Fu, and Ye]{li2024moreagents}
+J.~Li, Q.~Zhang, Y.~Yu, Q.~Fu, and D.~Ye.
+\newblock More agents is all you need.
+\newblock \emph{Transactions on Machine Learning Research}, 2024.
+\newblock arXiv:2402.05120.
+
+\bibitem[Liu et~al.(2024)Liu, Lin, Hewitt, Paranjape, Bevilacqua, Petroni, and
+  Liang]{liu2024lost}
+N.~F. Liu, K.~Lin, J.~Hewitt, A.~Paranjape, M.~Bevilacqua, F.~Petroni, and
+  P.~Liang.
+\newblock Lost in the middle: How language models use long contexts.
+\newblock \emph{Transactions of the Association for Computational Linguistics},
+  12:\penalty0 157--173, 2024.
+
+\bibitem[Madaan et~al.(2023)Madaan, Tandon, Gupta, Hallinan, Gao, Wiegreffe,
+  Alon, Dziri, Prabhumoye, Yang, Gupta, Majumder, Hermann, Welleck,
+  Yazdanbakhsh, and Clark]{madaan2023selfrefine}
+A.~Madaan, N.~Tandon, P.~Gupta, S.~Hallinan, L.~Gao, S.~Wiegreffe, U.~Alon,
+  N.~Dziri, S.~Prabhumoye, Y.~Yang, S.~Gupta, B.~P. Majumder, K.~Hermann,
+  S.~Welleck, A.~Yazdanbakhsh, and P.~Clark.
+\newblock Self-refine: Iterative refinement with self-feedback.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, volume~36, 2023.
+
+\bibitem[Ou et~al.(2025)Ou, Vaduguru, and Fried]{ou2025analyzing}
+T.~Ou, S.~Vaduguru, and D.~Fried.
+\newblock Analyzing information sharing and coordination in multi-agent
+  planning.
+\newblock \emph{arXiv preprint arXiv:2508.12981}, 2025.
+
+\bibitem[Sajjadi~Mohammadabadi(2026)]{sajjadi2026pace}
+S.~M. Sajjadi~Mohammadabadi.
+\newblock {PACE}: More agents, more samples, or more thinking? untangling
+  coordination, ensembling, and test-time compute in multi-agent {LLMs}.
+\newblock \emph{arXiv preprint arXiv:2611.17610}, 2026.
+
+\bibitem[Tran and Kiela(2026)]{tran2026single}
+D.~Tran and D.~Kiela.
+\newblock Single-agent {LLMs} outperform multi-agent systems on multi-hop
+  reasoning under equal thinking token budgets.
+\newblock \emph{arXiv preprint arXiv:2604.02460}, 2026.
+
+\bibitem[Wang et~al.(2024)Wang, Wang, Su, Tong, and Song]{wang2024rethinking}
+Q.~Wang, Z.~Wang, Y.~Su, H.~Tong, and Y.~Song.
+\newblock Rethinking the bounds of {LLM} reasoning: Are multi-agent discussions
+  the key?
+\newblock In \emph{Proceedings of the 62nd Annual Meeting of the Association
+  for Computational Linguistics (ACL)}, pages 6106--6131, 2024.
+
+\bibitem[Xie et~al.(2024)Xie, Zhang, Chen, Zhu, Lou, Tian, Xiao, and
+  Su]{xie2024travelplanner}
+J.~Xie, K.~Zhang, J.~Chen, T.~Zhu, R.~Lou, Y.~Tian, Y.~Xiao, and Y.~Su.
+\newblock {TravelPlanner}: A benchmark for real-world planning with language
+  agents.
+\newblock In \emph{Proceedings of the 41st International Conference on Machine
+  Learning (ICML)}, volume 235 of \emph{PMLR}, pages 54590--54613, 2024.
+
+\bibitem[Yang and Shi(2026)]{yang2026dualcontrol}
+E.~Yang and X.~Shi.
+\newblock Does multi-agent collaboration pay when agents serve users? testing
+  agent scaling in dual-control settings.
+\newblock \emph{arXiv preprint arXiv:2610.27655}, 2026.
+
+\end{thebibliography}

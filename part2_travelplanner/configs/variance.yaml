@@ -1,0 +1,10 @@
+# Run-to-run variance at temperature 0: 18 queries x 3 seeds.
+name: variance
+models: ["TBD:model-a"]
+conditions: [single, supervisor]
+per_cell: 2
+sample_seed: 2
+seeds: [0, 1, 2]
+budgets: [{cap: 48000, reserve: 6000}]
+refine_rounds: 3
+faults: [{mode: none, target: random}]

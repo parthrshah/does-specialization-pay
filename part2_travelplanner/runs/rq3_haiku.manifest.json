@@ -1,0 +1,87 @@
+{
+ "experiment": "rq3_haiku",
+ "config": {
+  "name": "rq3_haiku",
+  "models": [
+   "anthropic:claude-haiku-5-5"
+  ],
+  "conditions": [
+   "single",
+   "sequential",
+   "supervisor",
+   "supervisor_verify"
+  ],
+  "split": "validation",
+  "data_dir": "data",
+  "output": null,
+  "seeds": [
+   0
+  ],
+  "budgets": [
+   {
+    "cap": 250000,
+    "reserve": 20000
+   }
+  ],
+  "refine_rounds": 3,
+  "verify": "llm",
+  "faults": [
+   {
+    "mode": "canary",
+    "target": "random"
+   }
+  ],
+  "levels": null,
+  "days": null,
+  "per_cell": 7,
+  "task_indices": null,
+  "sample_seed": 1,
+  "concurrency": 32,
+  "rpm": null,
+  "tpm": null,
+  "temperature": null,
+  "model_kwargs": {
+   "effort": "medium"
+  },
+  "tool_limit": 10,
+  "specialist_steps": 6,
+  "single_steps": 24,
+  "review_steps": 6,
+  "verify_steps": 4,
+  "step_max_out": 4096,
+  "plan_max_out": 16000,
+  "plan_min_out": 3000,
+  "route_max_out": 4096,
+  "max_spend_usd": 6,
+  "max_consecutive_errors": 5
+ },
+ "harness_version": "0.1.0",
+ "python": "3.13.18",
+ "packages": {
+  "langgraph": "1.2.25",
+  "langchain-core": "1.8.5",
+  "anthropic": "2.16.0",
+  "duckdb": "2.0.1",
+  "pandas": "3.0.5",
+  "scipy": "1.18.1",
+  "statsmodels": "0.15.0"
+ },
+ "started_at": "2026-12-14T12:01:10.909995+00:00",
+ "finished_at": "2026-12-14T12:23:14.601062+00:00",
+ "episodes_planned": 252,
+ "episodes_run": 190,
+ "skipped_not_started": 0,
+ "circuit_breaker": {
+  "consecutive_errors": 0,
+  "open": false,
+  "last_error": ""
+ },
+ "spent_usd_total": 3.46,
+ "prompt_estimate_calibration": {
+  "anthropic:claude-haiku-5-5": {
+   "n": 400,
+   "p50": 1.7476714648602878,
+   "p95": 2.752615210630478
+  }
+ }
+}

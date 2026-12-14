@@ -1,0 +1,11 @@
+# Run-to-run variance: Claude 5.5 accepts no temperature, so repeated runs can differ.
+# 18 queries x 3 repeats x 2 conditions = 108 episodes.
+extends: base.yaml
+name: variance_haiku
+models: ["anthropic:claude-haiku-5-5"]
+conditions: [single, supervisor]
+per_cell: 2
+sample_seed: 2
+seeds: [0, 1, 2]
+budgets: [{cap: 250000, reserve: 20000}]
+max_spend_usd: 2

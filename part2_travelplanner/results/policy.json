@@ -1,0 +1,948 @@
+{
+ "models": {
+  "haiku": {
+   "rule": "Per (tier, length) cell: cheapest topology within 2% of the best mean constraint satisfaction, measured on anthropic:claude-haiku-5-5",
+   "default": "single",
+   "source": {
+    "model": "anthropic:claude-haiku-5-5",
+    "episodes": 720,
+    "runs": [
+     "runs/main_haiku.jsonl",
+     "runs/main_sonnet.jsonl"
+    ]
+   },
+   "tiers": {
+    "easy": {
+     "strategy": "single",
+     "reason": "cheapest topology within 2% of the best constraint satisfaction in this cell (0.965 vs best 0.965; $0.0070 per plan)",
+     "candidates": [
+      {
+       "condition": "single",
+       "n": 60,
+       "micro": 0.9648,
+       "final_pass": 0.7833,
+       "tokens": 72620.5,
+       "cost_usd": 0.007
+      },
+      {
+       "condition": "supervisor_verify",
+       "n": 60,
+       "micro": 0.9204,
+       "final_pass": 0.65,
+       "tokens": 120151.4833,
+       "cost_usd": 0.0199
+      },
+      {
+       "condition": "sequential",
+       "n": 60,
+       "micro": 0.9148,
+       "final_pass": 0.6833,
+       "tokens": 64571.7333,
+       "cost_usd": 0.0096
+      },
+      {
+       "condition": "supervisor",
+       "n": 60,
+       "micro": 0.9148,
+       "final_pass": 0.65,
+       "tokens": 93008.2167,
+       "cost_usd": 0.0141
+      }
+     ]
+    },
+    "hard": {
+     "strategy": "single",
+     "reason": "cheapest topology within 2% of the best constraint satisfaction in this cell (0.969 vs best 0.969; $0.0060 per plan)",
+     "candidates": [
+      {
+       "condition": "single",
+       "n": 60,
+       "micro": 0.9694,
+       "final_pass": 0.85,
+       "tokens": 54897.1833,
+       "cost_usd": 0.006
+      },
+      {
+       "condition": "supervisor",
+       "n": 60,
+       "micro": 0.9528,
+       "final_pass": 0.7833,
+       "tokens": 88250.1167,
+       "cost_usd": 0.0142
+      },
+      {
+       "condition": "sequential",
+       "n": 60,
+       "micro": 0.9264,
+       "final_pass": 0.7,
+       "tokens": 61036.1667,
+       "cost_usd": 0.0095
+      },
+      {
+       "condition": "supervisor_verify",
+       "n": 60,
+       "micro": 0.9042,
+       "final_pass": 0.6833,
+       "tokens": 126208.4167,
+       "cost_usd": 0.0211
+      }
+     ]
+    },
+    "medium": {
+     "strategy": "single",
+     "reason": "cheapest topology within 2% of the best constraint satisfaction in this cell (0.957 vs best 0.957; $0.0073 per plan)",
+     "candidates": [
+      {
+       "condition": "single",
+       "n": 60,
+       "micro": 0.9567,
+       "final_pass": 0.7,
+       "tokens": 74513.1833,
+       "cost_usd": 0.0073
+      },
+      {
+       "condition": "supervisor",
+       "n": 60,
+       "micro": 0.9233,
+       "final_pass": 0.7,
+       "tokens": 96862.5167,
+       "cost_usd": 0.0149
+      },
+      {
+       "condition": "sequential",
+       "n": 60,
+       "micro": 0.9017,
+       "final_pass": 0.6333,
+       "tokens": 68475.2667,
+       "cost_usd": 0.0105
+      },
+      {
+       "condition": "supervisor_verify",
+       "n": 60,
+       "micro": 0.8967,
+       "final_pass": 0.6333,
+       "tokens": 129466.5833,
+       "cost_usd": 0.0214
+      }
+     ]
+    }
+   },
+   "cells": {
+    "easy-3": {
+     "strategy": "single",
+     "reason": "cheapest topology within 2% of the best constraint satisfaction in this cell (0.978 vs best 0.983; $0.0030 per plan)",
+     "candidates": [
+      {
+       "condition": "sequential",
+       "n": 20,
+       "micro": 0.9833,
+       "final_pass": 0.85,
+       "tokens": 39077.7,
+       "cost_usd": 0.0058
+      },
+      {
+       "condition": "single",
+       "n": 20,
+       "micro": 0.9778,
+       "final_pass": 0.8,
+       "tokens": 26203.3,
+       "cost_usd": 0.003
+      },
+      {
+       "condition": "supervisor_verify",
+       "n": 20,
+       "micro": 0.9667,
+       "final_pass": 0.8,
+       "tokens": 80250.65,
+       "cost_usd": 0.0136
+      },
+      {
+       "condition": "supervisor",
+       "n": 20,
+       "micro": 0.9389,
+       "final_pass": 0.75,
+       "tokens": 62444.0,
+       "cost_usd": 0.0096
+      }
+     ]
+    },
+    "easy-5": {
+     "strategy": "single",
+     "reason": "cheapest topology within 2% of the best constraint satisfaction in this cell (0.983 vs best 0.983; $0.0073 per plan)",
+     "candidates": [
+      {
+       "condition": "single",
+       "n": 20,
+       "micro": 0.9833,
+       "final_pass": 0.85,
+       "tokens": 81511.7,
+       "cost_usd": 0.0073
+      },
+      {
+       "condition": "supervisor_verify",
+       "n": 20,
+       "micro": 0.9111,
+       "final_pass": 0.7,
+       "tokens": 118022.95,
+       "cost_usd": 0.0196
+      },
+      {
+       "condition": "sequential",
+       "n": 20,
+       "micro": 0.9056,
+       "final_pass": 0.7,
+       "tokens": 66279.15,
+       "cost_usd": 0.0099
+      },
+      {
+       "condition": "supervisor",
+       "n": 20,
+       "micro": 0.9056,
+       "final_pass": 0.65,
+       "tokens": 95206.2,
+       "cost_usd": 0.0142
+      }
+     ]
+    },
+    "easy-7": {
+     "strategy": "single",
+     "reason": "cheapest topology within 2% of the best constraint satisfaction in this cell (0.933 vs best 0.933; $0.0106 per plan)",
+     "candidates": [
+      {
+       "condition": "single",
+       "n": 20,
+       "micro": 0.9333,
+       "final_pass": 0.7,
+       "tokens": 110146.5,
+       "cost_usd": 0.0106
+      },
+      {
+       "condition": "supervisor",
+       "n": 20,
+       "micro": 0.9,
+       "final_pass": 0.55,
+       "tokens": 121374.45,
+       "cost_usd": 0.0184
+      },
+      {
+       "condition": "supervisor_verify",
+       "n": 20,
+       "micro": 0.8833,
+       "final_pass": 0.45,
+       "tokens": 162180.85,
+       "cost_usd": 0.0264
+      },
+      {
+       "condition": "sequential",
+       "n": 20,
+       "micro": 0.8556,
+       "final_pass": 0.5,
+       "tokens": 88358.35,
+       "cost_usd": 0.0132
+      }
+     ]
+    },
+    "hard-3": {
+     "strategy": "single",
+     "reason": "cheapest topology within 2% of the best constraint satisfaction in this cell (0.988 vs best 0.996; $0.0031 per plan)",
+     "candidates": [
+      {
+       "condition": "supervisor",
+       "n": 20,
+       "micro": 0.9958,
+       "final_pass": 0.95,
+       "tokens": 57942.95,
+       "cost_usd": 0.0101
+      },
+      {
+       "condition": "sequential",
+       "n": 20,
+       "micro": 0.9917,
+       "final_pass": 0.9,
+       "tokens": 39552.35,
+       "cost_usd": 0.0062
+      },
+      {
+       "condition": "single",
+       "n": 20,
+       "micro": 0.9875,
+       "final_pass": 0.85,
+       "tokens": 24211.2,
+       "cost_usd": 0.0031
+      },
+      {
+       "condition": "supervisor_verify",
+       "n": 20,
+       "micro": 0.9417,
+       "final_pass": 0.75,
+       "tokens": 97240.0,
+       "cost_usd": 0.0165
+      }
+     ]
+    },
+    "hard-5": {
+     "strategy": "single",
+     "reason": "cheapest topology within 2% of the best constraint satisfaction in this cell (0.971 vs best 0.971; $0.0059 per plan)",
+     "candidates": [
+      {
+       "condition": "single",
+       "n": 20,
+       "micro": 0.9708,
+       "final_pass": 0.85,
+       "tokens": 56357.05,
+       "cost_usd": 0.0059
+      },
+      {
+       "condition": "supervisor",
+       "n": 20,
+       "micro": 0.9208,
+       "final_pass": 0.65,
+       "tokens": 105039.45,
+       "cost_usd": 0.0156
+      },
+      {
+       "condition": "supervisor_verify",
+       "n": 20,
+       "micro": 0.9,
+       "final_pass": 0.65,
+       "tokens": 134775.5,
+       "cost_usd": 0.0221
+      },
+      {
+       "condition": "sequential",
+       "n": 20,
+       "micro": 0.8708,
+       "final_pass": 0.55,
+       "tokens": 67475.9,
+       "cost_usd": 0.0101
+      }
+     ]
+    },
+    "hard-7": {
+     "strategy": "single",
+     "reason": "cheapest topology within 2% of the best constraint satisfaction in this cell (0.950 vs best 0.950; $0.0089 per plan)",
+     "candidates": [
+      {
+       "condition": "single",
+       "n": 20,
+       "micro": 0.95,
+       "final_pass": 0.85,
+       "tokens": 84123.3,
+       "cost_usd": 0.0089
+      },
+      {
+       "condition": "supervisor",
+       "n": 20,
+       "micro": 0.9417,
+       "final_pass": 0.75,
+       "tokens": 101767.95,
+       "cost_usd": 0.0168
+      },
+      {
+       "condition": "sequential",
+       "n": 20,
+       "micro": 0.9167,
+       "final_pass": 0.65,
+       "tokens": 76080.25,
+       "cost_usd": 0.012
+      },
+      {
+       "condition": "supervisor_verify",
+       "n": 20,
+       "micro": 0.8708,
+       "final_pass": 0.65,
+       "tokens": 146609.75,
+       "cost_usd": 0.0247
+      }
+     ]
+    },
+    "medium-3": {
+     "strategy": "single",
+     "reason": "cheapest topology within 2% of the best constraint satisfaction in this cell (0.975 vs best 0.975; $0.0031 per plan)",
+     "candidates": [
+      {
+       "condition": "single",
+       "n": 20,
+       "micro": 0.975,
+       "final_pass": 0.75,
+       "tokens": 24743.0,
+       "cost_usd": 0.0031
+      },
+      {
+       "condition": "sequential",
+       "n": 20,
+       "micro": 0.97,
+       "final_pass": 0.8,
+       "tokens": 42874.35,
+       "cost_usd": 0.0064
+      },
+      {
+       "condition": "supervisor",
+       "n": 20,
+       "micro": 0.965,
+       "final_pass": 0.8,
+       "tokens": 62220.0,
+       "cost_usd": 0.0103
+      },
+      {
+       "condition": "supervisor_verify",
+       "n": 20,
+       "micro": 0.955,
+       "final_pass": 0.8,
+       "tokens": 86618.65,
+       "cost_usd": 0.015
+      }
+     ]
+    },
+    "medium-5": {
+     "strategy": "single",
+     "reason": "cheapest topology within 2% of the best constraint satisfaction in this cell (0.940 vs best 0.950; $0.0081 per plan)",
+     "candidates": [
+      {
+       "condition": "supervisor",
+       "n": 20,
+       "micro": 0.95,
+       "final_pass": 0.7,
+       "tokens": 93588.35,
+       "cost_usd": 0.0146
+      },
+      {
+       "condition": "single",
+       "n": 20,
+       "micro": 0.94,
+       "final_pass": 0.6,
+       "tokens": 91525.0,
+       "cost_usd": 0.0081
+      },
+      {
+       "condition": "sequential",
+       "n": 20,
+       "micro": 0.905,
+       "final_pass": 0.55,
+       "tokens": 78275.1,
+       "cost_usd": 0.0118
+      },
+      {
+       "condition": "supervisor_verify",
+       "n": 20,
+       "micro": 0.87,
+       "final_pass": 0.5,
+       "tokens": 147330.45,
+       "cost_usd": 0.0239
+      }
+     ]
+    },
+    "medium-7": {
+     "strategy": "single",
+     "reason": "cheapest topology within 2% of the best constraint satisfaction in this cell (0.955 vs best 0.955; $0.0107 per plan)",
+     "candidates": [
+      {
+       "condition": "single",
+       "n": 20,
+       "micro": 0.955,
+       "final_pass": 0.75,
+       "tokens": 107271.55,
+       "cost_usd": 0.0107
+      },
+      {
+       "condition": "supervisor_verify",
+       "n": 20,
+       "micro": 0.865,
+       "final_pass": 0.6,
+       "tokens": 154450.65,
+       "cost_usd": 0.0254
+      },
+      {
+       "condition": "supervisor",
+       "n": 20,
+       "micro": 0.855,
+       "final_pass": 0.6,
+       "tokens": 134779.2,
+       "cost_usd": 0.0198
+      },
+      {
+       "condition": "sequential",
+       "n": 20,
+       "micro": 0.83,
+       "final_pass": 0.55,
+       "tokens": 84276.35,
+       "cost_usd": 0.0133
+      }
+     ]
+    }
+   }
+  },
+  "sonnet": {
+   "rule": "Per (tier, length) cell: cheapest topology within 2% of the best mean constraint satisfaction, measured on anthropic:claude-sonnet-5-5",
+   "default": "single",
+   "source": {
+    "model": "anthropic:claude-sonnet-5-5",
+    "episodes": 544,
+    "runs": [
+     "runs/main_haiku.jsonl",
+     "runs/main_sonnet.jsonl"
+    ]
+   },
+   "tiers": {
+    "easy": {
+     "strategy": "single",
+     "reason": "cheapest topology within 2% of the best constraint satisfaction in this cell (0.995 vs best 0.995; $0.0593 per plan)",
+     "candidates": [
+      {
+       "condition": "single",
+       "n": 46,
+       "micro": 0.9952,
+       "final_pass": 0.9565,
+       "tokens": 38340.413,
+       "cost_usd": 0.0593
+      },
+      {
+       "condition": "supervisor",
+       "n": 46,
+       "micro": 0.9831,
+       "final_pass": 0.8913,
+       "tokens": 63446.7609,
+       "cost_usd": 0.1665
+      },
+      {
+       "condition": "supervisor_verify",
+       "n": 46,
+       "micro": 0.9831,
+       "final_pass": 0.8913,
+       "tokens": 85034.6739,
+       "cost_usd": 0.2435
+      },
+      {
+       "condition": "sequential",
+       "n": 46,
+       "micro": 0.9614,
+       "final_pass": 0.8261,
+       "tokens": 48090.087,
+       "cost_usd": 0.118
+      }
+     ]
+    },
+    "hard": {
+     "strategy": "single",
+     "reason": "cheapest topology within 2% of the best constraint satisfaction in this cell (0.996 vs best 0.996; $0.0631 per plan)",
+     "candidates": [
+      {
+       "condition": "single",
+       "n": 45,
+       "micro": 0.9963,
+       "final_pass": 0.9556,
+       "tokens": 41532.4222,
+       "cost_usd": 0.0631
+      },
+      {
+       "condition": "sequential",
+       "n": 45,
+       "micro": 0.9537,
+       "final_pass": 0.7556,
+       "tokens": 46958.2,
+       "cost_usd": 0.1207
+      },
+      {
+       "condition": "supervisor",
+       "n": 45,
+       "micro": 0.95,
+       "final_pass": 0.8444,
+       "tokens": 71114.3111,
+       "cost_usd": 0.1826
+      },
+      {
+       "condition": "supervisor_verify",
+       "n": 45,
+       "micro": 0.9352,
+       "final_pass": 0.8,
+       "tokens": 97883.4667,
+       "cost_usd": 0.2687
+      }
+     ]
+    },
+    "medium": {
+     "strategy": "single",
+     "reason": "cheapest topology within 2% of the best constraint satisfaction in this cell (0.978 vs best 0.978; $0.0640 per plan)",
+     "candidates": [
+      {
+       "condition": "single",
+       "n": 45,
+       "micro": 0.9778,
+       "final_pass": 0.8889,
+       "tokens": 40407.4667,
+       "cost_usd": 0.064
+      },
+      {
+       "condition": "supervisor",
+       "n": 45,
+       "micro": 0.9756,
+       "final_pass": 0.8444,
+       "tokens": 70252.8889,
+       "cost_usd": 0.1819
+      },
+      {
+       "condition": "supervisor_verify",
+       "n": 45,
+       "micro": 0.9667,
+       "final_pass": 0.8667,
+       "tokens": 94654.8222,
+       "cost_usd": 0.2656
+      },
+      {
+       "condition": "sequential",
+       "n": 45,
+       "micro": 0.9467,
+       "final_pass": 0.8222,
+       "tokens": 50590.1556,
+       "cost_usd": 0.1284
+      }
+     ]
+    }
+   },
+   "cells": {
+    "easy-3": {
+     "strategy": "single",
+     "reason": "cheapest topology within 2% of the best constraint satisfaction in this cell (0.993 vs best 1.000; $0.0347 per plan)",
+     "candidates": [
+      {
+       "condition": "supervisor_verify",
+       "n": 15,
+       "micro": 1.0,
+       "final_pass": 1.0,
+       "tokens": 62003.6,
+       "cost_usd": 0.1775
+      },
+      {
+       "condition": "single",
+       "n": 15,
+       "micro": 0.9926,
+       "final_pass": 0.9333,
+       "tokens": 21074.7333,
+       "cost_usd": 0.0347
+      },
+      {
+       "condition": "supervisor",
+       "n": 15,
+       "micro": 0.9852,
+       "final_pass": 0.8667,
+       "tokens": 44853.7333,
+       "cost_usd": 0.1206
+      },
+      {
+       "condition": "sequential",
+       "n": 15,
+       "micro": 0.9778,
+       "final_pass": 0.8,
+       "tokens": 32517.3333,
+       "cost_usd": 0.0781
+      }
+     ]
+    },
+    "easy-5": {
+     "strategy": "single",
+     "reason": "cheapest topology within 2% of the best constraint satisfaction in this cell (0.993 vs best 0.993; $0.0590 per plan)",
+     "candidates": [
+      {
+       "condition": "single",
+       "n": 16,
+       "micro": 0.9931,
+       "final_pass": 0.9375,
+       "tokens": 39023.25,
+       "cost_usd": 0.059
+      },
+      {
+       "condition": "sequential",
+       "n": 16,
+       "micro": 0.9792,
+       "final_pass": 0.875,
+       "tokens": 49252.75,
+       "cost_usd": 0.121
+      },
+      {
+       "condition": "supervisor",
+       "n": 16,
+       "micro": 0.9792,
+       "final_pass": 0.875,
+       "tokens": 65056.4375,
+       "cost_usd": 0.1712
+      },
+      {
+       "condition": "supervisor_verify",
+       "n": 16,
+       "micro": 0.9792,
+       "final_pass": 0.875,
+       "tokens": 87717.125,
+       "cost_usd": 0.2497
+      }
+     ]
+    },
+    "easy-7": {
+     "strategy": "single",
+     "reason": "cheapest topology within 2% of the best constraint satisfaction in this cell (1.000 vs best 1.000; $0.0842 per plan)",
+     "candidates": [
+      {
+       "condition": "single",
+       "n": 15,
+       "micro": 1.0,
+       "final_pass": 1.0,
+       "tokens": 54877.7333,
+       "cost_usd": 0.0842
+      },
+      {
+       "condition": "supervisor",
+       "n": 15,
+       "micro": 0.9852,
+       "final_pass": 0.9333,
+       "tokens": 80322.8,
+       "cost_usd": 0.2074
+      },
+      {
+       "condition": "supervisor_verify",
+       "n": 15,
+       "micro": 0.9704,
+       "final_pass": 0.8,
+       "tokens": 105204.4667,
+       "cost_usd": 0.303
+      },
+      {
+       "condition": "sequential",
+       "n": 15,
+       "micro": 0.9259,
+       "final_pass": 0.8,
+       "tokens": 62422.6667,
+       "cost_usd": 0.1546
+      }
+     ]
+    },
+    "hard-3": {
+     "strategy": "single",
+     "reason": "cheapest topology within 2% of the best constraint satisfaction in this cell (0.994 vs best 0.994; $0.0329 per plan)",
+     "candidates": [
+      {
+       "condition": "single",
+       "n": 15,
+       "micro": 0.9944,
+       "final_pass": 0.9333,
+       "tokens": 18298.1333,
+       "cost_usd": 0.0329
+      },
+      {
+       "condition": "supervisor",
+       "n": 15,
+       "micro": 0.9944,
+       "final_pass": 0.9333,
+       "tokens": 44833.4,
+       "cost_usd": 0.1279
+      },
+      {
+       "condition": "supervisor_verify",
+       "n": 15,
+       "micro": 0.9944,
+       "final_pass": 0.9333,
+       "tokens": 65107.8667,
+       "cost_usd": 0.1911
+      },
+      {
+       "condition": "sequential",
+       "n": 15,
+       "micro": 0.9889,
+       "final_pass": 0.8667,
+       "tokens": 33963.0,
+       "cost_usd": 0.0861
+      }
+     ]
+    },
+    "hard-5": {
+     "strategy": "single",
+     "reason": "cheapest topology within 2% of the best constraint satisfaction in this cell (0.994 vs best 0.994; $0.0680 per plan)",
+     "candidates": [
+      {
+       "condition": "single",
+       "n": 15,
+       "micro": 0.9944,
+       "final_pass": 0.9333,
+       "tokens": 46572.8,
+       "cost_usd": 0.068
+      },
+      {
+       "condition": "supervisor",
+       "n": 15,
+       "micro": 0.9667,
+       "final_pass": 0.8667,
+       "tokens": 75888.2,
+       "cost_usd": 0.1872
+      },
+      {
+       "condition": "sequential",
+       "n": 15,
+       "micro": 0.9556,
+       "final_pass": 0.7333,
+       "tokens": 47230.2667,
+       "cost_usd": 0.1182
+      },
+      {
+       "condition": "supervisor_verify",
+       "n": 15,
+       "micro": 0.9278,
+       "final_pass": 0.7333,
+       "tokens": 99844.5333,
+       "cost_usd": 0.2708
+      }
+     ]
+    },
+    "hard-7": {
+     "strategy": "single",
+     "reason": "cheapest topology within 2% of the best constraint satisfaction in this cell (1.000 vs best 1.000; $0.0885 per plan)",
+     "candidates": [
+      {
+       "condition": "single",
+       "n": 15,
+       "micro": 1.0,
+       "final_pass": 1.0,
+       "tokens": 59726.3333,
+       "cost_usd": 0.0885
+      },
+      {
+       "condition": "sequential",
+       "n": 15,
+       "micro": 0.9167,
+       "final_pass": 0.6667,
+       "tokens": 59681.3333,
+       "cost_usd": 0.158
+      },
+      {
+       "condition": "supervisor",
+       "n": 15,
+       "micro": 0.8889,
+       "final_pass": 0.7333,
+       "tokens": 92621.3333,
+       "cost_usd": 0.2327
+      },
+      {
+       "condition": "supervisor_verify",
+       "n": 15,
+       "micro": 0.8833,
+       "final_pass": 0.7333,
+       "tokens": 128698.0,
+       "cost_usd": 0.3441
+      }
+     ]
+    },
+    "medium-3": {
+     "strategy": "single",
+     "reason": "cheapest topology within 2% of the best constraint satisfaction in this cell (0.993 vs best 1.000; $0.0370 per plan)",
+     "candidates": [
+      {
+       "condition": "sequential",
+       "n": 15,
+       "micro": 1.0,
+       "final_pass": 1.0,
+       "tokens": 32821.2,
+       "cost_usd": 0.0826
+      },
+      {
+       "condition": "supervisor_verify",
+       "n": 15,
+       "micro": 1.0,
+       "final_pass": 1.0,
+       "tokens": 64263.1333,
+       "cost_usd": 0.1895
+      },
+      {
+       "condition": "single",
+       "n": 15,
+       "micro": 0.9933,
+       "final_pass": 0.9333,
+       "tokens": 22859.0,
+       "cost_usd": 0.037
+      },
+      {
+       "condition": "supervisor",
+       "n": 15,
+       "micro": 0.9933,
+       "final_pass": 0.9333,
+       "tokens": 45644.6,
+       "cost_usd": 0.1279
+      }
+     ]
+    },
+    "medium-5": {
+     "strategy": "single",
+     "reason": "cheapest topology within 2% of the best constraint satisfaction in this cell (0.980 vs best 0.980; $0.0724 per plan)",
+     "candidates": [
+      {
+       "condition": "single",
+       "n": 15,
+       "micro": 0.98,
+       "final_pass": 0.8667,
+       "tokens": 49757.4667,
+       "cost_usd": 0.0724
+      },
+      {
+       "condition": "supervisor_verify",
+       "n": 15,
+       "micro": 0.9733,
+       "final_pass": 0.8667,
+       "tokens": 105089.7333,
+       "cost_usd": 0.29
+      },
+      {
+       "condition": "supervisor",
+       "n": 15,
+       "micro": 0.96,
+       "final_pass": 0.7333,
+       "tokens": 81776.4667,
+       "cost_usd": 0.203
+      },
+      {
+       "condition": "sequential",
+       "n": 15,
+       "micro": 0.9333,
+       "final_pass": 0.7333,
+       "tokens": 55488.0,
+       "cost_usd": 0.1363
+      }
+     ]
+    },
+    "medium-7": {
+     "strategy": "single",
+     "reason": "cheapest topology within 2% of the best constraint satisfaction in this cell (0.960 vs best 0.973; $0.0825 per plan)",
+     "candidates": [
+      {
+       "condition": "supervisor",
+       "n": 15,
+       "micro": 0.9733,
+       "final_pass": 0.8667,
+       "tokens": 83337.6,
+       "cost_usd": 0.2147
+      },
+      {
+       "condition": "single",
+       "n": 15,
+       "micro": 0.96,
+       "final_pass": 0.8667,
+       "tokens": 48605.9333,
+       "cost_usd": 0.0825
+      },
+      {
+       "condition": "supervisor_verify",
+       "n": 15,
+       "micro": 0.9267,
+       "final_pass": 0.7333,
+       "tokens": 114611.6,
+       "cost_usd": 0.3174
+      },
+      {
+       "condition": "sequential",
+       "n": 15,
+       "micro": 0.9067,
+       "final_pass": 0.7333,
+       "tokens": 63461.2667,
+       "cost_usd": 0.1665
+      }
+     ]
+    }
+   }
+  }
+ }
+}

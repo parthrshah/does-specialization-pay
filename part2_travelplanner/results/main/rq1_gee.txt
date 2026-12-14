@@ -1,0 +1,75 @@
+== anthropic:claude-haiku-5-5 · cap 250000 · episodes=720
+
+final pass by condition x level:
+level               easy   hard  medium
+condition                              
+sequential         0.683  0.700   0.633
+single             0.783  0.850   0.700
+supervisor         0.650  0.783   0.700
+supervisor_verify  0.650  0.683   0.633
+
+final pass by condition x days:
+days                   3      5      7
+condition                             
+sequential         0.850  0.600  0.567
+single             0.800  0.767  0.767
+supervisor         0.833  0.667  0.633
+supervisor_verify  0.783  0.617  0.567
+
+                               GEE Regression Results                              
+===================================================================================
+Dep. Variable:                  final_pass   No. Observations:                  720
+Model:                                 GEE   No. clusters:                      180
+Method:                        Generalized   Min. cluster size:                   4
+                      Estimating Equations   Max. cluster size:                   4
+Family:                           Binomial   Mean cluster size:                 4.0
+Dependence structure:         Exchangeable   Num. iterations:                     7
+Date:                     Mon, 14 Dec 2026   Scale:                           1.000
+Covariance type:                    robust   Time:                         13:17:24
+=============================================================================================================================================
+                                                                                coef    std err          z      P>|z|      [0.025      0.975]
+---------------------------------------------------------------------------------------------------------------------------------------------
+Intercept                                                                     1.4155      0.409      3.457      0.001       0.613       2.218
+C(condition, Treatment('single'))[T.sequential]                               0.3663      0.310      1.180      0.238      -0.242       0.975
+C(condition, Treatment('single'))[T.supervisor]                              -0.0952      0.461     -0.207      0.836      -0.999       0.808
+C(condition, Treatment('single'))[T.supervisor_verify]                       -0.1617      0.430     -0.376      0.707      -1.005       0.682
+C(level)[T.hard]                                                              0.4153      0.468      0.887      0.375      -0.502       1.332
+C(level)[T.medium]                                                           -0.4282      0.413     -1.036      0.300      -1.238       0.382
+C(days)[T.5]                                                                 -0.2037      0.440     -0.463      0.643      -1.065       0.658
+C(days)[T.7]                                                                 -0.1760      0.449     -0.392      0.695      -1.056       0.704
+C(condition, Treatment('single'))[T.sequential]:C(level)[T.hard]             -0.3556      0.419     -0.849      0.396      -1.176       0.465
+C(condition, Treatment('single'))[T.supervisor]:C(level)[T.hard]              0.2472      0.487      0.507      0.612      -0.708       1.202
+C(condition, Treatment('single'))[T.supervisor_verify]:C(level)[T.hard]      -0.2876      0.482     -0.596      0.551      -1.233       0.658
+C(condition, Treatment('single'))[T.sequential]:C(level)[T.medium]            0.1988      0.395      0.504      0.615      -0.575       0.972
+C(condition, Treatment('single'))[T.supervisor]:C(level)[T.medium]            0.6760      0.466      1.452      0.147      -0.237       1.589
+C(condition, Treatment('single'))[T.supervisor_verify]:C(level)[T.medium]     0.3613      0.469      0.770      0.441      -0.558       1.281
+C(condition, Treatment('single'))[T.sequential]:C(days)[T.5]                 -1.1248      0.381     -2.955      0.003      -1.871      -0.379
+C(condition, Treatment('single'))[T.supervisor]:C(days)[T.5]                 -0.7320      0.482     -1.518      0.129      -1.677       0.213
+C(condition, Treatment('single'))[T.supervisor_verify]:C(days)[T.5]          -0.6055      0.399     -1.519      0.129      -1.387       0.176
+C(condition, Treatment('single'))[T.sequential]:C(days)[T.7]                 -1.2702      0.343     -3.703      0.000      -1.943      -0.598
+C(condition, Treatment('single'))[T.supervisor]:C(days)[T.7]                 -0.8751      0.440     -1.990      0.047      -1.737      -0.013
+C(condition, Treatment('single'))[T.supervisor_verify]:C(days)[T.7]          -0.8191      0.446     -1.836      0.066      -1.694       0.055
+==============================================================================
+Skew:                         -0.8062   Kurtosis:                      -1.0747
+Centered skew:                -0.2627   Centered kurtosis:              1.6241
+==============================================================================
+
+== anthropic:claude-sonnet-5-5 · cap 250000 · episodes=720
+
+final pass by condition x level:
+level               easy   hard  medium
+condition                              
+sequential         0.833  0.817   0.800
+single             0.967  0.967   0.917
+supervisor         0.883  0.867   0.867
+supervisor_verify  0.883  0.833   0.883
+
+final pass by condition x days:
+days                   3      5      7
+condition                             
+sequential         0.900  0.817  0.733
+single             0.950  0.933  0.967
+supervisor         0.933  0.867  0.817
+supervisor_verify  0.983  0.867  0.750
+
+GEE skipped: some condition x tier x length cells are all-pass or all-fail (separation). Report the stratified tables and per-tier paired tests instead.

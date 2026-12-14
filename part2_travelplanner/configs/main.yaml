@@ -1,0 +1,18 @@
+# RQ1 (complexity) + RQ2 (topology under equal compute). All 180 validation queries,
+# all four conditions, two backbones: 180 x 4 x 2 = 1,440 episodes.
+# Planned contrasts (Holm, 3): sequential, supervisor and supervisor_verify vs. single.
+# Quality-vs-budget curves come from per-round snapshots of these cap-B runs
+# ("anytime" curves); configs/anytime_check.yaml validates them with separate caps.
+name: main
+models: ["TBD:model-a", "TBD:model-b"]    # e.g. --model groq:openai/gpt-oss-120b --model <api model>
+conditions: [single, sequential, supervisor, supervisor_verify]
+split: validation
+budgets: [{cap: 48000, reserve: 6000}]   # re-set from the pilot: B_high
+refine_rounds: 3
+verify: llm
+faults: [{mode: none, target: random}]
+seeds: [0]
+concurrency: 6
+# Reasoning models: pin the effort for every condition and leave room for reasoning tokens.
+# model_kwargs: {"groq:openai/gpt-oss-120b": {reasoning_effort: low}}
+# step_max_out: 2048
