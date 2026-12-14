@@ -1,7 +1,7 @@
 # Does Specialization Pay?
 ### Decomposition, not specialization: a pre-specified, compute-matched test of when LLM agent teams beat a single agent
 
-**Team 46** · Mayura Zadane, Parth R. Shah, Ashish Jaiswal · CS 6180 Generative AI, Khoury College of Computer
+**Team 46** · Parth R. Shah, Mayura Zadane, Ashish Jaiswal · CS 6180 Generative AI, Khoury College of Computer
 Sciences, Northeastern University · supervised by Prof. Ryan Rad · December 2026
 
 📄 **Course report:** [`paper/main.pdf`](paper/main.pdf) (NeurIPS template, IEEE-style numbered references, 12 pages, 12 figures and 6 tables, answer-first structure) · 📚 **Extended manuscript:** [`paper/journal/main.pdf`](paper/journal/main.pdf) · 🧭 **Prototype:** [`prototype/`](prototype/) ·
@@ -115,7 +115,7 @@ version described is mostly a last-day effect.
 ├── docs/                   NeurIPS paper checklist with section pointers
 ├── scripts/                export (with secret scan), self-contained LaTeX sources, compact bibliography, screenshots
 ├── results/                generated CSVs (part1/, part2/, journal/)
-├── part1_tripmate/         Part 1: Mayura's TripMate (LangGraph agents, MCP tools, web app) + experiment harness
+├── part1_tripmate/         Part 1: TripMate (LangGraph agents, MCP tools, web app) + experiment harness
 │   ├── core/               agents, graphs (pipeline, hub, single, single day-by-day), verifier, grader, LLM clients
 │   ├── docs/               pre-specified analysis plans for RQ4-RQ11 with dated amendments, errata and outcomes
 │   ├── experiments/        runner, config, tasks (15 + 12 held-out + 24 long), frozen tool cache, results/, plans/
@@ -189,7 +189,7 @@ Part 2 harness: `part2_travelplanner/requirements.txt` (pandas, statsmodels, Duc
 
 | | |
 |---|---|
-| **Mayura Zadane** | TripMate design and implementation, Part 1 Llama runs, grader correction, statistics plan |
+| **Parth R. Shah and Mayura Zadane** | TripMate design and implementation, Part 1 Llama runs, grader correction, statistics plan |
 | **Parth R. Shah** | Part 2 compute-parity harness and pilot, Claude Haiku sweep, bridging, replication, factorial and follow-up experiments, validity audit, TripMate Router |
 | **Ashish Jaiswal** | Claude Sonnet replication, Part 2 error-injection study |
 

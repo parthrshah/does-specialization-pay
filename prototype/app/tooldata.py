@@ -3,7 +3,7 @@
 Two sources:
 * frozen cache (default): the Tavily / OpenWeather / AviationStack results the experiments used,
   for the 21 benchmark cities. Works offline and makes runs reproducible.
-* live tools (optional): Mayura's MCP client fetches hotels and weather for any city when
+* live tools (optional): the TripMate MCP client fetches hotels and weather for any city when
   TAVILY_API_KEY and OPENWEATHER_API_KEY are set and TRIPMATE_LIVE_TOOLS=1.
 """
 from __future__ import annotations

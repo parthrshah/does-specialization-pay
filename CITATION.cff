@@ -2,10 +2,10 @@ cff-version: 1.2.0
 message: "If you use this code or data, please cite it as below."
 title: "Decomposition, Not Specialization: A Pre-Specified, Compute-Matched Test of When LLM Agent Teams Beat a Single Agent"
 authors:
-  - family-names: Zadane
-    given-names: Mayura
   - family-names: Shah
     given-names: Parth R.
+  - family-names: Zadane
+    given-names: Mayura
   - family-names: Jaiswal
     given-names: Ashish
 affiliation: "Khoury College of Computer Sciences, Northeastern University"
