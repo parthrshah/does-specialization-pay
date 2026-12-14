@@ -1,0 +1,23 @@
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\caption{\textbf{Agreement between the deterministic grader and an independent LLM judge} (Claude Sonnet~5.5; stratified sample of 200 plans, 195 parsable verdicts). Raw agreement, Cohen's $\kappa$ and prevalence-adjusted $\kappa$ (PABAK). $\kappa$ is undefined or uninformative when a check almost always passes.}
+\label{tab:judge}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+ & & \multicolumn{1}{c}{Judge} & \multicolumn{3}{c}{\textbf{Reported grader}} & \multicolumn{3}{c}{\textbf{Strict grader}} \\
+\cmidrule(lr){4-6}\cmidrule(l){7-9}
+Check & $n$ & pass (\%) & Agree (\%) & $\kappa$ & PABAK & Agree (\%) & $\kappa$ & PABAK \\
+\midrule
+Number of days & 195 & 93 & 94.4 & 0.61 & 0.89 & 94.4 & 0.61 & 0.89 \\
+Every city & 195 & 100 & 100.0 & -- & 1.00 & 100.0 & -- & 1.00 \\
+Within budget & 195 & 97 & 96.9 & -- & 0.94 & 96.9 & -- & 0.94 \\
+Hotel named & 195 & 100 & 100.0 & -- & 1.00 & 100.0 & -- & 1.00 \\
+Required feature present & 389 & 79 & 82.8 & 0.28 & 0.66 & 82.8 & 0.28 & 0.66 \\
+Daily rule on every day & 113 & 20 & 78.8 & 0.48 & 0.57 & 87.6 & 0.65 & 0.75 \\
+\addlinespace
+Whole plan & 195 & 33 & 75.9 & 0.52 & 0.52 & 79.5 & 0.58 & 0.59 \\
+\bottomrule
+\end{tabular}}
+\end{table}

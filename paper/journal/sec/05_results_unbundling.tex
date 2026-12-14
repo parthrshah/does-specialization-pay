@@ -1,0 +1,42 @@
+% =====================================================================
+\section{Taking the team apart}
+\label{sec:unbundle}
+
+The bridge experiments point to output decomposition. The experiments of this section test that reading and then decompose ``decomposition'' itself. They use 24 long trips (10 to 14 days, three or four cities, three requirements including a daily food rule), on which the one-call designs fail often enough to leave room for any ingredient to help. Unless stated otherwise the model is Claude Haiku~5.5 with output caps $\times3$ and three repeats per trip and arm.
+
+\subsection{Roles $\times$ output decomposition}
+\label{sec:factorial}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{jf_factorial.pdf}
+  \caption{\textbf{Roles $\times$ output decomposition.} (a) The original experiment on trips L01--L12, (b) the replication on 12 new trips, (c) both pooled. Filled markers: reported grader with Wilson 95\% intervals; small hollow markers: strict grader; diamonds and triangles: the two one-call controls. (d) Valid plans per trip and arm (share of three repeats, reported grader); trips are ordered by length.}
+  \label{fig:factorial}
+\end{figure}
+
+\input{tables/tab_factorial}
+\input{tables/tab_contrasts}
+
+RQ6 crosses \emph{roles} (one generalist or five specialists) with \emph{output decomposition} (the plan written in one call or three days per call) on the 12 long trips L01 to L12. The plan named three confirmatory hypotheses: a positive main effect of decomposition (H6a), a roles main effect near zero (H6b) and no interaction (H6c). RQ6b repeats the experiment on 12 new trips, with the confirmatory family changed in advance to the decomposition effect (R6a), equivalence of the roles effect within $\pm15$\pp\ (R6b) and a one-sided test of the team's deficit under decomposition that RQ6 had shown (R6c).
+
+\paragraph{Decomposition: large, replicated.} Writing three days per call raises valid plans from \num{f_rq6_g0_single}\% to \num{f_rq6_g0_single_dbd}\% for the generalist and from \num{f_rq6_g0_pipeline}\% to \num{f_rq6_g0_pipeline_dbd}\% for the team in RQ6, and from \num{f_rq6b_g0_single}\% to \num{f_rq6b_g0_single_dbd}\% and from \num{f_rq6b_g0_pipeline}\% to \num{f_rq6b_g0_pipeline_dbd}\% in the replication (Figure~\ref{fig:factorial}, Table~\ref{tab:factorial}). The main effect is \num{c_rq6_g0_dec}\pp\ in RQ6 (CI \num{c_rq6_g0_dec_ci}; \num{c_rq6_g0_dec_b} trips better, \num{c_rq6_g0_dec_w} worse; Holm \num{c_rq6_g0_dec_holme}) and \num{c_rq6b_g0_dec}\pp\ in RQ6b (CI \num{c_rq6b_g0_dec_ci}; \num{c_rq6b_g0_dec_b} better, \num{c_rq6b_g0_dec_w} worse; Holm \num{c_rq6b_g0_dec_holme}). Pooled over the 24 trips it is \num{c_pooled_g0_dec}\pp\ (CI \num{c_pooled_g0_dec_ci}), with \num{c_pooled_g0_dec_b} trips better and \num{c_pooled_g0_dec_w} worse (Table~\ref{tab:contrasts}). Under the strict grader the effect for the generalist alone is \num{c_pooled_g1_dbd_single}\pp.
+
+\paragraph{Roles: no benefit; equivalence not shown.} The roles main effect is \num{c_rq6_g0_roles}\pp\ in RQ6 (CI \num{c_rq6_g0_roles_ci}) and \num{c_rq6b_g0_roles}\pp\ in RQ6b (CI \num{c_rq6b_g0_roles_ci}). The replication interval is not inside the pre-specified margin of $\pm15$\pp, so R6b, the equivalence claim, is not established. Pooled, the estimate is \num{c_pooled_g0_roles}\pp\ (CI \num{c_pooled_g0_roles_ci}; sign test \num{c_pooled_g0_roles_pe}, permutation test \num{c_pooled_g0_roles_perme}). The data rule out a benefit of roles of more than a point; they do not rule out a cost of up to 17\pp.
+
+\paragraph{The team's deficit under decomposition is a consistency problem of the frame.} In RQ6 the interaction was negative (\num{c_rq6_g0_int}\pp, CI \num{c_rq6_g0_int_ci}): decomposition helped the generalist more than the team, and with both decomposed the team was \num{f_rq6_g0_pipeline_dbd}\% valid against \num{f_rq6_g0_single_dbd}\%. Two qualifications are needed. First, the sign test for the interaction is \num{c_rq6_g0_int_pe} (Holm \num{c_rq6_g0_int_holm}; \num{c_rq6_g0_int_b} trip better, \num{c_rq6_g0_int_w} worse, \num{c_rq6_g0_int_t} tied), not the smaller value that an earlier version of our analysis reported after miscounting four tied trips. Second, the interaction did not replicate: it is \num{c_rq6b_g0_int}\pp\ in RQ6b (CI \num{c_rq6b_g0_int_ci}) and \num{c_pooled_g0_int}\pp\ pooled (CI \num{c_pooled_g0_int_ci}). What did recur is the simple contrast with both designs decomposed: the team is \num{c_rq6b_g0_pdbd_dbd}\pp\ below the generalist in RQ6b (CI \num{c_rq6b_g0_pdbd_dbd_ci}; one-sided \num{c_rq6b_g0_pdbd_dbd_p1e}, Holm \num{c_rq6b_g0_pdbd_dbd_holm}, so R6c is not confirmed on its own) and \num{c_pooled_g0_pdbd_dbd}\pp\ below it pooled (CI \num{c_pooled_g0_pdbd_dbd_ci}; sign test \num{c_pooled_g0_pdbd_dbd_pe}, permutation \num{c_pooled_g0_pdbd_dbd_perme}).
+
+The failing plans explain this deficit. Of the \num{ftp_pipeline_dbd_g0_fail} day-by-day team plans that fail, \num{ftp_pipeline_dbd_g0_days} fail the day count and \num{ftp_pipeline_dbd_g0_daily} the daily rule. Their day sections are complete and compliant; the frame that the final agent writes separately disagrees with them (an outline that is one day too long, a summary that names a ``Day~$D{+}1$'', a JSON field with the wrong number of days). Under the structural grader, which takes the day count from the day headings alone, the team is \num{f_pooled_g2_pipeline_dbd}\% valid and the contrast is \num{c_pooled_g2_pdbd_dbd}\pp\ (CI \num{c_pooled_g2_pdbd_dbd_ci}). This is a hand-off cost in a specific form: two agents write two parts of one document and the parts disagree. It is not evidence that specialists write worse days.
+
+\paragraph{What fails in one call.} For the one-call designs the failures are of one kind. Of the \num{ftp_single_g0_fail} failing plans of the one-call generalist (of \num{ftp_single_g0_runs}), \num{ftp_single_g0_daily} fail the daily rule; for the one-call team it is \num{ftp_pipeline_g0_daily} of \num{ftp_pipeline_g0_fail}. Section~\ref{sec:mechanism} looks at these plans day by day.
+
+\subsection{Is it the wording, or the distance to the instruction?}
+\label{sec:controls}
+
+The day-by-day calls end with a sentence that the one-call prompt lacks (``Respect every requirement in the request on EVERY day \ldots''). Two one-call controls test whether that sentence, or the nearness of the rules to the days, explains the effect.
+
+\paragraph{Wording alone does little.} The one-call agent with exactly that sentence reaches \num{f_pooled_g0_single_emph}\% valid plans against \num{f_pooled_g0_single}\% without it (\num{c_pooled_g0_emph_single}\pp, CI \num{c_pooled_g0_emph_single_ci}; \num{c_pooled_g0_emph_single_pe}) and stays \num{c_pooled_g0_dbd_emph_0}\pp\ below day by day (\num{c_pooled_g0_dbd_emph_b} trips better, \num{c_pooled_g0_dbd_emph_w} worse).
+
+\paragraph{Restating the rules helps, and is not enough.} Asking the agent to restate the requirements under every day heading lifts it to \num{f_pooled_g0_single_restate}\% (\num{c_pooled_g0_rest_single}\pp, CI \num{c_pooled_g0_rest_single_ci}; \num{c_pooled_g0_rest_single_pe}). Day by day is still \num{c_pooled_g0_dbd_rest}\pp\ better (CI \num{c_pooled_g0_dbd_rest_ci}; \num{c_pooled_g0_dbd_rest_b} trips better, \num{c_pooled_g0_dbd_rest_w} worse; \num{c_pooled_g0_dbd_rest_pe}) at a similar number of tokens (\num{ft_pooled_single_restate} against \num{ft_pooled_single_dbd}). Section~\ref{sec:recall} shows what goes wrong inside these plans: the rule is restated on every day and still not applied on some.
+
+\input{sec/05b_units}
+\input{sec/05c_sonnet}

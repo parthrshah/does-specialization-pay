@@ -1,0 +1,23 @@
+% Figure. TripMate Router: the released prototype that turns the evidence into a deployment rule.
+\begin{tikzpicture}[x=1mm, y=1mm, font=\scriptsize, >={Stealth[length=3.8pt]},
+  b/.style={draw=black!60, rounded corners=1.6pt, text width=22.5mm, minimum height=13.5mm, align=center, inner sep=1.5pt,
+    execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000\tolerance=9000\emergencystretch=3em}},
+  io/.style={b, fill=blue!8}, core/.style={b, fill=orange!18}, chk/.style={b, fill=yellow!30}, ev/.style={b, fill=green!11},
+  side/.style={b, fill=gray!10}]
+\node[io]   (req)   at (13,0)   {\textbf{Request}\\free text, model choice};
+\node[core] (parse) at (40,0)   {\textbf{Parser}\\days, cities, budget, rules $\rightarrow$ checks};
+\node[core] (route) at (67,0)   {\textbf{Router}\\best design for this model and tier};
+\node[core] (planr) at (94,0)   {\textbf{Planner}\\single $\cdot$ day by day $\cdot$ pipeline $\cdot$ hub};
+\node[chk]  (cks)   at (121,0)  {\textbf{Check points}\\zero-token, fail-closed};
+\node[chk]  (grade) at (148,0)  {\textbf{Strict grader}\\one verdict per requirement};
+\node[ev]   (exp)   at (40,-20)  {\textbf{Experiments}\\\num{n_part1} TripMate runs};
+\node[ev]   (pol)   at (67,-20)  {\texttt{policy.json}\\valid-plan rate and tokens per design};
+\node[side] (guard) at (94,-20)  {\textbf{Guards}\\API key, rate limit, daily spend cap};
+\node[side] (replay) at (121,-20) {\textbf{Replay}\\every recorded run, no API key};
+\node[io]   (resp)  at (148,-20) {\textbf{Response}\\plan, checks, evidence, tokens, cost};
+\draw[->] (req) -- (parse); \draw[->] (parse) -- (route); \draw[->] (route) -- (planr);
+\draw[->] (planr) -- (cks); \draw[->] (cks) -- (grade); \draw[->] (grade) -- (resp);
+\draw[->] (exp) -- (pol); \draw[->] (pol) -- (route);
+\draw[->, dashed] (guard) -- (planr);
+\draw[->] (replay) -- (resp);
+\end{tikzpicture}

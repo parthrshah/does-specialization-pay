@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\caption{\textbf{Roles $\times$ decomposition on long trips: original experiment (RQ6), direct replication on 12 new trips (RQ6b) and pooled.} Valid plans in \% with Wilson 95\% intervals (36 runs per arm and experiment; Claude Haiku~5.5, output caps $\times3$). Reported grader unless marked strict.}
+\label{tab:factorial}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{@{}lccccrr@{}}
+\toprule
+Arm & RQ6 & RQ6b & Pooled & Pooled, strict & Tokens & Calls \\
+\midrule
+Single agent, one call & 39 (25--55) & 42 (27--58) & 40 (30--52) & 11 (6--20) & 24.1k & 2.0 \\
+\quad + EVERY-day line (control) & 56 (40--70) & 56 (40--70) & 56 (44--66) & 38 (27--49) & 24.9k & 2.0 \\
+\quad + rules restated (control) & 67 (50--80) & 69 (53--82) & 68 (57--78) & 47 (36--59) & 26.5k & 2.0 \\
+\addlinespace
+Single agent, day by day & 100 (90--100) & 94 (82--98) & 97 (90--99) & 97 (90--99) & 27.5k & 5.3 \\
+\addlinespace
+Team (5 agents), one call & 47 (32--63) & 28 (16--44) & 38 (27--49) & 18 (11--28) & 21.8k & 5.0 \\
+Team (5 agents), day by day & 86 (71--94) & 81 (65--90) & 83 (73--90) & 83 (73--90) & 36.9k & 9.3 \\
+\bottomrule
+\end{tabular}}
+\end{table}

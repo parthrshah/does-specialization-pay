@@ -1,7 +1,7 @@
 grader,contrast,trips,mean_diff,ci_lo,ci_hi,wins,ties,losses,sign_p,holm_p
 lenient,"H6a decomposition (mean of dbd-single, pdbd-pipeline)",12,0.5,0.375,0.625,12,0,0,0.0005,0.0015
-lenient,"H6b roles (mean of pipeline-single, pdbd-dbd)",12,-0.028,-0.125,0.069,4,3,5,1.0,1.0
-lenient,H6c interaction ((pdbd-pipeline)-(dbd-single)),12,-0.222,-0.389,-0.056,1,3,8,0.0391,0.0781
+lenient,"H6b roles (mean of pipeline-single, pdbd-dbd)",12,-0.028,-0.125,0.069,4,4,4,1.0,1.0
+lenient,H6c interaction ((pdbd-pipeline)-(dbd-single)),12,-0.222,-0.389,-0.056,1,4,7,0.0703,0.1406
 lenient,single_dbd - single,12,0.611,0.444,0.778,11,1,0,0.001,
 lenient,pipeline_dbd - pipeline,12,0.389,0.25,0.528,10,2,0,0.002,
 lenient,pipeline - single,12,0.083,-0.056,0.222,5,5,2,0.4531,
@@ -11,8 +11,8 @@ lenient,single_emph - single,12,0.167,-0.028,0.389,6,3,3,0.5078,
 lenient,single_restate - single,12,0.278,0.111,0.472,8,3,1,0.0391,
 lenient,single_dbd - single_restate,12,0.333,0.139,0.528,7,5,0,0.0156,
 strict,"H6a decomposition (mean of dbd-single, pdbd-pipeline)",12,0.778,0.694,0.861,12,0,0,0.0005,0.0015
-strict,"H6b roles (mean of pipeline-single, pdbd-dbd)",12,-0.0,-0.083,0.083,4,3,5,1.0,1.0
-strict,H6c interaction ((pdbd-pipeline)-(dbd-single)),12,-0.278,-0.472,-0.083,1,3,8,0.0391,0.0781
+strict,"H6b roles (mean of pipeline-single, pdbd-dbd)",12,-0.0,-0.083,0.083,4,5,3,1.0,1.0
+strict,H6c interaction ((pdbd-pipeline)-(dbd-single)),12,-0.278,-0.472,-0.083,1,4,7,0.0703,0.1406
 strict,single_dbd - single,12,0.917,0.833,1.0,12,0,0,0.0005,
 strict,pipeline_dbd - pipeline,12,0.639,0.472,0.806,11,1,0,0.001,
 strict,pipeline - single,12,0.139,0.0,0.278,7,3,2,0.1797,

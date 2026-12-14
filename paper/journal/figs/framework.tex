@@ -1,0 +1,36 @@
+% Figure 1. Conceptual framework: what a specialist team bundles, which experiment isolates each ingredient,
+% and what we found. All numbers are macros from numbers.tex (generated from the run logs).
+\begin{tikzpicture}[x=1mm, y=1mm, font=\scriptsize, >={Stealth[length=4pt]},
+  box/.style={draw=black!65, rounded corners=1.6pt, text width=27.2mm, align=center, inner sep=1.4pt,
+    execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000\tolerance=9000\emergencystretch=3em}},
+  ing/.style={box, minimum height=17mm},
+  iso/.style={box, minimum height=15.5mm, fill=white, draw=black!45},
+  fnd/.style={box, minimum height=20mm, draw=black!45},
+  rowlab/.style={font=\scriptsize\bfseries, text=black!70, rotate=90, anchor=center}]
+% ---- row 1: ingredients
+\node[ing, fill=gray!16]   (R) at (27,0)   {{\footnotesize\textbf{R\enspace Role prompts}}\\[1.5pt]``You are the Hotel Agent'':\\one specialty per agent};
+\node[ing, fill=blue!10]   (C) at (57.5,0) {{\footnotesize\textbf{C\enspace Context isolation}}\\[1.5pt]each call starts from a short, fresh context};
+\node[ing, fill=orange!22] (D) at (88,0)   {{\footnotesize\textbf{D\enspace Dedicated writing calls}}\\[1.5pt]the long output gets its own call(s), instruction adjacent};
+\node[ing, fill=red!10]    (H) at (118.5,0){{\footnotesize\textbf{H\enspace Hand-offs}}\\[1.5pt]information crosses agent boundaries as summaries};
+\node[ing, fill=yellow!32] (V) at (149,0)  {{\footnotesize\textbf{V\enspace Check points}}\\[1.5pt]boundaries where an output can be verified};
+\node[draw=black!55, dashed, rounded corners=4pt, fit=(R)(C)(D)(H)(V), inner sep=2.6pt] (team) {};
+\node[font=\footnotesize\bfseries, anchor=south] at (team.north) {What a team of specialist agents bundles};
+% ---- row 2: how each ingredient is isolated
+\node[iso] (iR) at (27,-21.5)   {Roles $\times$ decomposition factorial on 24 long trips\\(RQ6, RQ6b)};
+\node[iso] (iC) at (57.5,-21.5) {The same day-by-day calls inside one conversation, nothing reset\\(RQ9)};
+\node[iso] (iD) at (88,-21.5)   {One agent: skeleton call, then 1, 3, 5, 7 or all days per call\\(RQ4--RQ8)};
+\node[iso] (iH) at (118.5,-21.5){Teams vs.\ one agent under one token cap; team writing day by day\\(TravelPlanner, RQ6)};
+\node[iso] (iV) at (149,-21.5)  {Planted false facts; rule checks vs.\ an LLM verifier\\(RQ3)};
+% ---- row 3: findings
+\node[fnd, fill=gray!10]   (fR) at (27,-44.5)   {\textbf{No measurable gain.}\\Roles main effect \num{c_pooled_g0_roles} points\\(95\% CI \num{c_pooled_g0_roles_ci})};
+\node[fnd, fill=gray!10]   (fC) at (57.5,-44.5) {\textbf{Not needed for compliance.}\\\num{kp_single_conv_g0}\% valid without a reset, \num{kp_single_dbd_g0}\% with;\\a reset uses \num{kp_tokratio_conv_dbd}$\times$ fewer tokens};
+\node[fnd, fill=green!12]  (fD) at (88,-44.5)   {\textbf{The main driver.}\\\num{c_pooled_g0_dec} points (\num{c_pooled_g0_dec_wl} trips);\\\num{kp_share_call_g0}\% of the gain from one separate call for the days};
+\node[fnd, fill=red!7]     (fH) at (118.5,-44.5){\textbf{A cost.}\\Lost fields and inconsistent frames; 1.5--4.1$\times$ the dollars per plan};
+\node[fnd, fill=green!12]  (fV) at (149,-44.5)  {\textbf{Works if fail-closed.}\\Planted facts passed on: \num{ck_closed_llama} and \num{ck_closed_haiku};\\fail-open: \num{ck_open}};
+\foreach \a/\b/\c in {R/iR/fR, C/iC/fC, D/iD/fD, H/iH/fH, V/iV/fV}{
+  \draw[->, black!60] (\a) -- (\b);
+  \draw[->, black!60] (\b) -- (\c);}
+\node[rowlab] at (8.5,0) {Ingredient};
+\node[rowlab] at (8.5,-21.5) {Isolated by};
+\node[rowlab] at (8.5,-44.5) {Finding};
+\end{tikzpicture}

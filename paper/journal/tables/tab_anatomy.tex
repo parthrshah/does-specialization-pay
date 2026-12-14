@@ -1,0 +1,42 @@
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\caption{\textbf{Two kinds of missed day.} Days of one-call plans that do not state the daily food rule, split by whether the day names any meal (a fixed list of meal words, Appendix~\ref{app:anatomy}). On ordinary days the rule is usually missing next to a meal that is named; on the last day there is usually no meal at all. Words: median length of the day's text.}
+\label{tab:anatomy}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{\textbf{Days missing the rule}} & \textbf{Of these,} & \multicolumn{2}{c}{\textbf{Median words}} \\
+\cmidrule(lr){3-4}\cmidrule(l){6-7}
+Design & Day & $n$ / days & share & \textbf{a meal is named} & missing & stating \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{Claude Haiku 5.5, 10--14 days}} \\
+Single, one call & ordinary & 113 / 780 & 14\% & 70 (62\%) & 24 & 27 \\
+ & last & 47 / 72 & 65\% & 7 (15\%) & 20 & 30 \\
+\quad + EVERY-day line & ordinary & 70 / 780 & 9\% & 60 (86\%) & 33 & 29 \\
+ & last & 26 / 72 & 36\% & 7 (27\%) & 22 & 32 \\
+\quad + rules restated & ordinary & 32 / 780 & 4\% & 30 (94\%) & 38 & 34 \\
+ & last & 21 / 72 & 29\% & 12 (57\%) & 23 & 32 \\
+Team, one call & ordinary & 106 / 780 & 14\% & 85 (80\%) & 36 & 37 \\
+ & last & 38 / 72 & 53\% & 12 (32\%) & 28 & 34 \\
+\addlinespace
+\multicolumn{7}{@{}l}{\emph{Claude Haiku 5.5, 7--9 days}} \\
+Single, one call & ordinary & 19 / 218 & 9\% & 15 (79\%) & 34 & 35 \\
+ & last & 12 / 28 & 43\% & 3 (25\%) & 21 & 34 \\
+Team, one call & ordinary & 33 / 353 & 9\% & 18 (55\%) & 39 & 45 \\
+ & last & 29 / 44 & 66\% & 11 (38\%) & 30 & 33 \\
+\addlinespace
+\multicolumn{7}{@{}l}{\emph{Llama 3.1 8B + 3.3 70B, 7--9 days}} \\
+Single, one call & ordinary & 36 / 136 & 26\% & 12 (33\%) & 26 & 29 \\
+ & last & 16 / 20 & 80\% & 1 (6\%) & 21 & 29 \\
+Team, one call & ordinary & 12 / 272 & 4\% & 12 (100\%) & 35 & 64 \\
+ & last & 28 / 40 & 70\% & 1 (4\%) & 34 & 42 \\
+\addlinespace
+\multicolumn{7}{@{}l}{\emph{Claude Sonnet 5.5, 10--14 days}} \\
+Single, one call & ordinary & 64 / 260 & 25\% & 53 (83\%) & 37 & 31 \\
+ & last & 18 / 24 & 75\% & 9 (50\%) & 32 & 32 \\
+Team, one call & ordinary & 45 / 260 & 17\% & 39 (87\%) & 53 & 53 \\
+ & last & 8 / 24 & 33\% & 2 (25\%) & 38 & 50 \\
+\bottomrule
+\end{tabular}}
+\end{table}

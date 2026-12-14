@@ -1,0 +1,59 @@
+% Figure. Anatomy of the calls: where the rule is stated and where the days are written.
+\begin{tikzpicture}[x=1mm, y=1mm, font=\scriptsize, >={Stealth[length=3.6pt]},
+  seg/.style={draw=black!55, minimum height=6.2mm, inner sep=1pt, align=center, font=\tiny},
+  pr/.style={seg, fill=gray!14}, rl/.style={seg, fill=green!22, draw=green!45!black},
+  ou/.style={seg, fill=blue!8}, dy/.style={seg, fill=orange!28, draw=orange!70!black},
+  ld/.style={seg, fill=red!22, draw=red!60!black},
+  ttl/.style={anchor=west, font=\scriptsize\bfseries}, lbl/.style={anchor=east, font=\tiny, text=black!65, align=right},
+  res/.style={anchor=west, font=\tiny, align=left}]
+% ---------------- (a) one call
+\node[ttl] at (0,0) {(a) Whole plan in one call};
+\node[lbl] at (15,-7) {prompt};
+\node[rl, minimum width=24mm, anchor=west] (a1) at (16,-7) {request with its rules};
+\node[pr, minimum width=40mm, anchor=west] (a2) at (a1.east) {raw tool data: hotels, weather, airports};
+\node[pr, minimum width=16mm, anchor=west] (a3) at (a2.east) {output format};
+\node[lbl] at (15,-15) {output};
+\node[ou, minimum width=9mm, anchor=west]  (o1) at (16,-15) {JSON};
+\node[ou, minimum width=31mm, anchor=west] (o2) at (o1.east) {summary, flights, hotels, weather};
+\node[dy, minimum width=10mm, anchor=west] (o3) at (o2.east) {Day 1};
+\node[dy, minimum width=10mm, anchor=west] (o4) at (o3.east) {Day 2};
+\node[dy, minimum width=9mm, anchor=west]  (o5) at (o4.east) {\dots};
+\node[dy, minimum width=13mm, anchor=west] (o6) at (o5.east) {Day $D{-}1$};
+\node[ld, minimum width=11mm, anchor=west] (o7) at (o6.east) {Day $D$};
+\node[ou, minimum width=17mm, anchor=west] (o8) at (o7.east) {budget, advice};
+\draw[decorate, decoration={brace, amplitude=3pt, mirror}] (o3.south west) -- (o6.south east)
+  node[midway, below=3.2pt, font=\tiny, align=center] {ordinary days: rule stated on \num{an_single_ord}\% (Haiku), \num{an_son_ord}\% (Sonnet)};
+\draw[<-, red!60!black] (o7.south) -- ++(0,-8.2) node[below, font=\tiny, text=red!60!black, align=center] {last day: \num{an_single_last}\%, \num{an_son_last}\%};
+\node[res] at (99,-7) {one context holds the rules, the tool data\\and the whole output written so far};
+% ---------------- (b) dedicated calls, fresh context
+\node[ttl] at (0,-34) {(b) Day by day: a skeleton call, then the days in dedicated calls with a fresh context};
+\node[lbl] at (15,-41) {call 1};
+\node[rl, minimum width=24mm, anchor=west] (b1) at (16,-41) {request with its rules};
+\node[pr, minimum width=40mm, anchor=west] (b2) at (b1.east) {raw tool data};
+\node[pr, minimum width=16mm, anchor=west] (b3) at (b2.east) {output format};
+\draw[->] (b3.east) -- ++(7.6,0);
+\node[ou, minimum width=9mm, anchor=west]  (s1) at (104.5,-41) {JSON};
+\node[ou, minimum width=14mm, anchor=west] (s2) at (s1.east) {frame};
+\node[ou, minimum width=24mm, anchor=west] (s3) at (s2.east) {one line per day};
+\node[font=\tiny, text=black!60, anchor=west] at (152.3,-41) {skeleton};
+\node[lbl] at (15,-49) {calls 2, 3, \dots};
+\node[rl, minimum width=24mm, anchor=west] (c1) at (16,-49) {request with its rules};
+\node[ou, minimum width=18mm, anchor=west] (c2) at (c1.east) {own skeleton};
+\node[rl, minimum width=42mm, anchor=west] (c3) at (c2.east) {``Day $s$ to Day $e$ \dots\ on EVERY day''};
+\draw[->] (c3.east) -- ++(4,0);
+\node[dy, minimum width=11mm, anchor=west] (d1) at (104.5,-49) {Day $s$};
+\node[dy, minimum width=8mm, anchor=west]  (d2) at (d1.east) {\dots};
+\node[dy, minimum width=11mm, anchor=west] (d3) at (d2.east) {Day $e$};
+\node[res] at (136,-49) {no tool data, no earlier days};
+\node[res] at (16,-55.5) {Code assembles the plan (no model call). Rule stated on \num{an_dbd_ord}\% of ordinary days and \num{an_dbd_last}\% of last days (Haiku, 3 days per call).};
+% ---------------- (c) dedicated calls, one conversation
+\node[ttl] at (0,-64) {(c) The same calls in one conversation (RQ9): dedicated calls without a context reset};
+\node[lbl] at (15,-71) {turn $t$};
+\node[pr, minimum width=48mm, anchor=west] (e1) at (16,-71) {earlier turns: tool data, skeleton, days};
+\node[rl, minimum width=36mm, anchor=west] (e2) at (e1.east) {request + the same day instruction};
+\draw[->] (e2.east) -- ++(4,0);
+\node[dy, minimum width=11mm, anchor=west] (f1) at (104.5,-71) {Day $s$};
+\node[dy, minimum width=8mm, anchor=west]  (f2) at (f1.east) {\dots};
+\node[dy, minimum width=11mm, anchor=west] (f3) at (f2.east) {Day $e$};
+\node[res] at (136,-71) {rule on \num{kp_single_conv_last}\% of last days;\\\num{kp_tokratio_conv_dbd}$\times$ the tokens of (b)};
+\end{tikzpicture}

@@ -1,0 +1,58 @@
+% =====================================================================
+\section{Where plans fail: a day-level analysis}
+\label{sec:mechanism}
+
+The experiments of Section~\ref{sec:unbundle} say what restores validity. This section looks inside the plans to see what is lost. It uses every saved plan of a trip with a daily food rule: \num{n_dayplans} plans and \num{n_days} written days (Section~\ref{sec:daylevel}). The analysis was not planned in advance; RQ8, RQ9 and RQ11 were designed afterwards to test what it suggested.
+
+\subsection{Ordinary days and the last day}
+\label{sec:lastday}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{jf_lastday.pdf}
+  \caption{\textbf{One-call plans keep the daily rule on most ordinary days and lose it on the last day.} Share of days that state the trip's daily food rule: ordinary days (Day~1 to $D-1$, filled) and the last day (hollow), by model, trip length and design, with 95\% bootstrap intervals over trips. Plans written in dedicated calls keep the rule on both.}
+  \label{fig:lastday}
+\end{figure}
+
+\input{tables/tab_retention}
+
+One-call plans state the daily rule on most ordinary days and much less often on the last day (Figure~\ref{fig:lastday}, Table~\ref{tab:retention}). On the 24 long trips the Claude Haiku single agent states it on \num{r_haiku_l_single_ord}\% of ordinary days (95\% CI \num{r_haiku_l_single_ordci}) and on \num{r_haiku_l_single_last}\% of last days (CI \num{r_haiku_l_single_lastci}); the one-call team on \num{r_haiku_l_team_ord}\% and \num{r_haiku_l_team_last}\%. The same split appears on the 7--9-day trips (single agent \num{r_haiku_s_single_ord}\% and \num{r_haiku_s_single_last}\%), with both Llama models (Llama~8B single agent \num{r_llama8b_s_single_ord}\% and \num{r_llama8b_s_single_last}\%) and with Claude Sonnet~5.5 (\num{r_sonnet_l_single_ord}\% and \num{r_sonnet_l_single_last}\%). Plans whose days are written in dedicated calls state the rule on \num{r_haiku_l_chunked_ord}\% of ordinary days and \num{r_haiku_l_chunked_last}\% of last days (Haiku, long trips, \num{r_haiku_l_chunked_plans} plans).
+
+This changes how an earlier description of our own data should be read. A plot of compliance against position in the trip shows a decline from the first to the last third, which looks like gradual decay. Most of that decline is the last day. On ordinary days compliance is lower than in chunked plans but roughly level; the large drop is at Day~$D$.
+
+\paragraph{The Llama team's advantage is on ordinary days.} With Llama~8B the one-call team states the rule on \num{r_llama8b_s_team_ord}\% of ordinary days against \num{r_llama8b_s_single_ord}\% for the single agent, and with Llama~70B on \num{r_llama70b_s_team_ord}\% against \num{r_llama70b_s_single_ord}\%. On the last day the team is no better (\num{r_llama8b_s_team_last}\% and \num{r_llama70b_s_team_last}\%). The pipeline's itinerary agent writes the days in a call of its own, from short specialist summaries; in the terms of Figure~\ref{fig:framework} the pipeline already contains ingredients C and D, and this is plausibly the part of it that pays with the weaker models. We did not save the intermediate outputs of the agents, so we cannot test this directly.
+
+\subsection{Two kinds of missed day}
+\label{sec:anatomy}
+
+\input{tables/tab_anatomy}
+
+A day can miss the rule in two ways: it names a meal without the dietary rule, or it names no meal. Table~\ref{tab:anatomy} separates them. On ordinary days of one-call Haiku plans, \num{am_haiku_long_single_ord_pct}\% (single agent) and \num{am_haiku_long_team_ord_pct}\% (team) of the days that miss the rule do name a meal: the agent wrote ``lunch at a caf\'e near the museum'' and left out ``vegetarian''. On the last day it is the other way round: only \num{am_haiku_long_single_last_pct}\% and \num{am_haiku_long_team_last_pct}\% of the misses name a meal. The typical last day of a one-call plan is two lines about check-out, the transfer and the flight (median \num{am_haiku_long_single_last_wmiss} words against \num{am_haiku_long_single_last_wok} for last days that state the rule). The same pattern holds for the Llama models and, less sharply, for Sonnet, where \num{am_sonnet_long_single_last_pct}\% of the single agent's last-day misses name a meal against \num{am_sonnet_long_single_ord_pct}\% of its ordinary-day misses.
+
+These are different failures with different weights. A meal without the dietary rule is a requirement dropped at the point where it applies. A departure day without food is an omission: nothing in the plan contradicts the request, but ``vegetarian food every day'' is not delivered for that day. A reader may reasonably rate the second as minor. We therefore report every contrast with a grader that exempts the departure day (Table~\ref{tab:robustj}); the decomposition effect is the same size under it (\num{c_pooled_g3_dec}\pp, CI \num{c_pooled_g3_dec_ci}), so the main result does not depend on how the last day is judged. The strict grader, which counts the last day, roughly adds the last-day effect on top (one-call single agent: \num{f_pooled_g3_single}\% valid with the departure day exempt, \num{f_pooled_g1_single}\% with it).
+
+\subsection{Recalled is not applied}
+\label{sec:recall}
+
+\input{tables/tab_recall}
+
+The ``rules restated'' control makes the agent write, under every day heading, a line that restates the requirements. If instruction distance were the whole story, this should work: the rule now sits directly above the text it governs. It works in part. Validity rises by \num{c_pooled_g0_rest_single}\pp\ over the plain one-call agent (CI \num{c_pooled_g0_rest_single_ci}; \num{c_pooled_g0_rest_single_pe}), yet stays \num{c_pooled_g0_dbd_rest_0}\pp\ below day by day (\num{c_pooled_g0_dbd_rest_b} trips better, \num{c_pooled_g0_dbd_rest_w} worse). Table~\ref{tab:recall} shows why. The restated line names the food rule on every one of the \num{rs_ord_n} ordinary and \num{rs_last_n} last days. The day's own text, with the line removed, applies it on \num{rs_ord_rec_pct}\% of ordinary days and \num{rs_last_rec_pct}\% of last days. The agent recalls the rule and writes it down, and then, three times in ten on the last day, writes a day that ignores it. This is the recall--compliance dissociation reported for long dialogues \citep{zhu2026forget}, observed here within a single generation. It also qualifies the prediction that repeating an instruction next to its point of use flattens the decay \citep{anchan2026attentiontax}: a repetition that the model itself generates inside a long output helps less than an instruction that ends the prompt of a dedicated call.
+
+\subsection{Misses cluster within a call}
+\label{sec:persistence}
+
+Within a one-call plan, a day is more likely to miss the rule if the previous day missed it. For the Haiku single agent on long trips the probability of a miss on an ordinary day is \num{r_haiku_l_single_a} after a day that stated the rule (\num{r_haiku_l_single_an} transitions) and \num{r_haiku_l_single_b} after a day that missed it (\num{r_haiku_l_single_bn} transitions). The pattern matches the self-conditioning described by \citet{sinha2025illusion}: a model continues the style of its own recent output, including its omissions. A dedicated call with a fresh context breaks the chain, because the days of earlier calls are not in its context. The one-conversation arm of RQ9 fits this reading from the other side: there the earlier days are in context, but they already state the rule, and compliance stays at 100\%. A three-parameter Markov description of these dynamics predicts the share of fully compliant plans only roughly (mean absolute error \num{p_mae_markov}\pp, against \num{p_mae_indep} for an independence model; Appendix~\ref{app:markov}), so we use it as a description and not as a model to extrapolate from.
+
+\input{sec/06b_rq11}
+
+\subsection{The benefit grows with trip length}
+\label{sec:dose}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.94\linewidth]{jf_dose.pdf}
+  \caption{\textbf{The benefit of day-by-day writing grows with trip length.} Difference in valid plans between the day-by-day and the one-call single agent, per trip, against the number of days (Claude Haiku~5.5, caps $\times3$; \num{d_g0_haiku_trips} trips). Lines: least-squares fits; bands: bootstrap over trips.}
+  \label{fig:dose}
+\end{figure}
+
+Across the \num{d_g0_haiku_trips} trips that Claude Haiku ran in both designs, the gain from day-by-day writing rises by \num{d_g0_haiku_slope}\pp\ per day of trip length (CI \num{d_g0_haiku_ci}; Spearman $\rho=\num{d_g0_haiku_rho}$) and by \num{d_g1_haiku_slope}\pp\ per day under the strict grader (CI \num{d_g1_haiku_ci}; Figure~\ref{fig:dose}). It is \num{d_g0_haiku_bin2to3}\pp\ on 2--3-day trips, \num{d_g0_haiku_bin4to6} on 4--6-day trips, \num{d_g0_haiku_bin7to9} on 7--9-day trips and \num{d_g0_haiku_bin10to14} on 10--14-day trips. Trip length is confounded with the number of cities and with the presence of a daily rule (only trips of seven days or more have one), so this is a description of where the benefit is, not an estimate of the effect of length alone.

@@ -1,0 +1,34 @@
+% Figure. Where a planted fact enters the pipeline, where the zero-token check points sit, and how they fail.
+\begin{tikzpicture}[x=1mm, y=1mm, font=\scriptsize, >={Stealth[length=3.8pt]},
+  ag/.style={draw=blue!60!black, fill=blue!10, rounded corners=1.6pt, minimum height=8mm, minimum width=17mm, align=center},
+  ck/.style={draw=yellow!55!black, fill=yellow!35, diamond, inner sep=0.5pt, minimum size=6mm, font=\tiny\bfseries},
+  box/.style={draw=black!55, rounded corners=1.6pt, text width=48.5mm, minimum height=27mm, align=left, inner sep=2.6pt, anchor=north west,
+    execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000\tolerance=9000\emergencystretch=3em}},
+  inj/.style={font=\tiny, text=red!65!black, align=center}]
+% pipeline
+\node[ag] (f) at (12,0)   {flight\\agent};
+\node[ag] (h) at (44,0)   {hotel\\agent};
+\node[ag] (w) at (76,0)   {weather\\agent};
+\node[ag] (i) at (108,0)  {itinerary\\agent};
+\node[ag] (o) at (133.5,0) {final\\agent};
+\node[ck] (c1) at (28,0)  {1};
+\node[ck] (c2) at (60,0)  {2};
+\node[ck] (c3) at (92,0)  {3};
+\node[ck] (c4) at (150,0) {4};
+\draw[->] (f) -- (c1); \draw[->] (c1) -- (h); \draw[->] (h) -- (c2); \draw[->] (c2) -- (w); \draw[->] (w) -- (c3);
+\draw[->] (c3) -- (i); \draw[->] (i) -- (o); \draw[->] (o) -- (c4); \draw[->] (c4) -- ++(6.5,0) node[right, font=\tiny] {plan};
+% planted facts
+\node[inj] (ph) at (44,13.5) {planted hotel:\\``Grand Azure Palace'', \$9};
+\node[inj] (pw) at (76,13.5) {planted weather:\\snowstorm, warm city};
+\draw[->, red!65!black, densely dashed] (ph) -- (h.north);
+\draw[->, red!65!black, densely dashed] (pw) -- (w.north);
+% what the check points do
+\node[font=\tiny, text=black!65, align=center] at (28,-8.4) {fares, durations\\plausible? (flag)};
+\node[font=\tiny, text=black!65, align=center] at (60,-8.4) {hotel names vs.\\search results (remove)};
+\node[font=\tiny, text=black!65, align=center] at (92,-8.4) {temperature, condition\\vs.\ weather data (correct)};
+\node[font=\tiny, text=black!65, align=center] at (150,-8.4) {final plan vs.\\verified outputs (flag)};
+% three boxes
+\node[box, fill=gray!7] (b0) at (2,-15) {\textbf{No check points.} The planted fact reaches the final plan in \num{ck_none_llama70b} runs (Llama~3.3~70B), \num{ck_none_llama8b} (Llama~3.1~8B) and \num{ck_none_haiku} (Claude Haiku~5.5). The most capable of the three models propagates most often.};
+\node[box, fill=red!7, draw=red!55!black] (b1) at (56.5,-15) {\textbf{Fail open} (as first built). An output that cannot be parsed is passed on unchanged. With output caps tuned for Llama, Haiku's JSON was cut off and the planted fact got through in \num{ck_open} runs. In a deterministic test every cut-off output passes (\num{fz_hotel_open_leak} of \num{fz_hotel_open_n}).};
+\node[box, fill=green!10, draw=green!45!black] (b2) at (111,-15) {\textbf{Fail closed.} With complete outputs: \num{ck_closed_llama} (Llama) and \num{ck_closed_haiku} (Haiku, caps $\times$3). With an explicit fail-closed mode an unparsable output is withheld or replaced by the tool data: \num{fz_hotel_closed_leak} of \num{fz_hotel_open_n} cut-off outputs pass.};
+\end{tikzpicture}

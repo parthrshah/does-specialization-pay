@@ -11,7 +11,7 @@ Writes results/part1/*.csv and paper/numbers_part1.tex (LaTeX macros used by the
 
 Sensitivity analysis: `python analysis/part1_stats.py --grader strict` re-runs everything with the strict
 grader variant (results/part1/strict_grades.csv from analysis/part1_strict.py) and writes the CSVs to
-results/part1/strict/ (no LaTeX macros). The reported results use the pre-registered grader.
+results/part1/strict/ (no LaTeX macros). The reported results use the pre-specified grader.
 """
 from __future__ import annotations
 
@@ -56,7 +56,7 @@ def load():
 
 
 def sign_test(diffs) -> float:
-    pos, neg = sum(d > 0 for d in diffs), sum(d < 0 for d in diffs)
+    pos, neg = sum(d > 1e-9 for d in diffs), sum(d < -1e-9 for d in diffs)   # tolerance: ties are exact zeros
     n = pos + neg
     if n == 0:
         return 1.0

@@ -1,0 +1,15 @@
+\begin{table}[t]
+\centering\small
+\caption{\textbf{Recalling a rule is not applying it.} `Rules restated' control (Claude Haiku~5.5, 24 long trips, 72 plans): every day opens with a `Rules for today:' line, which is removed before grading. \emph{Recalled}: the line names the daily food rule. \emph{Applied}: the day's own text names it.}
+\label{tab:recall}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Day & `Rules for today' line & Days & Applied & Share applied \\
+\midrule
+Ordinary days & names the food rule & 780 & 748 & 96\% \\
+\addlinespace
+Last day & names the food rule & 72 & 51 & 71\% \\
+\bottomrule
+\end{tabular}}
+\end{table}

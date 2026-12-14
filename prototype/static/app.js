@@ -224,7 +224,7 @@ async function showRun(id) {
       <div class="kpi"><b>${c.latency_s.toFixed(1)} s</b><small>latency</small></div></div>
     ${r.fault ? faultPanel(r.fault) : ""}
     ${checklist(r.checks)}
-    <p class="muted small">Paper grade (pre-registered grader): ${r.valid ? "valid" : "not valid"} · strict grader: ${r.strict_valid ? "valid" : "not valid"}${r.setting ? ` · ${esc(r.setting)}` : ""}</p>
+    <p class="muted small">Paper grade (pre-specified grader): ${r.valid ? "valid" : "not valid"} · strict grader: ${r.strict_valid ? "valid" : "not valid"}${r.setting ? ` · ${esc(r.setting)}` : ""}</p>
     <details open><summary>Plan</summary><div class="plan">${highlight(md(r.plan_markdown), r.fault)}</div></details></div>`;
 }
 function faultPanel(f) {

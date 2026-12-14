@@ -50,8 +50,11 @@ class ClaudeChat:
         system = "\n\n".join(m.content for m in messages if m.type == "system")
         turns = [{"role": "user" if m.type == "human" else "assistant", "content": m.content}
                  for m in messages if m.type != "system"]
+        # thinking off for every model: Haiku accepts "disabled"; Sonnet 5.5 requires "between_tools", which
+        # also means no thinking before a plain (tool-free) reply
+        thinking = {"type": "between_tools"} if "sonnet" in self.model else {"type": "disabled"}
         request = {"model": self.model, "max_tokens": int(max_tokens), "messages": turns,
-                   "thinking": {"type": "disabled"}, "extra_body": {"cache_control": {"type": "ephemeral"}}}
+                   "thinking": thinking, "extra_body": {"cache_control": {"type": "ephemeral"}}}
         if system:
             request["system"] = system
         for attempt in range(self.max_attempts):

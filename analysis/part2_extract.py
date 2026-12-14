@@ -1,6 +1,6 @@
 """Part 2 (TravelPlanner, Claude) per-query data for the cross-part figures and the error analysis.
 
-The pre-registered Part 2 statistics come from the harness itself (`python -m parity results`,
+The pre-specified Part 2 statistics come from the harness itself (`python -m parity results`,
 written to part2_travelplanner/results/). This script only adds:
   * per-query paired differences (team minus single) with a bootstrap CI, on complete blocks;
   * which official TravelPlanner constraints each design fails (error analysis);

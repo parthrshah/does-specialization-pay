@@ -1,0 +1,57 @@
+% =====================================================================
+\section{Two regimes, opposite verdicts}
+\label{sec:regimes}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.98\linewidth]{fig1_regimes.pdf}
+  \caption{\textbf{The verdict depends on the regime.} Team minus single agent in valid or passed plans (points) with 95\% bootstrap intervals over tasks (TripMate: 15 trips $\times$ 2 repeats; TravelPlanner: 180 queries). Grey rows: TravelPlanner. \dag\ output caps $\times3$.}
+  \label{fig:regimes}
+\end{figure}
+
+\input{../tables/tab_main}
+
+\subsection{TravelPlanner: the single agent passes the most plans and costs least}
+\label{sec:tp}
+
+On both Claude models the self-refining single agent has the highest pass rate (Table~\ref{tab:main}, Figure~\ref{fig:regimes}). With Haiku it passes 77.8\% of the 180 queries against 65.6 to 71.1\% for the teams (sequential $-10.6$\pp, $p=0.004$; supervisor with LLM verifier $-12.2$\pp, $p=0.004$; supervisor $-6.7$\pp, $p=0.088$; exact McNemar, Holm-corrected). With Sonnet every design improves and the order holds: 95.0\% against 81.7 to 87.2\%, all three gaps significant ($p\le0.005$). Cochran's $Q$ rejects equal pass rates on both models ($Q=15.3$ and $24.4$, $p\le0.002$). Five of the six planned contrasts are significant; we do not claim that the single agent beats \emph{every} team on Haiku.
+
+\paragraph{Cost.} Each hand-off is another call: about 6 calls per plan for the single agent and 12 to 29 for the teams. A team plan costs 1.5 to 3.1 times (Haiku) and 2.0 to 4.1 times (Sonnet) as much as a single-agent plan (Figure~\ref{fig:pareto}b).
+
+\paragraph{Trip length and budget.} The gap grows with trip length (Figure~\ref{fig:p2days}): with Sonnet the sequential team is within 5\pp\ of the single agent on 3-day trips and 24\pp\ behind on 7-day trips (exploratory). A tighter budget does not rescue the teams. In separate runs at a 40k-token cap (36 pilot queries, Haiku) the single agent passes 50\% and the two supervisor designs 6\% and 0\% ($p<0.001$; Table~\ref{tab:caps}).
+
+\paragraph{Where the teams lose.} The teams' extra failures are hand-off losses. On the evaluator's \emph{Complete Information} check the sequential team fails 16.1\% of Haiku plans against 2.8\% for the single agent (Sonnet: 7.8\% against 1.1\%), and supervisor designs name more entities that are not in the sandbox (8.3\% against 1.7\%). These are the inter-agent and verification failure classes of \citet{cemri2025mast}.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.92\linewidth]{jf_part2_days.pdf}
+  \caption{\textbf{TravelPlanner final pass rate by trip length} (60 queries per point; exploratory). The single agent's lead grows with the number of days.}
+  \label{fig:p2days}
+\end{figure}
+
+\subsection{TripMate with Llama: the team leads}
+\label{sec:tm}
+
+With the Llama models the order reverses (Table~\ref{tab:main}). The pipeline produces valid plans in 96.7\% of runs on both models; the single agent reaches 66.7\% (Llama~3.1~8B) and 76.7\% (Llama~3.3~70B). Pooled over both models and all 15 trips the pipeline leads by \num{rb_0_g0}\pp\ (95\% CI \num{rb_0_g0_ci0}; \num{rb_0_g0_b} trip--model pairs better, \num{rb_0_g0_w} worse; \num{rb_0_g0_pe}), and the hub by $+21.7$\pp\ ($p=0.021$). The single agent did not have fewer tokens: on Llama~70B it used 8.0k against the pipeline's 7.1k, because it re-reads the tool data in each revision. Every design is perfect on the easy trips; the gap is on the medium and hard trips, and the single agent's failed checks are mostly requirements that are missing from the plan (a daily food rule absent on one or more days, a hotel or transport feature never mentioned), not wrong facts.
+
+\subsection{One factor at a time}
+\label{sec:bridge}
+
+The two testbeds differ in model, budget, benchmark and tool use at once. RQ4 changes one factor at a time inside TripMate (Figure~\ref{fig:bridge}, Table~\ref{tab:mech}); all numbers in this subsection are for the medium and hard trips.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig2_bridge.pdf}
+  \caption{\textbf{One factor at a time inside TripMate} (medium and hard trips, 2 repeats). More tokens for self-revision ($2.5\times$, $5\times$) do not help the single agent; writing its own plan day by day closes the gap at the usual budget. \dag\ output caps $\times3$.}
+  \label{fig:bridge}
+\end{figure}
+
+\input{../tables/tab_mech}
+
+\paragraph{M1, more budget for revision: no effect.} With 2.5 or 5 times the pipeline's tokens the Llama~8B single agent makes two to four more revisions and is not better: 45\% and 55\% valid plans against 55\% at $1.25\times$ and 95\% for the pipeline (against the pipeline: $-50$\pp, $p=0.016$, and $-40$\pp, $p=0.031$). On Haiku $5\times$ leaves it at 70\%. Revisions rarely restore a requirement that the first draft dropped, in line with what is known about intrinsic self-correction \citep{huang2024selfcorrect}.
+
+\paragraph{M2, decomposition without specialists: supported.} The same agent, the same prompt family and the $1.25\times$ rule, but writing three days per call, reaches 90\% (Llama~8B) and 95\% (Haiku) against 55\% and 70\% in one call: \num{rb_1_g0}\pp\ pooled (CI \num{rb_1_g0_ci0}; \num{rb_1_g0_b} trip--model pairs better, \num{rb_1_g0_w} worse; \num{rb_1_g0_pe}). Against the five-agent pipeline it is within $-5$\pp\ on Llama~8B (CI $-20$ to $+10$) with fewer tokens (7.5k against 9.4k).
+
+\paragraph{M3, a more capable model: the team's edge disappears.} On Claude Haiku the single agent matches the pipeline (76.7\% against 73.3\% over all trips; with caps $\times3$, 93.3\% against 86.7\%), as capability-threshold accounts predict \citep{kim2026capable}.
+
+\paragraph{RQ5, held-out trips: same direction, not significant.} On 12 trips written after RQ4, day by day gives 92\% valid plans (24 Haiku runs) and both the pipeline and the one-call agent 79\%. The difference to the one-call agent is \num{rb_2_g0}\pp\ (CI \num{rb_2_g0_ci0}; \num{rb_2_g0_b} trips better, \num{rb_2_g0_w} worse; \num{rb_2_g0_pe}) and to the pipeline $+12.5$\pp\ (CI $-8$ to $+33$; 5 better, 2 worse; $p=0.45$). These short trips leave little room for an effect; the long trips of the next section were written to give it room.

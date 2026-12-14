@@ -14,7 +14,7 @@ from pathlib import Path
 
 SRC = Path(__file__).resolve().parents[1]
 COMMON = ["__pycache__", ".pytest_cache", ".ruff_cache", ".env", ".secrets", "*.pyc"]
-LATEX_JUNK = ["*.aux", "*.log", "*.fdb_latexmk", "*.fls", "*.out", "*.blg", "*.synctex.gz"]
+LATEX_JUNK = ["*.aux", "*.log", "*.fdb_latexmk", "*.fls", "*.out", "*.blg", "*.synctex.gz", "build"]
 PART1_SKIP = ["plans_mock", "analysis_mock", "results_mock*.csv", "results_rq5_mock.csv", "results_pilot.csv",
               "results_mock_pilot.csv"]
 PART2_SKIP = ["data", "logs", "*.scripted*", "*.checks", "dryrun_*", "smoke_claude*", "greedy_validation*"]
@@ -61,10 +61,8 @@ def main():
     import csv
     res = out / "part1_tripmate" / "experiments" / "results"
     ok_ids = set()
-    for name in ("results.csv", "results_regraded.csv", "results_rq5.csv", "results_rq5_regraded.csv",
-                 "results_rq6.csv", "results_rq6_regraded.csv", "results_rq6_pilot.csv"):
-        f = res / name
-        if not f.exists():
+    for f in sorted(res.glob("results*.csv")):      # every experiment file, including RQ6b-RQ11
+        if "status" not in f.open(encoding="utf-8").readline():
             continue
         with f.open(newline="", encoding="utf-8") as fh:
             rd = csv.DictReader(fh)
@@ -80,12 +78,14 @@ def main():
 
     # ---- secret scan: key shapes, the real keys used in this project, and stray .env files
     real = []
-    sec = Path.home() / ".secrets"
-    if sec.is_dir():
-        for f in sec.glob("*.env"):
-            for line in f.read_text().splitlines():
-                if "=" in line and line.split("=", 1)[1].strip():
-                    real.append(line.split("=", 1)[1].strip())
+    import os
+    for sec in {Path.home() / ".secrets", Path("/home/claude/.secrets"), Path(os.environ.get("SECRETS_DIR", "/nonexistent"))}:
+        if sec.is_dir():
+            for f in sec.glob("*.env"):
+                for line in f.read_text().splitlines():
+                    val = line.split("=", 1)[1].strip().strip('"').strip("'") if "=" in line else ""
+                    if len(val) >= 12:
+                        real.append(val)
     bad = []
     for path in out.rglob("*"):
         if path.is_file() and not path.is_symlink():

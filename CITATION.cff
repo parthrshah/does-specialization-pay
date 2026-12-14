@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this code or data, please cite it as below."
-title: "Decomposition, Not Specialization: A Pre-Registered, Compute-Matched Test of When LLM Agent Teams Beat a Single Agent"
+title: "Decomposition, Not Specialization: A Pre-Specified, Compute-Matched Test of When LLM Agent Teams Beat a Single Agent"
 authors:
   - family-names: Zadane
     given-names: Mayura

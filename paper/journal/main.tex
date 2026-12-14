@@ -1,0 +1,53 @@
+% Journal-length manuscript. Build: make journal (or: cd paper/journal && latexmk -pdf main.tex).
+% Every number written as \num{key} is generated from the run logs by analysis/journal_stats.py and
+% analysis/journal_tables.py (paper/journal/numbers.tex). An undefined key prints as ??key??.
+\documentclass[10pt]{article}
+\usepackage[preprint]{tmlr}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs,multirow,graphicx,xcolor,enumitem,caption,array}
+\usepackage{url}
+\usepackage{microtype}
+\usepackage{placeins}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,shapes.geometric,decorations.pathreplacing,patterns}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\captionsetup{font=small,labelfont=bf,skip=5pt}
+\setlist{nosep,leftmargin=*}
+\graphicspath{{figures/}{../figures/}}
+\input{numbers.tex}
+\newcommand{\pp}{\,points}
+\newcommand{\design}[1]{\textsc{#1}}
+\lhead{Preprint, 14 December 2026. Not peer reviewed.}
+
+\title{Unbundling the Multi-Agent Advantage: Roles, Dedicated Writing Calls and Context Resets in Compute-Matched LLM Planning}
+
+\author{\name Mayura Zadane \email zadane.m@northeastern.edu \\
+      \name Parth R. Shah \\
+      \name Ashish Jaiswal \\
+      \addr Khoury College of Computer Sciences, Northeastern University, Boston, MA, USA}
+
+\def\month{12}
+\def\year{2026}
+
+\begin{document}
+\maketitle
+
+\input{sec/00_abstract}
+\input{sec/01_intro}
+\input{sec/02_related}
+\input{sec/03_methods}
+\input{sec/04_results_regimes}
+\input{sec/05_results_unbundling}
+\input{sec/06_results_mechanism}
+\input{sec/07_results_verification}
+\input{sec/08_discussion}
+
+\bibliography{references}
+\bibliographystyle{tmlr}
+
+\appendix
+\input{sec/09_appendix}
+
+\end{document}

@@ -1,0 +1,27 @@
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\caption{\textbf{Cost and quality on the 24 long trips} (Claude Haiku~5.5). Cost per valid plan divides the mean cost of a run by the valid-plan rate under the strict grader. Dollar costs include prompt caching, which is why the one-conversation arm costs little more than its token count suggests.}
+\label{tab:cost}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Design & Runs & Calls & Tokens & Valid, strict (\%) & Cents per plan & Cents per valid plan \\
+\midrule
+Whole plan in one call (+ revision) & 72 & 2.0 & 24.1k & 11 & 0.48 & 4.32 \\
+\quad + EVERY-day line & 72 & 2.0 & 24.9k & 38 & 0.51 & 1.36 \\
+\quad + rules restated & 72 & 2.0 & 26.5k & 47 & 0.56 & 1.19 \\
+\quad + departure-day sentence & 72 & 2.0 & 24.8k & 76 & 0.51 & 0.67 \\
+\addlinespace
+Skeleton, then all days in one call & 72 & 2.0 & 14.7k & 83 & 0.27 & 0.32 \\
+Skeleton, then 7 days per call & 72 & 3.0 & 18.7k & 88 & 0.37 & 0.42 \\
+Skeleton, then 5 days per call & 72 & 3.8 & 21.6k & 96 & 0.44 & 0.46 \\
+Skeleton, then 3 days per call & 72 & 5.3 & 27.5k & 97 & 0.59 & 0.61 \\
+Skeleton, then 1 day per call & 72 & 12.8 & 50.9k & 76 & 0.98 & 1.28 \\
+Skeleton, then 3 days per turn, one conversation & 72 & 5.3 & 73.2k & 96 & 0.64 & 0.67 \\
+\addlinespace
+Team (5 agents), one call & 72 & 5.0 & 21.8k & 18 & 0.50 & 2.77 \\
+Team (5 agents), 3 days per call & 72 & 9.3 & 36.9k & 83 & 0.81 & 0.97 \\
+\bottomrule
+\end{tabular}}
+\end{table}

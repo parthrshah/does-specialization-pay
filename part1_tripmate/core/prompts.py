@@ -203,6 +203,9 @@ transport and hotel rules. Output only these day sections.""")
 #                    "Rules for today:" are ignored by the grader so they cannot satisfy a check)
 EVERY_DAY_SENTENCE = ("Respect every requirement in the request on EVERY day, including food, "
                       "transport and hotel rules.")
+# RQ11 (Amendment 8): one-call control that tells the agent that the departure day needs food too
+LAST_DAY_SENTENCE = ("Every day from Day 1 to the final day must name at least one meal that follows the "
+                     "food rule in the request. This includes the last day: add a meal before the departure.")
 RESTATE_INSTRUCTION = ("Directly under every ### Day heading, first write one line that starts with "
                        "'Rules for today:' and restates every requirement from the request that applies "
                        "to that day (food, transport, hotel rules); then write the day so that it "
@@ -264,6 +267,17 @@ $outline
 Combine the team's work into the plan. In THIS step write every part of the format below EXCEPT the
 detailed days: under "## 5. Day-by-Day Itinerary" give only the one-line outline per day.
 $final_format""")
+
+
+# RQ9 (same conversation, no context reset): the skeleton is the previous assistant turn, so the turn
+# restates the request and gives the SAME instruction text as SINGLE_DAYS_USER.
+SINGLE_CONV_DAYS_USER = Template("""Trip request:
+$query
+
+Now write the detailed itinerary for Day $start to Day $end of the $total-day trip.
+Use exactly one heading per day: ### Day $start ... ### Day $end. Follow your outline and use only
+the hotels you chose. Respect every requirement in the request on EVERY day, including food,
+transport and hotel rules. Output only these day sections.""")
 
 
 # ----------------------------- Supervisor (hub only) ------------------------

@@ -1,0 +1,41 @@
+% Figure 3. Experimental architecture: from frozen inputs to generated paper artifacts.
+\begin{tikzpicture}[x=1mm, y=1mm, font=\scriptsize, >={Stealth[length=3.8pt]},
+  b/.style={draw=black!60, rounded corners=1.6pt, text width=33mm, minimum height=15.5mm, align=center, inner sep=1.5pt,
+    execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000\tolerance=9000\emergencystretch=3em}},
+  inp/.style={b, fill=blue!8}, exe/.style={b, fill=orange!16}, mea/.style={b, fill=green!11},
+  lane/.style={font=\scriptsize\bfseries, text=black!70, rotate=90, anchor=center}]
+% lane 1: inputs
+\node[inp] (tasks) at (28,0)   {\textbf{Trip requests}\\TripMate: 15 + 12 held-out + 24 long trips; TravelPlanner: 180 validation queries};
+\node[inp] (tools) at (67,0)   {\textbf{Tool data, frozen}\\hotel, weather and airport results cached once; TravelPlanner's 4M-record sandbox};
+\node[inp] (plan)  at (145,0)  {\textbf{Analysis plan}\\hypotheses, tests, decision rules and cost caps written before each experiment};
+\node[inp] (cfg)   at (106,0)  {\textbf{Configuration}\\models, output caps, repeats, seeds, the equal-compute rule};
+% lane 2: execution
+\node[exe] (runner) at (28,-23)  {\textbf{Runner}\\deterministic run plan, resume after failure, hard spend cap per experiment};
+\node[exe] (design) at (67,-23)  {\textbf{Design under test}\\one of the arms in Fig.~\ref{fig:designs}, with or without a planted fact and check points};
+\node[exe] (client) at (106,-23) {\textbf{Model client and ledger}\\counts every prompt, completion and reasoning token; enforces caps before each call};
+\node[exe] (api)    at (145,-23) {\textbf{Model APIs}\\Claude Haiku~5.5, Sonnet~5.5 (Anthropic); Llama~3.3~70B, 3.1~8B (OpenRouter)};
+% lane 3: measurement
+\node[mea] (evid)   at (28,-46)  {\textbf{Saved evidence}\\every plan, token and call count, dollars, truncation flags, timestamps};
+\node[mea] (grade)  at (67,-46)  {\textbf{Graders}\\reported, strict, structural, departure-exempt; official TravelPlanner evaluator; LLM judge on a sample};
+\node[mea] (stats)  at (106,-46) {\textbf{Statistics}\\exact paired tests, Holm, bootstrap over trips, GEE, day-level and Markov analyses};
+\node[mea] (paper)  at (145,-46) {\textbf{Generated artifacts}\\every table, figure and in-text number; the routing policy of the prototype};
+% arrows
+\draw[->] (tasks) -- (runner);
+\draw[->] (tools) -- (design);
+\draw[->, dashed] (cfg) -- (client);
+\draw[->] (runner) -- (design);
+\draw[<->] (design) -- (client);
+\draw[<->] (client) -- (api);
+\draw[->] (runner) -- (evid);
+\draw[->] (evid) -- (grade);
+\draw[->] (grade) -- (stats);
+\draw[->] (stats) -- (paper);
+\draw[->, dashed] (plan.east) -- ++(1.6,0) |- (118,-34.6) -- (118,-38.25);
+\draw[->] (design.south) -- ++(0,-2.4) -| ([xshift=9mm]evid.north);
+\node[font=\tiny, text=black!60, anchor=south] at (141,-34.6) {fixes hypotheses, tests and decision rules};
+\node[font=\tiny, text=black!60, anchor=north west] at (38.5,-33.4) {plan text and usage};
+\node[font=\tiny, text=black!60, anchor=west] at (107,-11.5) {caps, budget rule};
+\node[lane] at (6,0) {Inputs};
+\node[lane] at (6,-23) {Execution};
+\node[lane] at (6,-46) {Measurement};
+\end{tikzpicture}

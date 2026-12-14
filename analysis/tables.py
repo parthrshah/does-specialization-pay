@@ -57,7 +57,7 @@ def main_table():
     lines = [r"\begin{table}[t]", r"\centering\small", r"\setlength{\tabcolsep}{4pt}",
              r"\caption{\textbf{Main results at equal compute.} Pass = TravelPlanner final pass (all 8 commonsense and "
              r"all applicable hard constraints) or TripMate valid plan (every check). $\Delta$ = design minus single "
-             r"agent; TravelPlanner $p$: exact McNemar, Holm over 3 contrasts (pre-registered); TripMate $p$: exact sign "
+             r"agent; TravelPlanner $p$: exact McNemar, Holm over 3 contrasts (pre-specified); TripMate $p$: exact sign "
              r"test over the 15 tasks (mean of 2 repeats). Tokens include hidden reasoning; cost is relative to the "
              r"single agent on the same model. \dag\ post hoc, output caps $\times3$.}",
              r"\label{tab:main}",
@@ -180,7 +180,7 @@ def appendix_tables():
     # trip length (exploratory)
     d = rows(P2 / "summary_by_days.csv")
     out += [r"\begin{table}[h]", r"\centering\small", r"\caption{\textbf{TravelPlanner final pass by trip length} "
-            r"(exploratory, not pre-registered; 60 queries per cell).}", r"\label{tab:days}",
+            r"(exploratory, not pre-specified; 60 queries per cell).}", r"\label{tab:days}",
             r"\begin{tabular}{@{}llrrr@{}}", r"\toprule", r"Model & Design & 3 days & 5 days & 7 days \\", r"\midrule"]
     for mk, ml in (("claude-haiku-5-5", "Haiku 5.5"), ("claude-sonnet-5-5", "Sonnet 5.5")):
         for i, c in enumerate(("single", "sequential", "supervisor", "supervisor_verify")):

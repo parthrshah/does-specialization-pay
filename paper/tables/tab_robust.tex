@@ -3,6 +3,7 @@
 \setlength{\tabcolsep}{3.5pt}
 \caption{\textbf{Key TripMate contrasts under the reported grader and the strict grader} (day ends at the next section heading; every day must have content). Points, 95\% paired bootstrap CI over trips, trips better/worse, exact sign-test $p$. No conclusion reverses: the decomposition effects grow, the Llama team advantage shrinks, and on Llama~8B day by day moves from slightly behind to ahead of the pipeline (both n.s.).}
 \label{tab:robust}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
 \begin{tabular}{@{}lrclrcl@{}}
 \toprule
  & \multicolumn{3}{c}{\textbf{Reported grader}} & \multicolumn{3}{c}{\textbf{Strict grader}} \\
@@ -19,5 +20,5 @@ RQ6: day by day $-$ one call, specialists & $+39$ [+25, +53] & 10/0 & 0.002 & $+
 RQ6: specialists $-$ generalist, one call & $+8$ [-6, +22] & 5/2 & 0.453 & $+14$ [+0, +28] & 7/2 & 0.180 \\
 RQ6: specialists $-$ generalist, day by day & $-14$ [-28, -3] & 0/4 & 0.125 & $-14$ [-28, -3] & 0/4 & 0.125 \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}

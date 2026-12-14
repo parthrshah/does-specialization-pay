@@ -124,13 +124,26 @@ def execute_run(spec, task, task_index, tool_data, budget, graphs, mock, plans_d
         if spec["condition"] == config.DAYBYDAY:
             result = run_single_daybyday(ctx, task["request"], tool_data, task["days"])
             final_plan, iterations = result["final_plan"], result["iterations"]
+        elif spec["condition"] == config.CONV_ARM:
+            from core.graphs import run_single_conversation
+            result = run_single_conversation(ctx, task["request"], tool_data, task["days"])
+            final_plan, iterations = result["final_plan"], result["iterations"]
+        elif spec["condition"] in config.CHUNK_ARMS:
+            from core.graphs import DAYS_MAX_TOKENS, SINGLE_MAX_TOKENS
+            k = config.CHUNK_ARMS[spec["condition"]]
+            # per-call output allowance: the day-by-day allowance for k <= 3, the one-call single agent's
+            # allowance for larger units (so no arm is cut off; truncated calls are logged)
+            result = run_single_daybyday(ctx, task["request"], tool_data, task["days"], days_per_call=k,
+                                         days_max_tokens=DAYS_MAX_TOKENS if 0 < k <= 3 else SINGLE_MAX_TOKENS)
+            final_plan, iterations = result["final_plan"], result["iterations"]
         elif spec["condition"] == config.PIPELINE_DBD:
             result = run_pipeline_daybyday(ctx, task["request"], tool_data, task["days"])
             final_plan, iterations = result["final_plan"], result["iterations"]
         elif spec["condition"] in config.SINGLE_VARIANTS:
             max_iter = config.SINGLE_VARIANTS[spec["condition"]][1]
             extra = {"single_emph": prompts.EVERY_DAY_SENTENCE,
-                     "single_restate": prompts.RESTATE_INSTRUCTION}.get(spec["condition"], "")
+                     "single_restate": prompts.RESTATE_INSTRUCTION,
+                     "single_lastday": prompts.LAST_DAY_SENTENCE}.get(spec["condition"], "")
             result = run_single_agent(ctx, task["request"], tool_data, max_iterations=max_iter,
                                       extra_instruction=extra)
             final_plan, iterations = result["final_plan"], result["iterations"]
@@ -187,7 +200,17 @@ def run_phase(specs, tasks_by_id, task_index, tool_data, graphs, args, csv_path,
                 task = tasks_by_id[spec["task_id"]]
                 budget = None
                 cond = spec["condition"]
-                if spec["experiment"] in ("rq1", "rq4", "rq1L", "rq5", "rq6") and (
+                if spec["experiment"] in ("rq7", "rq8", "rq9", "rq10", "rq11"):
+                    # 1.25x the Claude Haiku pipeline's tokens on the same long trip (RQ6 or, for the 12 new
+                    # trips, RQ6b); team arms set their own compute and get no cap
+                    if cond not in ("pipeline", config.PIPELINE_DBD):
+                        ref = read_rows(config.RESULTS_DIR / config.RQ6_REFERENCE_CSV)
+                        rep_file = config.RESULTS_DIR / config.RQ6B_REFERENCE_CSV
+                        if rep_file.exists():
+                            ref = ref + read_rows(rep_file)
+                        budget = reference_budget(ref, "haiku", spec["task_id"], spec["tier"], config.BUDGET_FACTOR,
+                                                  experiment="rq6")
+                elif spec["experiment"] in ("rq1", "rq4", "rq1L", "rq5", "rq6") and (
                         cond in config.SINGLE_VARIANTS or cond in ("hub", config.DAYBYDAY)):
                     factor = config.SINGLE_VARIANTS.get(cond, (config.BUDGET_FACTOR, 0))[0]
                     budget = reference_budget(read_rows(csv_path), spec["model_key"], spec["task_id"],

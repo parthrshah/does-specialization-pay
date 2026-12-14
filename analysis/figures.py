@@ -251,7 +251,7 @@ DBD = "#7a2e0e"     # day-by-day (dark shade of the single-agent orange)
 
 
 def fig_mechanism():
-    """(a) Share of days that state the daily food rule, by position in the trip (pre-registered decay
+    """(a) Share of days that state the daily food rule, by position in the trip (pre-specified decay
     analysis, all plans with a daily rule); (b) RQ6 factorial, roles x decomposition, + two controls."""
     days = [r for r in rows(ROOT / "results/part1/decay_days.csv") if r["present"] == "1"]
     groups = [("One call: single agent", {"single", "single_2.5x", "single_5x"}, C["single"], "-", "o"),

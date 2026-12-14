@@ -1,0 +1,33 @@
+% Figure. Design guidance that follows from the findings, as a decision flow.
+\begin{tikzpicture}[x=1mm, y=1mm, font=\scriptsize, >={Stealth[length=3.8pt]},
+  nohyph/.style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000\tolerance=9000\emergencystretch=3em}},
+  q/.style={draw=black!70, fill=blue!7, rounded corners=5pt, text width=45mm, minimum height=15mm, align=center, inner sep=2pt, nohyph},
+  act/.style={draw=green!40!black, fill=green!10, rounded corners=1.6pt, text width=45mm, minimum height=19mm, align=center, inner sep=2pt, nohyph},
+  alt/.style={draw=black!45, fill=gray!8, rounded corners=1.6pt, text width=45mm, minimum height=12mm, align=center, inner sep=2pt, nohyph},
+  ev/.style={font=\tiny, text=black!62, align=center, text width=46mm, nohyph},
+  lab/.style={font=\tiny\bfseries, text=black!75}]
+% questions
+\node[q] (q1) at (26,0)   {\textbf{1.} Is the output long and bound by rules that apply throughout (many days, sections or records)?};
+\node[q] (q2) at (82,0)   {\textbf{2.} Do facts enter from tools, or pass from one call to the next?};
+\node[q] (q3) at (138,0)  {\textbf{3.} Is there a reason for separate agents other than the quality of the output?};
+\draw[->, black!60] (q1) -- (q2);
+\draw[->, black!60] (q2) -- (q3);
+% yes branches
+\node[act] (a1) at (26,-25)  {\textbf{Plan, then write.} One agent writes a short skeleton, then the long part in a dedicated call that ends with the instruction; a few units per call if the output is very long.};
+\node[act] (a2) at (82,-25)  {\textbf{Check at the boundary.} Compare the output with the source data by rule, at zero token cost, and fail closed: withhold or replace what cannot be parsed.};
+\node[act] (a3) at (138,-25) {\textbf{Add specialists, keep one writer.} Use them for parallel tools, permissions or different models; let one call write the final document, or check that the parts agree.};
+\draw[->, green!40!black] (q1) -- node[lab, right] {yes} (a1);
+\draw[->, green!40!black] (q2) -- node[lab, right] {yes} (a2);
+\draw[->, green!40!black] (q3) -- node[lab, right] {yes} (a3);
+% no branches
+\node[alt] (n1) at (26,-47)  {\textbf{If no:} one agent, one call, with self-review to the same budget.};
+\node[alt] (n2) at (82,-47)  {\textbf{If no:} nothing to verify against; rely on the grader of the task.};
+\node[alt] (n3) at (138,-47) {\textbf{If no:} stay with one agent. Roles added no measurable quality.};
+\draw[->, black!45, dashed] (a1) -- (n1);
+\draw[->, black!45, dashed] (a2) -- (n2);
+\draw[->, black!45, dashed] (a3) -- (n3);
+% evidence
+\node[ev] at (26,-58.5)  {Evidence: Sections~\ref{sec:bridge}, \ref{sec:factorial}, \ref{sec:chunks}, \ref{sec:reset}; TravelPlanner for the short case (Section~\ref{sec:tp}).};
+\node[ev] at (82,-58.5)  {Evidence: Section~\ref{sec:rq3}, Table~\ref{tab:failclosed}.};
+\node[ev] at (138,-58.5) {Evidence: roles effect and the frame--days mismatch (Section~\ref{sec:factorial}); hand-off losses (Section~\ref{sec:tp}).};
+\end{tikzpicture}

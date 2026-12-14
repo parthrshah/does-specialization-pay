@@ -104,7 +104,7 @@ def run(job: Job) -> dict:
     llm = LLMClient(model=model["id"], tracker=tracker, mock=mock_mode(), temperature=TEMPERATURE,
                     tags=["prototype", job.design, job.model], max_tokens_scale=model["output_scale"])
     ctx = RunContext(llm=llm, task=job.task, verify=job.verify, inject=None,
-                     max_rounds=1 if job.design == "hub" else 0)
+                     max_rounds=1 if job.design == "hub" else 0, fail_closed=True)
     started = time.time()
     if job.design == "single":
         out = run_single_agent(ctx, job.task["request"], job.tool_data)

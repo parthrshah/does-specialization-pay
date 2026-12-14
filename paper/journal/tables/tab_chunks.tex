@@ -1,0 +1,22 @@
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\caption{\textbf{How small must the writing unit be, and is the context reset needed? (RQ8, RQ9 and their replications).} Single agent on the 24 long trips (Claude Haiku~5.5, 3 repeats per trip and arm). Every day-by-day arm starts with one skeleton call. In the one-conversation arm all calls form one conversation, so the tool data and every earlier day stay in context. Valid plans with Wilson 95\% intervals; day-level compliance as in Table~\ref{tab:retention}.}
+\label{tab:chunks}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{@{}lrrrccrr@{}}
+\toprule
+Days written per call & Runs & Calls & Tokens & Valid, reported (\%) & Valid, strict (\%) & Ordinary days & Last day \\
+\midrule
+1 & 72 & 12.8 & 50.9k & 97 (90--99) & 76 (65--85) & 100.0\% & 100\% \\
+3 & 72 & 5.3 & 27.5k & 97 (90--99) & 97 (90--99) & 99.9\% & 100\% \\
+5 & 72 & 3.8 & 21.6k & 96 (88--99) & 96 (88--99) & 99.9\% & 100\% \\
+7 & 72 & 3.0 & 18.7k & 89 (80--94) & 88 (78--93) & 97.7\% & 97\% \\
+all days in one call & 72 & 2.0 & 14.7k & 89 (80--94) & 83 (73--90) & 98.2\% & 94\% \\
+\addlinespace
+3, one conversation, no reset & 72 & 5.3 & 73.2k & 96 (88--99) & 96 (88--99) & 100.0\% & 100\% \\
+\addlinespace
+whole plan in one call (+ revision) & 72 & 2.0 & 24.1k & 40 (30--52) & 11 (6--20) & 85.5\% & 35\% \\
+\bottomrule
+\end{tabular}}
+\end{table}

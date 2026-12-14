@@ -1,0 +1,61 @@
+\begin{table}[!ht]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption{\textbf{Every pre-specified hypothesis and its outcome.} Reported grader, trip-level paired bootstrap 95\% intervals. The plans with their dates are in \texttt{part1\_tripmate/docs/bridge\_preregistration.md}.}
+\label{tab:ledger}
+\begin{tabular}{@{}lp{0.43\linewidth}p{0.45\linewidth}@{}}
+\toprule
+ID & Prediction or decision rule fixed before the run & Outcome \\
+\midrule
+M1 & RQ4: more tokens for self-revision ($2.5\times$, $5\times$) close the gap to the pipeline & Not supported: 45\% and 55\% valid against 55\% at $1.25\times$ (Llama~8B, medium and hard trips) \\
+M2 & RQ4: the single agent writing day by day closes the gap & Supported: \num{rb_1_g0}\pp\ pooled (\num{rb_1_g0_b} pairs better, \num{rb_1_g0_w} worse; \num{rb_1_g0_pe}) \\
+M3 & RQ4: on a more capable model the team's advantage is absent & Consistent: Haiku single 76.7\%, pipeline 73.3\% \\
+RQ5 & M2 holds on 12 held-out trips & Same direction, not significant: \num{rb_2_g0}\pp\ (CI \num{rb_2_g0_ci0}; \num{rb_2_g0_pe}) \\
+\addlinespace
+H6a & RQ6: decomposition main effect $>0$ & Supported: \num{c_rq6_g0_dec}\pp\ (Holm \num{c_rq6_g0_dec_holme}) \\
+H6b & RQ6: roles main effect near zero & No benefit: \num{c_rq6_g0_roles}\pp\ (CI \num{c_rq6_g0_roles_ci}) \\
+H6c & RQ6: no interaction & Not as predicted: \num{c_rq6_g0_int}\pp\ (CI \num{c_rq6_g0_int_ci}; sign test Holm \num{c_rq6_g0_int_holme}); did not recur in RQ6b \\
+R6a & RQ6b: decomposition main effect $>0$ on new trips & Supported: \num{c_rq6b_g0_dec}\pp\ (Holm \num{c_rq6b_g0_dec_holme}) \\
+R6b & RQ6b: roles effect inside $\pm15$\pp & Not established: \num{c_rq6b_g0_roles}\pp\ (CI \num{c_rq6b_g0_roles_ci}) \\
+R6c & RQ6b: team below single with both decomposed (one-sided) & Not confirmed: \num{c_rq6b_g0_pdbd_dbd}\pp\ (one-sided \num{c_rq6b_g0_pdbd_dbd_p1e}; Holm \num{c_rq6b_g0_pdbd_dbd_holme}) \\
+\addlinespace
+RQ7 & Sonnet's last-day compliance is above 31\% and below its ordinary-day compliance; run day by day only if fewer than 10 of 12 one-call plans are strict-valid & As predicted: last day \num{s_one_last}, ordinary days \num{s_one_ord}\%; \num{s_one_g1} strict-valid, so the second stage ran (\num{s_dbd_g1} valid) \\
+RQ8 & P-unit: 3 days per call at least 20\pp\ above all days in one call; P-call: difference below 10\pp, CI excluding 20 & Inconclusive: \num{kc_g0_dbd_kall}\pp\ (CI \num{kc_g0_dbd_kall_ci}); strict \num{kc_g1_dbd_kall}\pp \\
+R8 & RQ8b: all days in one call at least 30\pp\ above the one-call plan, CI excluding 0 & Met: \num{krc_g0_kall_one}\pp\ (CI \num{krc_g0_kall_one_ci}) \\
+RQ9 & P-reset: reset arm at least 20\pp\ better; P-prox: difference below 10\pp, CI excluding 20 & P-prox supported: \num{kc_g0_dbd_conv}\pp\ (CI \num{kc_g0_dbd_conv_ci}) \\
+R9 & RQ9b: the P-prox criterion on new trips & Met: \num{krc_g0_dbd_conv}\pp\ (CI \num{krc_g0_dbd_conv_ci}) \\
+\addlinespace
+RQ11 & P-spec: last-day compliance at least 90\% with the departure-day sentence; P-cap: at most 60\% & P-spec supported: \num{ld_lastday_last}\% (CI \num{ld_lastday_last_ci}) \\
+S10a & RQ10: decomposition main effect $>0$ on Sonnet & Supported: \num{sc_all_g0_dec}\pp\ (Holm \num{sc_all_g0_dec_holme}); new trips alone \num{sc_new_g0_dec}\pp \\
+S10b & RQ10: roles effect; no benefit if the upper bound is below $+15$; equivalent if the CI is inside $\pm15$ & Inside the margin: \num{sc_all_g0_roles}\pp\ (CI \num{sc_all_g0_roles_ci}); strict grader \num{sc_all_g1_roles}\pp\ (CI \num{sc_all_g1_roles_ci}), not inside \\
+S10c & RQ10: team against single, both decomposed & No difference: \num{sc_all_g0_pdbd_dbd}\pp\ (CI \num{sc_all_g0_pdbd_dbd_ci}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!ht]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption{\textbf{Deviations from the plans and analyses added after data had been seen.}}
+\label{tab:deviations}
+\begin{tabular}{@{}p{0.36\linewidth}p{0.60\linewidth}@{}}
+\toprule
+Item & Status and effect \\
+\midrule
+TripMate grader fix (escaped line breaks; named stations count as ``train station'') & Before any analysis; all plans re-graded, no new model calls. \\
+Output caps $\times3$ for Claude (\dag) & Added after Haiku outputs were seen to be truncated; both variants are reported for RQ1 and RQ3; every later Claude experiment uses caps $\times3$. \\
+RQ3 re-run with a corrected hotel check point & Reported next to the original runs (no planted fact passed in either). \\
+Day-by-day arms above the $1.25\times$ token rule & Reported per arm (Table~\ref{tab:tokens}); the 1-day and one-conversation arms are treated as mechanism probes. \\
+Strict, structural and departure-exempt graders; LLM judge; degenerate-plan tests & Added after data had been seen; sensitivity analyses. The reported grader remains primary. \\
+Day-level analysis: last-day split, meal-word split, recalled against applied, Markov description, dose--response & Exploratory. RQ8, RQ9 and RQ11 were pre-specified afterwards to test what it suggested. \\
+Clock times in the plan file & The first plan and three early amendments carried times typed from memory that were later than the runs; file creation times show the plans preceded the runs; headings corrected and an erratum appended. The plans are not in a public registry. \\
+Sign test with tied trips & An exact floating-point comparison counted four tied trips as differences in the RQ6 interaction test; corrected from $p=0.039$ (Holm 0.078) to \num{c_rq6_g0_int_pe} (Holm \num{c_rq6_g0_int_holm}). Estimates and intervals unchanged. \\
+RQ7 thinking setting & The plan said thinking off; the API rejects that for Sonnet~5.5, so the minimal accepted setting was used. \\
+Permutation tests & Added next to the sign tests after data had been seen. \\
+Check-point cut-off test and fail-closed mode & Added after RQ3; deterministic, no model calls. The prototype runs fail-closed. \\
+RQ10 single-agent cells on L01--L12 & These 24 runs (RQ7) had been seen before the RQ10 plan; S10a is also reported on the 12 new trips alone. \\
+Cost caps & Respected: 5.55 of 6.00 dollars (RQ6b, RQ7, RQ8), \num{usd_rq9} of 0.60 (RQ9), \num{usd_amd8} of 15.50 (RQ8b, RQ9b, RQ10, RQ11). \\
+TravelPlanner anytime curves & Not used as budget evidence (their level differs from the separate-cap runs). \\
+\bottomrule
+\end{tabular}
+\end{table}

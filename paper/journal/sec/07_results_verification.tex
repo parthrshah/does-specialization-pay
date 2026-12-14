@@ -1,0 +1,71 @@
+% =====================================================================
+\section{Verification, measurement validity and cost}
+\label{sec:verification}
+
+\subsection{Planted errors propagate in every design}
+\label{sec:rq3}
+
+\begin{figure}[t]
+\centering
+\input{figs/failmodes}
+\caption{\textbf{Error propagation and check points in the TripMate pipeline.} One false fact is planted in the output of the hotel or the weather agent. Four zero-token check points compare outputs with the raw tool data; check points 2 and 3 repair the output, 1 and 4 only flag. Counts are runs in which the planted fact reached the final plan.}
+\label{fig:failmodes}
+\end{figure}
+
+RQ3 plants one false fact and records whether it reaches the final plan. In TripMate the fact is a non-existent hotel (``Grand Azure Palace'' at \$9 a night) or a snowstorm forecast for a warm city, inserted into one specialist's output (Figure~\ref{fig:failmodes}). In TravelPlanner it is a canary entity (a non-existent stay, restaurant or attraction priced to look best) inserted into one agent's findings.
+
+\paragraph{No design is immune.} On TravelPlanner the canary reached 68\% of single-agent plans (43 of 63) and 40\% and 44\% of sequential and supervisor plans (25 and 28 of 63). In the TripMate pipeline without check points it reached the final plan in \num{ck_none_llama70b} runs with Llama~3.3~70B, \num{ck_none_llama8b} with Llama~3.1~8B and \num{ck_none_haiku} with Claude Haiku~5.5. The most capable of the three models propagated most often: it built the invented hotel or the snowstorm fluently into its plan.
+
+\paragraph{Rule checks contain errors at zero token cost.} On TravelPlanner the LLM verifier let 1 of 63 canaries through at three to four times the single agent's cost; a rule guardrail in the same position let none through (0 of 63) and used 25\% fewer tokens than the LLM verifier (91k against 122k per plan). On TripMate the check points stopped every planted fact on both Llama models (\num{ck_closed_llama_orig}, and \num{ck_closed_llama} after a correction of the hotel check) and on Haiku with complete outputs (\num{ck_closed_haiku}).
+
+\paragraph{A check is only as safe as its failure mode.} At the output caps tuned for Llama, Haiku's hotel and weather outputs were sometimes cut off in the middle of the JSON. The check points, as first built, passed on any output they could not parse, and the planted fact got through in \num{ck_open} runs. To see whether this was chance we ran a deterministic test with no model calls (Table~\ref{tab:failclosed}): for each of the 51 trips a well-formed specialist output is cut at 19 positions, the fact is planted by the same code as in RQ3, and the check point runs in both modes. In fail-open mode every cut-off output carries the planted fact through (\num{fz_hotel_open_leak} of \num{fz_hotel_open_n} for the hotel check and \num{fz_weather_open_leak} of \num{fz_weather_open_n} for the weather check); in a fail-closed mode, which withholds an unparsable hotel list and replaces unparsable weather by the tool data, none does. The test is a property of the code, not an empirical rate, and it shows that the two leaks were systematic: any truncation defeats a fail-open check. The released prototype runs the check points fail-closed. Earlier work has shown that checks at each boundary beat a check at the end \citep{singh2026snowball}; our addition is that the behaviour of a check on malformed input deserves the same attention as its position.
+
+\input{tables/tab_failclosed}
+
+\subsection{Measurement validity}
+\label{sec:validity}
+
+A keyword-based grader can be wrong in both directions, so we audited ours in four ways.
+
+\paragraph{Degenerate plans.} Following the outcome-validity checks of \citet{zhu2025abc} we graded up to eight synthetic or corrupted plans per trip for 39 trips. Empty plans, the request echoed back, a lone JSON summary and keyword-stuffed plans with an invented hotel all fail. Two weaknesses surfaced. On the five easy trips a summary followed by empty day headings passes. And removing the daily food word from the last day of a valid plan goes unnoticed (23 of 23 trips), because the reported grader counts the budget and advice sections after the last day as part of that day. A keyword-stuffed plan that names a real hotel passes, as expected of a presence check.
+
+\paragraph{Four graders.} We re-graded all \num{n_part1} TripMate plans with the strict, structural and departure-exempt variants (Section~\ref{sec:graders}). The strict grader changes \num{pct_changed_g1}\% of verdicts (\num{n_changed_g1} plans). Table~\ref{tab:robustj} gives the key contrasts under all four. No conclusion reverses. The decomposition effects grow under the strict grader, because it sees the last day; the Llama team advantage of RQ1 shrinks from \num{rb_0_g0} to \num{rb_0_g1}\pp\ (\num{rb_0_g1_pe}) and is no longer significant under the structural grader; and the deficit of the day-by-day team against the day-by-day single agent disappears under the structural grader (Section~\ref{sec:factorial}). The reported and the departure-exempt grader give almost the same numbers everywhere, which says plainly what the reported grader measures: compliance on all days but the last. A specification curve over models, trip sets and graders is in Appendix~\ref{app:speccurve}.
+
+\input{tables/tab_robustj}
+
+\paragraph{An independent judge.} Claude Sonnet~5.5 rated each requirement of a stratified sample of 200 plans from a rubric that states the requirement in words (195 parsable verdicts; Table~\ref{tab:judge}). Plan-level agreement with the reported grader is 75.9\% ($\kappa=0.52$) and with the strict grader 79.5\% ($\kappa=0.58$); on the daily rule $\kappa$ rises from 0.48 to 0.65, which supports the strict variant. The judge is stricter overall (33\% of plans pass against 51\%): it rejects hedged amenities (``free breakfast, to be confirmed'') that a keyword check accepts, so our absolute rates are upper bounds on semantic validity. Its stratum-weighted pass rates keep the order of the designs: day by day 37\% against 25 to 26\% for one-call designs on Haiku, and 66\% against 42\% (single) and 62\% (team) on Llama~8B. The judge also treats a last day without food as a failure of ``food every day'': of the \num{jl_onlylast_n} sampled plans in which only the last day lacks the rule under our day-level measurement, it marks the daily rule as unmet in \num{jl_onlylast_false} (Appendix~\ref{app:anatomy}). No human labels were collected; this is the main limit of the audit.
+
+\input{tables/tab_judge}
+
+\subsection{Cost and quality}
+\label{sec:cost}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{jf_pareto.pdf}
+  \caption{\textbf{Cost against quality.} (a) TripMate long trips, Claude Haiku~5.5: the dedicated-call designs with five or more days per call are cheaper and more often valid than every one-call design; the cheapest valid plans come from a skeleton call followed by one call for all days. Filled markers: strict grader; hollow: reported grader. (b) TravelPlanner: the single agent has the highest pass rate at the lowest cost on both models.}
+  \label{fig:pareto}
+\end{figure}
+
+\input{tables/tab_cost}
+
+Figure~\ref{fig:pareto} and Table~\ref{tab:cost} put cost next to quality. On the long trips the one-call single agent is not cheap once validity is counted: at \num{cost_single_cents} cents per plan and a strict-valid rate of \num{f_pooled_g1_single}\%, a valid plan costs \num{cost_single_pervalid} cents. A skeleton call followed by one call for all days costs \num{cost_single_kall_cents} cents per plan and \num{cost_single_kall_pervalid} cents per valid plan, the lowest of all arms; three days per call costs \num{cost_single_dbd_cents} and \num{cost_single_dbd_pervalid} cents and has the highest validity. The day-by-day team costs \num{cost_pipeline_dbd_cents} cents per plan and \num{cost_pipeline_dbd_pervalid} cents per valid plan. On TravelPlanner the single agent is on the frontier alone.
+
+\subsection{From findings to a deployment rule}
+\label{sec:router}
+
+\begin{figure}[t]
+\centering
+\input{figs/prototype}
+\caption{\textbf{TripMate Router.} A request is parsed into the checks it will be graded on. The router picks, for the chosen model and difficulty tier, the equal-compute design with the highest valid-plan rate on the benchmark trips (ties go to fewer tokens), runs it with fail-closed check points, and returns the plan with one verdict per requirement and the evidence behind the choice. A replay mode serves every recorded run without an API key.}
+\label{fig:prototype}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig6_prototype.pdf}
+  \caption{\textbf{The released prototype.} (a) The parsed request and the routing decision with its evidence. (b) A live Claude Haiku plan (day by day) that passes all strict checks. (c, d) Replay of two recorded RQ3 runs on one trip: without check points the planted hotel reaches the plan; the hotel check point removes it.}
+  \label{fig:protoshots}
+\end{figure}
+
+No fixed design is best for every model, so we turned the evidence into a rule and evaluated the rule itself. TripMate Router (Figures~\ref{fig:prototype} and~\ref{fig:protoshots}) selects, per model and tier, the design with the highest valid-plan rate among the designs that ran on the same benchmark trips under the equal-compute rule. It routes Llama~3.3~70B to the pipeline and Claude Haiku to the day-by-day single agent. Re-deriving the rule with each trip left out and scoring the chosen design on that trip gives 94.7\% valid plans averaged over three models (Haiku 97.4\% on 39 trips, Llama~70B 96.7\%, Llama~8B 90.0\%), against 88.5\% for the best fixed design (always the pipeline) and 71.9\% for always the single agent. The estimate is leave-one-trip-out on trips that share a template, so it is optimistic for requests of a different kind; it shows that the rule is not an artefact of single trips, not that it transfers.

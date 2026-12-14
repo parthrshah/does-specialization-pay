@@ -23,6 +23,7 @@ class RunContext:
     verify: bool = False            # True -> run the 4 verification checkpoints
     inject: str | None = None       # "hotel" or "weather" -> inject one fake fact (RQ3)
     max_rounds: int = 0             # supervisor hub only: how many review rounds are allowed
+    fail_closed: bool = False       # True -> a checkpoint that cannot parse an output withholds it
 
     # Filled in during the run (read by the experiment runner afterwards)
     verification_log: list = field(default_factory=list)   # one entry per checkpoint

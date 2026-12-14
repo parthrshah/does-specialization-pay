@@ -1,6 +1,6 @@
 # NeurIPS paper checklist
 
-Answers for *Decomposition, Not Specialization: A Pre-Registered, Compute-Matched Test of When LLM Agent
+Answers for *Decomposition, Not Specialization: A Pre-Specified, Compute-Matched Test of When LLM Agent
 Teams Beat a Single Agent* (CS 6180 final report, Team 46). Section numbers refer to `paper/main.pdf`.
 
 | # | Question | Answer | Where / justification |
@@ -17,7 +17,7 @@ Teams Beat a Single Agent* (CS 6180 final report, Team 46). Section numbers refe
 | 10 | Broader impacts discussed? | Yes | §5 (misleading plans with invented entities; deterministic checks as mitigation). |
 | 11 | Safeguards for high-risk releases? | NA | No model or scraped dataset with misuse risk is released. The prototype has API-key, rate and daily-spend limits. |
 | 12 | Licences of existing assets respected? | Yes | Appendix A: TravelPlanner (code MIT, data CC BY 4.0), Llama Community Licence, Anthropic and OpenRouter terms, cached tool data for research only. |
-| 13 | New assets documented? | Yes | `README.md`, `part1_tripmate/experiments/tasks*.json`, `results/` (column descriptions in the analysis scripts), pre-registration with dated amendments. |
+| 13 | New assets documented? | Yes | `README.md`, `part1_tripmate/experiments/tasks*.json`, `results/` (column descriptions in the analysis scripts), pre-specified plan with dated amendments. |
 | 14 | Crowdsourcing / human subjects? | NA | None. |
 | 15 | IRB approval? | NA | None needed. |
 | 16 | LLM usage declared? | Yes | LLMs are the object of study (§3). Appendix A declares the use of Claude as a coding and writing assistant. |

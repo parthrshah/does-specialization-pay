@@ -1,0 +1,95 @@
+% =====================================================================
+\section{Reproducibility, compute, assets and statements}
+\label{app:repro}
+
+\paragraph{Code and data.} The repository contains \texttt{part1\_tripmate/} (agents, graphs, graders, runner, the 51 trips, the frozen tool cache, every saved plan and result file), \texttt{part2\_travelplanner/} (the compute-parity harness, configurations and every episode as JSONL), \texttt{analysis/} (the scripts that produce every table, figure and in-text number), \texttt{prototype/} (TripMate Router) and \texttt{paper/} (this manuscript and a shorter course report). \texttt{make journal} rebuilds the statistics, tables, figures and the PDF from the logged runs without any model call. Numbers in the text are macros written by \path{analysis/journal_tables.py}; an undefined macro prints visibly, so a number cannot silently go stale.
+
+\paragraph{Models and settings.} Llama~3.3~70B Instruct and Llama~3.1~8B Instruct through OpenRouter (temperature 0.3); Claude Haiku~5.5 and Claude Sonnet~5.5 through the Anthropic API, addressed by the aliases in \path{part1_tripmate/experiments/config.py} as served on 14 December 2026 (the API returned no dated snapshot identifier that we recorded, which limits exact replication). The Claude models accept no sampling parameters. TravelPlanner: effort medium, adaptive thinking counted inside the 250k-token cap, 20k reserve, three review rounds. TripMate: thinking off for Haiku; per-call output caps of 500 (flight), 700 (hotel), 500 (weather), 1,500 (itinerary), 2,200 (final), 2,400 (single agent) and 1,500 (day chunks) tokens, all multiplied by three in the runs marked \dag\ and in RQ5 to RQ11. Prompt caching is on for Claude; token counts include cached tokens, dollar costs reflect the cache discount. Seeds: Sonnet order and pilot sample 0, RQ3 sample 1, bootstrap 0, judge sample 0.
+
+\paragraph{Compute.} TripMate: \num{usd_part1} US dollars of model calls for \num{n_part1} runs, of which \num{usd_new} dollars for the \num{n_new} runs of RQ6b to RQ11, and 1.52 dollars for the judge. TravelPlanner: 133 dollars for 2,439 scored episodes (Sonnet 112 dollars), including retried attempts. No GPUs were used.
+
+\paragraph{Assets and licences.} TravelPlanner code (MIT) and data (CC BY 4.0) \citep{xie2024travelplanner}; Llama~3.1 and 3.3 under the Llama Community Licence through OpenRouter's terms; Claude under Anthropic's API terms; cached Tavily, OpenWeather and AviationStack responses are used for research only. Our code is released under the MIT licence.
+
+\paragraph{Use of AI assistants.} Large language models are the object of this study. In addition, an AI assistant (Claude, Anthropic) was used extensively as a coding, analysis and writing assistant: for the harness, the analysis scripts and the prototype, for running and analysing the follow-up experiments RQ6b to RQ11 under the authors' direction, and for drafting text and figures. Every number is produced by the released code from the released logs. The authors are responsible for all content.
+
+\paragraph{Author contributions.} M.Z.: TripMate design and implementation (agents, LangGraph pipeline and hub, tools, verification check points, error injection), the Llama runs and the original grader. P.S.: the TravelPlanner compute-parity harness and pilot, the Claude Haiku sweep, the bridging, replication, factorial and follow-up experiments, the validity audit and TripMate Router. A.J.: the Claude Sonnet replication and the TravelPlanner error-injection study. All authors contributed to analysis and writing.
+
+\paragraph{Competing interests, funding, ethics.} Competing interests and funding are to be declared by the authors at submission. The study involved no human subjects and no personal data. Travel plans with invented hotels or unverifiable claims can mislead users; the results argue for deterministic, fail-closed checks and for reporting cost and validity together.
+
+\FloatBarrier
+% =====================================================================
+\section{Analysis plans, timing, hypotheses and deviations}
+\label{app:plan}
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.9\linewidth]{jf_timeline.pdf}
+  \caption{\textbf{Plans before runs.} Triangles: the time at which the plan or amendment for an experiment was written (file creation time for the first two, the system clock for the amendments). Bars: first to last run of the experiment, from the run logs. All times are from one machine on 14 December 2026 (UTC); the plans were not deposited in a public registry.}
+  \label{fig:timeline}
+\end{figure}
+
+\input{sec/09b_ledger}
+
+\FloatBarrier
+% =====================================================================
+\section{Tasks and prompts}
+\label{app:tasks}
+
+\input{tables/tab_tasks}
+
+\paragraph{Instruction sentences.} The day-by-day calls, and the \design{EVERY-day line} control, use the sentence ``Respect every requirement in the request on EVERY day, including food, transport and hotel rules.'' The \design{departure-day sentence} control adds ``Every day from Day~1 to the final day must name at least one meal that follows the food rule in the request. This includes the last day: add a meal before the departure.'' In the one-conversation arm each turn reads ``Trip request: [request]. Now write the detailed itinerary for Day~$s$ to Day~$e$ of the $D$-day trip. Use exactly one heading per day [\,\dots]. Follow your outline and use only the hotels you chose. Respect every requirement in the request on EVERY day, including food, transport and hotel rules. Output only these day sections.'' All prompts are in \path{part1_tripmate/core/prompts.py}.
+
+\FloatBarrier
+% =====================================================================
+\section{Additional TravelPlanner results}
+\label{app:tp}
+
+\input{../tables/tab_appendix}
+
+\FloatBarrier
+% =====================================================================
+\section{Day-level analysis: details}
+\label{app:anatomy}
+
+\paragraph{Meal words.} A day counts as naming a meal if it contains one of: breakfast, brunch, lunch, dinner, supper, meal(s), eat(s), eating, dine, dining, restaurant(s), caf\'e(s), snack(s), food, bakery, tapas, ramen, sushi, pizza, pasta, buffet, picnic. The list is a heuristic: days that describe food in other words are counted as naming no meal. It was narrowed once after a first look at the split (the ambiguous words market, coffee and bite were removed), which changed the shares in Table~\ref{tab:anatomy} by at most four points.
+
+\paragraph{The judge and the last day.} The rubric of the LLM judge asks whether every day of the itinerary explicitly includes food that follows the rule. Crossing its verdict on the daily rule with our day-level measurement for the sampled plans: of \num{jl_allok_n} plans in which every day states the rule, the judge marks the rule as met in \num{jl_allok_true}; of \num{jl_onlylast_n} plans in which only the last day lacks it, in \num{jl_onlylast_true}; of \num{jl_ordonly_n} plans in which only ordinary days lack it, in \num{jl_ordonly_true}; and of \num{jl_ordlast_n} plans in which both do, in \num{jl_ordlast_true}. The judge therefore reads a last day without compliant food as a failure of the daily rule, as the strict grader does, and it is stricter than the keyword measure even when every day names the rule.
+
+\FloatBarrier
+\subsection{A Markov description of day-level compliance}
+\label{app:markov}
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.95\linewidth]{jf_markov.pdf}
+  \caption{\textbf{Out-of-sample test of a three-parameter Markov description.} Share of plans in which every day states the daily rule: observed (bars, Wilson 95\% intervals), predicted by the Markov description (diamonds, bootstrap intervals) and by an independence model (circles). (a) Parameters fitted on 7--9-day trips, predictions for the 10--14-day trips of RQ6. (b) Fitted on RQ6, predictions for the 12 new trips of RQ6b.}
+  \label{fig:markov}
+\end{figure}
+
+Let $c_d\in\{0,1\}$ say whether day $d$ of a one-call plan states the rule. We describe a plan of $D$ days by three numbers: $\pi_1=P(c_1=1)$, the probability that the first day complies; $s=P(c_d=1\mid c_{d-1}=1)$ for ordinary days $1<d<D$; and $\ell=P(c_D=1\mid c_{D-1}=1)$ for the last day. The probability that every day complies is then
+\begin{equation}
+P(\text{all days comply}\mid D)=\pi_1\,s^{\,D-2}\,\ell ,
+\end{equation}
+against $p_o^{\,D-1}p_\ell$ for a model with independent days, where $p_o$ and $p_\ell$ are the marginal rates on ordinary and last days. We fit the three numbers on one set of plans and predict the share of fully compliant plans in another (Figure~\ref{fig:markov}). The description captures the role of the last day but is not accurate: the mean absolute error over the six predictions is \num{p_mae_markov}\pp\ (independence model: \num{p_mae_indep}), and \num{p_inside} of the six predictions fall inside the Wilson interval of the observed share. Day-level compliance is evidently not a first-order chain with constant parameters; in particular the last-day parameter differs between trip sets (for the single agent, $\ell=\num{p_a_single_last_given_ok}$ on the 7--9-day trips and \num{p_b_single_last_given_ok} on RQ6). We report the description because it makes the structure of the failure explicit, not because it predicts well.
+
+\FloatBarrier
+% =====================================================================
+\section{Specification curve}
+\label{app:speccurve}
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.93\linewidth]{jf_speccurve.pdf}
+  \caption{\textbf{Three effects under every available specification} (model, trip set and grader). Points with 95\% paired bootstrap intervals over trips, sorted by size. The decomposition effect is positive in every specification. The team effect at one call is positive for Llama and near zero for Claude Haiku. The team's deficit under decomposition disappears with the structural grader.}
+  \label{fig:speccurve}
+\end{figure}
+
+Following \citet{simonsohn2020}, Figure~\ref{fig:speccurve} shows three effects under all specifications we can compute from the released runs, rather than under one chosen specification. The departure-exempt grader is omitted from the figure because it coincides with the reported grader in nearly every specification (Table~\ref{tab:robustj}).
+
+\FloatBarrier
+% =====================================================================
+\section{Supervisor review rounds (RQ2)}
+\label{app:rq2}
+
+An early experiment varied the number of review rounds of the supervisor hub (Llama~3.3~70B, the five hard trips, two repeats). Valid plans: \num{rq2_1_valid} with one round (\num{rq2_1_tok} tokens per plan), \num{rq2_2_valid} with two (\num{rq2_2_tok}) and \num{rq2_3_valid} with three (\num{rq2_3_tok}). More review rounds bought no measurable gain; with ten runs per cell the experiment cannot say more. It is reported here for completeness and plays no part in the argument.
+\FloatBarrier

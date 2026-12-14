@@ -111,11 +111,15 @@ class LLMClient:
             from llm_provider import get_llm  # lazy import (needs the API key)
             self._chat = get_llm(model=model, temperature=temperature)
 
-    def call(self, agent: str, system: str, user: str, max_tokens: int = 800) -> str:
-        """Send one system+user message pair and return the text answer."""
-        from langchain_core.messages import HumanMessage, SystemMessage
+    def call(self, agent: str, system: str, user: str, max_tokens: int = 800, history: list | None = None) -> str:
+        """Send one system+user message pair and return the text answer. `history` (RQ9 only) is a list of
+        earlier (user, assistant) turns that stay in the context of this call."""
+        from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
 
-        messages = [SystemMessage(content=system), HumanMessage(content=user)]
+        messages = [SystemMessage(content=system)]
+        for u, a in history or []:
+            messages += [HumanMessage(content=u), AIMessage(content=a)]
+        messages.append(HumanMessage(content=user))
         max_tokens = max(1, int(round(max_tokens * self.max_tokens_scale)))
         start = time.time()
         if self.mock:

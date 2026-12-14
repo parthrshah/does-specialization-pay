@@ -1,0 +1,28 @@
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption{\textbf{Experiments.} All TripMate experiments use the token rule of Section~\ref{sec:compute}. \dag\ output caps $\times3$. Run counts are logged, completed runs; TravelPlanner has 2,439 scored episodes in total (the 1,440 of RQ1 plus pilots, separate-cap runs, the planted-error study and a variance check). Two cells that cover only part of the trips are released but used in no test (12 RQ4 runs with Llama~3.3~70B, 30 RQ5 runs with Llama~3.1~8B); they are included in the counts of their rows.}
+\label{tab:experiments}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{@{}lp{0.235\linewidth}p{0.30\linewidth}p{0.15\linewidth}lr@{}}
+\toprule
+ID & Question & Arms or manipulation & Models & Trips $\times$ repeats & Runs \\
+\midrule
+RQ1 & Team against single agent at matched compute & TravelPlanner: single, sequential, supervisor, supervisor + LLM verifier & Haiku, Sonnet & 180 queries & 1,440 \\
+ &  & TripMate: single, pipeline, hub & Llama 8B, 70B; Haiku; Haiku\dag & 15 $\times$ 2 & 390 \\
+RQ2 & Supervisor review rounds (appendix) & hub with 1, 2 or 3 rounds & Llama 70B & 5 hard $\times$ 2 & 30 \\
+RQ3 & Does one planted false fact reach the plan? & pipeline, check points off or on & Llama 8B, 70B; Haiku; Haiku\dag & 15 $\times$ 1--2 & 195 \\
+RQ4 & Budget, decomposition or model? & single at 2.5$\times$, 5$\times$; single day by day & Llama 8B; Haiku & 15 $\times$ 2 & 162 \\
+RQ5 & Held-out trips & single, single day by day, pipeline & Haiku\dag & 12 new $\times$ 2 & 102 \\
+RQ6 & Roles $\times$ output decomposition & 2$\times$2 factorial + two one-call controls & Haiku\dag & 12 long $\times$ 3 & 216 \\
+RQ6b & Replication of RQ6 & same six arms & Haiku\dag & 12 new long $\times$ 3 & 216 \\
+RQ7 & Decomposition on a stronger model & single, single day by day & Sonnet\dag & 12 long $\times$ 1 & 24 \\
+RQ8, RQ8b & Size of the writing unit & 1, 5, 7 or all days per call & Haiku\dag & 24 long $\times$ 3 & 288 \\
+RQ9, RQ9b & Is the context reset needed? & day by day in one conversation & Haiku\dag & 24 long $\times$ 3 & 72 \\
+RQ10 & Factorial on a stronger model & team arms on 24 trips; single arms on 12 new trips; all-days arm on 12 & Sonnet\dag & 24 long $\times$ 1 & 84 \\
+RQ11 & Is the last-day miss under-specification? & one call + departure-day sentence & Haiku\dag & 24 long $\times$ 3 & 72 \\
+\midrule
+\multicolumn{5}{@{}l}{TripMate runs in total} & 1,851 \\
+\bottomrule
+\end{tabular}}
+\end{table}

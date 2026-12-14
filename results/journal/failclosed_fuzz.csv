@@ -1,0 +1,5 @@
+checkpoint,mode,truncated_outputs,planted_fact_passed,share,intact_outputs,intact_passed
+hotel,fail open (as run),969,969,1.0,51,0
+hotel,fail closed,969,0,0.0,51,0
+weather,fail open (as run),969,969,1.0,51,0
+weather,fail closed,969,0,0.0,51,0

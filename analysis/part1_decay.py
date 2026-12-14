@@ -1,7 +1,7 @@
 """
 analysis/part1_decay.py
 =======================
-Position-dependent rule decay (pre-registered in Amendment 4 of
+Position-dependent rule decay (pre-specified in Amendment 4 of
 part1_tripmate/docs/bridge_preregistration.md).
 
 For every saved TripMate plan whose trip has an "every day" food rule (hard trips of RQ1, RQ1L, RQ4,

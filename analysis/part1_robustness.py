@@ -1,7 +1,7 @@
 """
 analysis/part1_robustness.py
 ============================
-Key TripMate contrasts under the reported (pre-registered) grader and under the strict grader variant
+Key TripMate contrasts under the reported (pre-specified) grader and under the strict grader variant
 (validity audit), with the same statistics as the paper: per-trip means over repeats, paired differences,
 exact two-sided sign test (ties dropped), paired bootstrap 95% CI (10,000 resamples, seed 0).
 
@@ -24,7 +24,7 @@ MH = ("medium", "hard")
 
 
 def sign_p(d):
-    pos, neg = sum(x > 0 for x in d), sum(x < 0 for x in d)
+    pos, neg = sum(x > 1e-9 for x in d), sum(x < -1e-9 for x in d)
     n = pos + neg
     return 1.0 if n == 0 else min(1.0, 2 * sum(comb(n, i) for i in range(min(pos, neg) + 1)) / 2 ** n)
 
@@ -97,7 +97,7 @@ def main():
             d = paired(rows, g, spec)
             lo, hi = boot(d)
             row.update({f"{g}_n": len(d), f"{g}_diff": float(np.mean(d)), f"{g}_lo": lo, f"{g}_hi": hi,
-                        f"{g}_wl": f"{sum(x > 0 for x in d)}/{sum(x < 0 for x in d)}", f"{g}_p": sign_p(d)})
+                        f"{g}_wl": f"{sum(x > 1e-9 for x in d)}/{sum(x < -1e-9 for x in d)}", f"{g}_p": sign_p(d)})
         out.append(row)
     with (OUT / "robustness.csv").open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(out[0]))
@@ -116,6 +116,7 @@ def main():
              r"decomposition effects grow, the Llama team advantage shrinks, and on Llama~8B day by day moves "
              r"from slightly behind to ahead of the pipeline (both n.s.).}",
              r"\label{tab:robust}",
+             r"\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%",
              r"\begin{tabular}{@{}lrclrcl@{}}", r"\toprule",
              r" & \multicolumn{3}{c}{\textbf{Reported grader}} & \multicolumn{3}{c}{\textbf{Strict grader}} \\",
              r"\cmidrule(lr){2-4}\cmidrule(l){5-7}",
@@ -123,7 +124,7 @@ def main():
              r"\midrule"]
     for r in out:
         lines.append(f"{r['contrast']} & {cell(r, 'reported')} & {cell(r, 'strict')} \\\\")
-    lines += [r"\bottomrule", r"\end{tabular}", r"\end{table}"]
+    lines += [r"\bottomrule", r"\end{tabular}}", r"\end{table}"]
     TAB.mkdir(parents=True, exist_ok=True)
     (TAB / "tab_robust.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
     for r in out:

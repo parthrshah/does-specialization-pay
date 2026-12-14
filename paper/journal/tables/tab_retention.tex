@@ -1,0 +1,33 @@
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\caption{\textbf{Where the daily rule is lost.} Share of written days that state the trip's daily food rule, for ordinary days and for the last (departure) day, with 95\% bootstrap intervals over trips; and the probability that an ordinary day misses the rule given that the previous day in the same call stated it ($a$) or missed it ($b$). Exploratory analysis of every saved plan whose trip has a daily rule.}
+\label{tab:retention}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{@{}llrccrr@{}}
+\toprule
+Model, trip length & Design & Plans & Ordinary days (\%) & Last day (\%) & $a$ & $b$ \\
+\midrule
+Llama 3.1 8B, 7--9 days & Single agent, one call & 30 & 65.7 (54--75) & 40.0 (27--57) & 0.18 & 0.54 \\
+ & Team, one call & 32 & 100.0 (100--100) & 34.4 (18--53) & 0.00 & -- \\
+ & Day by day (3 days per call) & 10 & 100.0 (100--100) & 90.0 (70--100) & 0.00 & -- \\
+\addlinespace
+Llama 3.3 70B, 7--9 days & Single agent, one call & 10 & 69.1 (47--92) & 0.0 (0--0) & 0.21 & 0.58 \\
+ & Team, one call & 20 & 91.2 (72--100) & 30.0 (5--55) & 0.00 & 1.00 \\
+\addlinespace
+Claude Haiku 5.5, 7--9 days & Single agent, one call & 42 & 91.2 (86--96) & 54.0 (41--67) & 0.09 & 0.21 \\
+ & Team, one call & 52 & 90.6 (87--94) & 34.1 (22--46) & 0.09 & 0.33 \\
+ & Day by day (3 days per call) & 32 & 99.6 (98--100) & 100.0 (100--100) & 0.01 & -- \\
+\addlinespace
+Claude Haiku 5.5, 10--14 days & Single agent, one call & 72 & 85.5 (80--90) & 34.7 (24--46) & 0.11 & 0.39 \\
+ & Single + EVERY-day line & 72 & 91.0 (86--95) & 63.9 (54--74) & 0.07 & 0.29 \\
+ & Single + rules restated & 72 & 95.9 (93--98) & 70.8 (60--81) & 0.04 & 0.07 \\
+ & Team, one call & 72 & 86.4 (81--91) & 47.2 (35--58) & 0.12 & 0.30 \\
+ & Day by day (3 days per call) & 144 & 99.9 (100--100) & 100.0 (100--100) & 0.00 & -- \\
+\addlinespace
+Claude Sonnet 5.5, 10--14 days & Single agent, one call & 24 & 75.4 (62--87) & 25.0 (8--42) & 0.15 & 0.61 \\
+ & Team, one call & 24 & 82.7 (70--93) & 66.7 (46--83) & 0.09 & 0.56 \\
+ & Day by day (3 days per call) & 48 & 100.0 (100--100) & 100.0 (100--100) & 0.00 & -- \\
+\bottomrule
+\end{tabular}}
+\end{table}

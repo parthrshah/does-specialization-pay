@@ -1,7 +1,7 @@
 """
 analysis/part1_factorial.py
 ===========================
-RQ6 factorial analysis (pre-registered: Amendment 4 of part1_tripmate/docs/bridge_preregistration.md).
+RQ6 factorial analysis (pre-specified: Amendment 4 of part1_tripmate/docs/bridge_preregistration.md).
 
 Roles (generalist vs five specialists) x output decomposition (one call vs a few days per call), Claude
 Haiku 5.5, 12 new long trips (10-14 days), 3 repeats, plus two one-call controls (single_emph: the
@@ -30,8 +30,11 @@ OUT = ROOT / "results" / "part1"
 ARMS = ["single", "single_dbd", "pipeline", "pipeline_dbd", "single_emph", "single_restate"]
 
 
+EPS = 1e-9   # trip means are thirds: a true tie in a composite contrast can come out as +-1e-17
+
+
 def sign_p(diffs):
-    pos, neg = sum(d > 0 for d in diffs), sum(d < 0 for d in diffs)
+    pos, neg = sum(d > EPS for d in diffs), sum(d < -EPS for d in diffs)
     n = pos + neg
     if n == 0:
         return 1.0
@@ -129,8 +132,8 @@ def main():
             p = sign_p(diffs)
             block.append({"grader": grade[2:], "contrast": name, "trips": len(diffs),
                           "mean_diff": round(float(np.mean(diffs)), 3), "ci_lo": round(lo, 3), "ci_hi": round(hi, 3),
-                          "wins": sum(x > 0 for x in diffs), "ties": sum(x == 0 for x in diffs),
-                          "losses": sum(x < 0 for x in diffs), "sign_p": round(p, 4)})
+                          "wins": sum(x > EPS for x in diffs), "ties": sum(abs(x) <= EPS for x in diffs),
+                          "losses": sum(x < -EPS for x in diffs), "sign_p": round(p, 4)})
             ps.append(p)
         adj = holm(ps[:3])
         for i, b in enumerate(block):

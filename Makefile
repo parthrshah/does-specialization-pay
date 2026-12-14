@@ -1,7 +1,7 @@
 # Does Specialization Pay? (CS 6180, Team 46). Everything below runs offline on the saved runs.
 PY ?= python3
 
-.PHONY: test analysis paper demo serve export
+.PHONY: test analysis journal-data paper journal demo serve export
 test:            ## all test suites (no API calls)
 	cd prototype && $(PY) -m pytest -q
 	cd part1_tripmate && $(PY) -m pytest -q tests
@@ -27,8 +27,17 @@ analysis:        ## re-grade saved plans, statistics, routing policy, figures, t
 	$(PY) analysis/figures.py
 	$(PY) analysis/tables.py > /dev/null
 
-paper: analysis  ## build paper/main.pdf
+journal-data:    ## statistics, tables, figures and number macros of the journal manuscript (no API calls)
+	$(PY) analysis/journal_stats.py > /dev/null
+	$(PY) analysis/journal_tables.py > /dev/null
+	$(PY) analysis/figures_journal.py > /dev/null
+
+paper: analysis journal-data  ## build paper/main.pdf (the 12-page course report)
 	cd paper && latexmk -pdf -interaction=nonstopmode -quiet main.tex
+
+journal: journal-data  ## build paper/journal/main.pdf (the extended manuscript)
+	cp paper/references.bib paper/journal/references.bib
+	cd paper/journal && latexmk -pdf -interaction=nonstopmode -quiet -outdir=build main.tex && cp build/main.pdf main.pdf
 
 demo:            ## prototype with a fake LLM (no key, no cost) on http://localhost:8000
 	cd prototype && TRIPMATE_MOCK=1 $(PY) -m uvicorn app.main:app --port 8000

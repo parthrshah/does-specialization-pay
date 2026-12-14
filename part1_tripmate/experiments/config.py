@@ -37,6 +37,7 @@ MODELS = {
     "llama70b": "meta-llama/llama-3.3-70b-instruct",
     "llama8b": "meta-llama/llama-3.1-8b-instruct",
     "haiku": "anthropic:claude-haiku-5-5",     # bridging experiment: same designs, stronger model
+    "sonnet": "anthropic:claude-sonnet-5-5",   # RQ7 capability check only (Amendment 6)
 }
 
 # ---- run settings -----
@@ -52,13 +53,15 @@ HUB_ROUNDS_SWEEP = [1, 2, 3]
 REPEATS = {
     "llama70b": {"rq1": 2, "rq2": 2, "rq3": 2, "rq3v2": 2, "rq4": 2, "rq5": 2},
     "llama8b": {"rq1": 2, "rq2": 0, "rq3": 1, "rq3v2": 1, "rq4": 2, "rq5": 2},   # rq1 rep 2 added Dec 14
-    "haiku": {"rq1": 2, "rq2": 0, "rq3": 1, "rq3v2": 0, "rq4": 2, "rq1L": 2, "rq5": 2, "rq3L": 1, "rq6": 3},
+    "haiku": {"rq1": 2, "rq2": 0, "rq3": 1, "rq3v2": 0, "rq4": 2, "rq1L": 2, "rq5": 2, "rq3L": 1, "rq6": 3,
+              "rq8": 3, "rq9": 3, "rq11": 3},
+    "sonnet": {"rq1": 0, "rq2": 0, "rq3": 0, "rq7": 1, "rq10": 1},
 }
 
 # Post-hoc sensitivity (added Dec 14 after the Haiku RQ1 runs, NOT pre-registered): Claude Haiku
 # writes longer answers than Llama and hit the per-agent output caps (tokens_out = sum of caps on
 # hard trips). "rq1L" re-runs the equal-compute designs with every output cap scaled x3.
-OUTPUT_SCALE = {"rq1L": 3.0, "rq5": 3.0, "rq3L": 3.0, "rq6": 3.0}   # rq5: caps x3 for every model so no design is truncated
+OUTPUT_SCALE = {"rq1L": 3.0, "rq5": 3.0, "rq3L": 3.0, "rq6": 3.0, "rq7": 3.0, "rq8": 3.0, "rq9": 3.0, "rq10": 3.0, "rq11": 3.0}   # rq5: caps x3 for every model so no design is truncated
 RQ1L_CONDITIONS = ["pipeline", "single", "hub", "single_dbd"]
 
 # RQ5 replication (added Dec 14 before any run): 12 NEW trips (experiments/tasks_replication.json,
@@ -76,6 +79,7 @@ SINGLE_VARIANTS = {
     "single_5x": (5.0, 6),            # revision headroom: up to 5 revisions
     "single_emph": (BUDGET_FACTOR, 4),     # RQ6 control: RQ1 single + the day-by-day "EVERY day" sentence
     "single_restate": (BUDGET_FACTOR, 4),  # RQ6 control: RQ1 single + restate the rules under each day
+    "single_lastday": (BUDGET_FACTOR, 4),  # RQ11 control: RQ1 single + "the last day needs a meal too"
 }
 DAYBYDAY = "single_dbd"               # one generalist agent writing its own plan a few days per call
 
@@ -87,6 +91,18 @@ DAYBYDAY = "single_dbd"               # one generalist agent writing its own pla
 LONG_TASKS_FILE = EXP_DIR / "tasks_long.json"
 PIPELINE_DBD = "pipeline_dbd"
 RQ6_CONDITIONS = ["pipeline", PIPELINE_DBD, "single", DAYBYDAY, "single_emph", "single_restate"]
+
+# ---- Amendment 6 (Dec 14 2026, before any run): RQ6b = the RQ6 arms on 12 more long trips
+# (tasks_long_rep.json, L13-L24); RQ8 = chunk-size dissection on L01-L12 (days per call: 1, 5, 7, all;
+# 0 means all days in one call); RQ7 = Claude Sonnet 5.5 capability check on L01-L12.
+LONG_REP_TASKS_FILE = EXP_DIR / "tasks_long_rep.json"
+CHUNK_ARMS = {"single_k1": 1, "single_k5": 5, "single_k7": 7, "single_kall": 0}
+RQ7_CONDITIONS = ["single", DAYBYDAY]
+RQ10_CONDITIONS = ["pipeline", "pipeline_dbd", "single", "single_dbd", "single_kall"]   # Sonnet factorial (Amendment 8)
+RQ11_ARM = "single_lastday"                # Amendment 8: one call + the departure-day sentence
+RQ6B_REFERENCE_CSV = "results_rq6b.csv"    # Haiku pipeline tokens on the 12 new long trips
+CONV_ARM = "single_conv"                   # RQ9 (Amendment 7): day by day in one conversation, no context reset
+RQ6_REFERENCE_CSV = "results_rq6.csv"      # RQ7/RQ8 token budgets: 1.25x the Haiku RQ6 pipeline on the same trip
 RQ4_CONDITIONS = {
     "llama70b": ["single_2.5x", "single_5x", DAYBYDAY],
     "llama8b": ["single_2.5x", "single_5x", DAYBYDAY],
@@ -124,10 +140,23 @@ def build_run_plan(tasks: list, model_keys: list, pilot: bool = False, only: set
     for model_key in model_keys:
         reps = REPEATS[model_key]
         for task in tasks:
-            if task["id"].startswith("L"):           # long trips: RQ6 factorial only
+            if task["id"].startswith("L"):           # long trips: RQ6 factorial, RQ7, RQ8 only
                 for rep in range(1, reps.get("rq6", 0) + 1):
                     for cond in RQ6_CONDITIONS:
                         add(1 if cond == "pipeline" else 2, "rq6", model_key, task, cond, rep)
+                for rep in range(1, reps.get("rq8", 0) + 1):
+                    for cond in CHUNK_ARMS:
+                        add(2, "rq8", model_key, task, cond, rep)
+                for rep in range(1, reps.get("rq7", 0) + 1):
+                    for cond in RQ7_CONDITIONS:
+                        add(2, "rq7", model_key, task, cond, rep)
+                for rep in range(1, reps.get("rq9", 0) + 1):
+                    add(2, "rq9", model_key, task, CONV_ARM, rep)
+                for rep in range(1, reps.get("rq10", 0) + 1):
+                    for cond in RQ10_CONDITIONS:
+                        add(1 if cond == "pipeline" else 2, "rq10", model_key, task, cond, rep)
+                for rep in range(1, reps.get("rq11", 0) + 1):
+                    add(2, "rq11", model_key, task, RQ11_ARM, rep)
                 continue
             if task["id"].startswith("R-"):          # replication trips: RQ5 only
                 for rep in range(1, reps.get("rq5", 0) + 1):

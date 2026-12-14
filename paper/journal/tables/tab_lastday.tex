@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4.5pt}
+\caption{\textbf{One sentence for the departure day (RQ11).} Claude Haiku~5.5, 24 long trips, 3 repeats. Share of days that state the daily rule (95\% bootstrap interval over trips) and valid plans (Wilson 95\% interval) under three graders.}
+\label{tab:lastday}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{@{}lrccccc@{}}
+\toprule
+ & & \multicolumn{2}{c}{\textbf{Days stating the rule (\%)}} & \multicolumn{3}{c}{\textbf{Valid plans (\%)}} \\
+\cmidrule(lr){3-4}\cmidrule(l){5-7}
+Design & Runs & ordinary & last & reported & strict & departure exempt \\
+\midrule
+Whole plan in one call & 72 & 85.5 (80--90) & 34.7 (24--46) & 40 (30--52) & 11 (6--20) & 40 (30--52) \\
+\quad + EVERY-day line & 72 & 91.0 (86--95) & 63.9 (54--74) & 56 (44--66) & 38 (27--49) & 56 (44--66) \\
+\quad + departure-day sentence (RQ11) & 72 & 95.1 (90--99) & 94.4 (88--100) & 78 (67--86) & 76 (65--85) & 78 (67--86) \\
+Day by day (3 days per call) & 72 & 99.9 (100--100) & 100.0 (100--100) & 97 (90--99) & 97 (90--99) & 97 (90--99) \\
+\bottomrule
+\end{tabular}}
+\end{table}

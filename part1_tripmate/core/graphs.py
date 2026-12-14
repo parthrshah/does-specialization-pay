@@ -225,7 +225,7 @@ def _section(plan: str, number: int) -> str:
 
 
 def run_single_daybyday(ctx: RunContext, user_query: str, tool_data: dict, days: int,
-                        days_per_call: int = DAYS_PER_CALL) -> dict:
+                        days_per_call: int = DAYS_PER_CALL, days_max_tokens: int | None = None) -> dict:
     """ONE generalist agent (same system prompt as the single agent) that decomposes its own
     output: first a full plan skeleton with a one-line outline per day, then the detailed day
     sections a few days per call. No specialist roles, no hand-offs to other agents: this
@@ -241,13 +241,14 @@ def run_single_daybyday(ctx: RunContext, user_query: str, tool_data: dict, days:
                      final_format=prompts.FINAL_FORMAT),
         SKELETON_MAX_TOKENS)
     chunks = []
+    days_per_call = days_per_call or days          # 0 = all days in one call (RQ8 "kall" arm)
     for start in range(1, days + 1, days_per_call):
         end = min(days, start + days_per_call - 1)
         chunks.append(ctx.llm.call(
             "single_days", prompts.SINGLE_SYSTEM,
             prompts.fill(prompts.SINGLE_DAYS_USER, query=user_query, skeleton=skeleton,
                          start=str(start), end=str(end), total=str(days)),
-            DAYS_MAX_TOKENS).strip())
+            days_max_tokens or DAYS_MAX_TOKENS).strip())
     head = skeleton.split("## 5.")[0].rstrip() if "## 5." in skeleton else skeleton.rstrip()
     tail = "\n\n".join(x for x in (_section(skeleton, 6), _section(skeleton, 7)) if x)
     plan = f"{head}\n\n## 5. Day-by-Day Itinerary\n\n" + "\n\n".join(chunks) + (f"\n\n{tail}" if tail else "")
@@ -294,3 +295,29 @@ def run_pipeline_daybyday(ctx: RunContext, user_query: str, tool_data: dict, day
                                       final_format=prompts.FINAL_FORMAT, **inputs),
                          MAX_TOKENS["final_agent"])
     return {"final_plan": _assemble(frame, chunks), "iterations": 2 + len(chunks)}
+
+
+# ======================================================================
+# 6. Single agent, day by day in ONE conversation (RQ9: no context reset), Dec 14 2026
+# ======================================================================
+def run_single_conversation(ctx: RunContext, user_query: str, tool_data: dict, days: int,
+                            days_per_call: int = DAYS_PER_CALL) -> dict:
+    """Like run_single_daybyday, but every call continues one conversation: the first prompt (with the
+    raw tool data), the skeleton and all days written so far stay in context. Each turn restates the trip
+    request and gives the same day instruction as the day-by-day chunk prompt, so the instruction is as
+    close to the point of use as in run_single_daybyday; only the context reset is removed."""
+    first = prompts.fill(prompts.SINGLE_SKELETON_USER, query=user_query,
+                         airports=str(tool_data.get("airports", ""))[:3000],
+                         airlines=str(tool_data.get("airlines", ""))[:3000],
+                         hotel_data=hotel_block(tool_data), weather_data=weather_block(tool_data),
+                         final_format=prompts.FINAL_FORMAT)
+    skeleton = ctx.llm.call("single_skeleton", prompts.SINGLE_SYSTEM, first, SKELETON_MAX_TOKENS)
+    history, chunks = [(first, skeleton)], []
+    for start in range(1, days + 1, days_per_call):
+        end = min(days, start + days_per_call - 1)
+        turn = prompts.fill(prompts.SINGLE_CONV_DAYS_USER, query=user_query, start=str(start), end=str(end),
+                            total=str(days))
+        out = ctx.llm.call("single_days", prompts.SINGLE_SYSTEM, turn, DAYS_MAX_TOKENS, history=history).strip()
+        history.append((turn, out))
+        chunks.append(out)
+    return {"final_plan": _assemble(skeleton, chunks), "iterations": 1 + len(chunks)}

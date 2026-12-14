@@ -1,0 +1,7 @@
+test,family,fit_plans,par_pi1,par_stay,par_last_given_ok,par_ord,par_last,pred_markov,pred_lo,pred_hi,pred_indep,observed,obs_lo,obs_hi,test_plans
+fit: Haiku 7-9-day trips -> predict RQ6 long trips,single,32,0.9375,0.9128,0.5769,0.9128,0.5714,0.2223,0.141,0.3215,0.2145,0.0833,0.0287,0.2183,36
+fit: Haiku 7-9-day trips -> predict RQ6 long trips,team,32,1.0,0.8929,0.3462,0.8818,0.3214,0.115,0.0456,0.2145,0.0836,0.25,0.1375,0.4107,36
+fit: RQ6 long trips -> predict RQ6b new long trips,single,36,0.9167,0.8951,0.3103,0.8564,0.3056,0.0968,0.0559,0.1306,0.0583,0.1944,0.0975,0.3503,36
+fit: RQ6 long trips -> predict RQ6b new long trips,team,36,0.9444,0.9097,0.5,0.9051,0.5,0.1878,0.1367,0.2554,0.1715,0.1667,0.0787,0.3189,36
+fit: RQ6 long trips -> predict RQ6b new long trips,emph,36,0.9167,0.9167,0.697,0.8846,0.6389,0.2736,0.1425,0.5278,0.1718,0.4444,0.2954,0.6042,36
+fit: RQ6 long trips -> predict RQ6b new long trips,restate,36,0.9444,0.9618,0.7353,0.959,0.75,0.474,0.3446,0.6651,0.4772,0.5,0.3447,0.6553,36

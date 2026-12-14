@@ -80,8 +80,12 @@ def verify_hotels(output: str, ctx, tool_data: dict) -> str:
     data = extract_json(output)
     if not isinstance(data, dict) or not isinstance(data.get("hotels"), list):
         issues.append("hotel output is not valid JSON")
+        if getattr(ctx, "fail_closed", False):      # fail closed: withhold what could not be checked
+            safe = json.dumps({"hotels": [], "note": "hotel list withheld: the output could not be verified"})
+            _log(ctx, "hotel", issues + ["withheld unverifiable output"], True, output, safe)
+            return safe
         _log(ctx, "hotel", issues, False, output, output)
-        return output
+        return output                               # fail open (as in the experiments)
 
     kept = []
     for hotel in data["hotels"]:
@@ -101,8 +105,17 @@ def verify_weather(output: str, ctx, tool_data: dict) -> str:
     data = extract_json(output)
     if not isinstance(data, dict) or not isinstance(data.get("cities"), list):
         issues.append("weather output is not valid JSON")
+        if getattr(ctx, "fail_closed", False):      # fail closed: fall back to the raw tool data
+            safe = json.dumps({"cities": [{"city": c, "condition": str((extract_json(v.get("current", "")) or {})
+                                                                   .get("condition", "")),
+                                           "current_temp_c": to_number((extract_json(v.get("current", "")) or {})
+                                                                       .get("temperature_c"))}
+                                          for c, v in tool_data.get("weather", {}).items()],
+                               "note": "weather taken from the tool data: the agent output could not be verified"})
+            _log(ctx, "weather", issues + ["replaced unverifiable output with tool data"], True, output, safe)
+            return safe
         _log(ctx, "weather", issues, False, output, output)
-        return output
+        return output                               # fail open (as in the experiments)
 
     raw_by_city = {normalize(c).strip(): extract_json(v.get("current", "")) or {}
                    for c, v in tool_data.get("weather", {}).items()}

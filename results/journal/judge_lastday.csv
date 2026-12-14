@@ -1,0 +1,5 @@
+pattern,plans,judge_daily_rule_met,judge_daily_rule_unmet
+allok,32,20,12
+onlylast,22,0,22
+ordlast,39,3,36
+ordonly,25,1,24

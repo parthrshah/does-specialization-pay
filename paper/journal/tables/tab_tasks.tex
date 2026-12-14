@@ -1,0 +1,67 @@
+\begin{table}[t]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{\textbf{The 51 TripMate trips.} Every request follows one template: origin, cities, dates, budget, then up to three requirements (hotel, transport between cities, food on every day).}
+\label{tab:tasks}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{@{}llrlrl@{}}
+\toprule
+Set & Id & Days & Cities & Budget & Requirements checked \\
+\midrule
+Benchmark (RQ1--RQ4) & E01 & 3 & Miami & \$1,200 & -- \\
+ & E02 & 3 & Dubai & \$900 & -- \\
+ & E03 & 2 & Paris & \$600 & -- \\
+ & E04 & 3 & Singapore & \$1,000 & -- \\
+ & E05 & 2 & Toronto & \$700 & -- \\
+ & M01 & 5 & Rome, Florence & \$2,500 & 4-star \\
+ & M02 & 5 & Bangkok, Phuket & \$1,500 & breakfast \\
+ & M03 & 4 & Barcelona, Madrid & \$1,400 & metro \\
+ & M04 & 5 & Tokyo, Kyoto & \$3,500 & train station \\
+ & M05 & 4 & Dubai, Abu Dhabi & \$1,300 & family room \\
+ & H01 & 7 & Lisbon, Porto, Madrid & \$3,000 & metro, train, vegetarian \\
+ & H02 & 7 & Tokyo, Kyoto, Osaka & \$2,800 & train station, bullet train, halal \\
+ & H03 & 8 & Rome, Florence, Venice & \$3,200 & 4-star, train, gluten-free \\
+ & H04 & 8 & Bangkok, Chiang Mai, Phuket & \$3,000 & breakfast, domestic flight, vegan \\
+ & H05 & 9 & Singapore, Kuala Lumpur, Bali & \$2,600 & pool, flight, vegetarian \\
+\addlinespace
+Held-out (RQ5) & R-M01 & 6 & Lisbon, Porto & \$2,200 & breakfast \\
+ & R-M02 & 5 & Osaka, Kyoto & \$1,900 & train station \\
+ & R-M03 & 4 & Singapore, Kuala Lumpur & \$1,500 & pool \\
+ & R-M04 & 5 & Madrid, Barcelona & \$2,400 & 4-star \\
+ & R-M05 & 6 & Bangkok, Chiang Mai & \$1,800 & family room \\
+ & R-M06 & 4 & Abu Dhabi, Dubai & \$1,400 & metro \\
+ & R-H01 & 8 & Tokyo, Osaka, Kyoto & \$3,600 & breakfast, train, vegan \\
+ & R-H02 & 9 & Lisbon, Porto, Madrid & \$2,800 & 4-star, train, halal \\
+ & R-H03 & 7 & Bangkok, Phuket, Chiang Mai & \$2,000 & pool, domestic flight, gluten-free \\
+ & R-H04 & 8 & Rome, Florence, Venice & \$3,300 & metro, train, vegetarian \\
+ & R-H05 & 9 & Singapore, Kuala Lumpur, Bali & \$2,700 & breakfast, flight, halal \\
+ & R-H06 & 7 & Barcelona, Madrid, Lisbon & \$2,900 & family room, train, vegan \\
+\addlinespace
+Long (RQ6--RQ8) & L01 & 10 & Lisbon, Porto, Madrid, Barcelona & \$4,200 & metro, train, vegetarian \\
+ & L02 & 12 & Tokyo, Kyoto, Osaka & \$5,000 & breakfast, bullet train, vegan \\
+ & L03 & 11 & Rome, Florence, Venice & \$4,800 & 4-star, train, gluten-free \\
+ & L04 & 13 & Bangkok, Chiang Mai, Phuket & \$3,600 & pool, domestic flight, halal \\
+ & L05 & 14 & Singapore, Kuala Lumpur, Bali, Bangkok & \$4,500 & breakfast, flight, vegetarian \\
+ & L06 & 10 & Paris, Rome, Florence & \$4,600 & metro, train, vegan \\
+ & L07 & 12 & Dubai, Abu Dhabi, Singapore, Kuala Lumpur & \$3,800 & family room, flight, halal \\
+ & L08 & 11 & Barcelona, Madrid, Lisbon, Porto & \$4,000 & 4-star, train, gluten-free \\
+ & L09 & 13 & Tokyo, Osaka, Kyoto & \$5,200 & train station, bullet train, vegetarian \\
+ & L10 & 14 & Rome, Florence, Venice, Paris & \$6,000 & breakfast, train, vegan \\
+ & L11 & 10 & Bangkok, Phuket, Chiang Mai & \$2,600 & family room, domestic flight, vegetarian \\
+ & L12 & 12 & Singapore, Kuala Lumpur, Bali & \$4,000 & pool, flight, gluten-free \\
+\addlinespace
+Long, replication (RQ6b) & L13 & 10 & Rome, Florence, Venice & \$4,300 & train station, train, vegan \\
+ & L14 & 12 & Tokyo, Osaka, Kyoto & \$5,400 & 4-star, bullet train, halal \\
+ & L15 & 11 & Lisbon, Porto, Madrid & \$4,100 & breakfast, train, gluten-free \\
+ & L16 & 13 & Bangkok, Chiang Mai, Phuket & \$3,200 & breakfast, domestic flight, vegetarian \\
+ & L17 & 14 & Singapore, Kuala Lumpur, Bali & \$4,800 & pool, flight, vegan \\
+ & L18 & 10 & Barcelona, Madrid, Paris & \$4,400 & metro, train, gluten-free \\
+ & L19 & 12 & Dubai, Abu Dhabi, Singapore & \$4,200 & pool, flight, vegetarian \\
+ & L20 & 11 & Madrid, Barcelona, Lisbon & \$4,500 & 4-star, train, vegan \\
+ & L21 & 13 & Tokyo, Kyoto, Osaka & \$5,600 & family room, bullet train, gluten-free \\
+ & L22 & 14 & Bangkok, Phuket, Chiang Mai, Kuala Lumpur & \$4,000 & pool, flight, halal \\
+ & L23 & 10 & Dubai, Abu Dhabi, Bangkok & \$3,400 & family room, flight, halal \\
+ & L24 & 12 & Rome, Venice, Paris & \$5,200 & breakfast, train, vegetarian \\
+\bottomrule
+\end{tabular}}
+\end{table}

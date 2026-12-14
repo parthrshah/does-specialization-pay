@@ -10,7 +10,7 @@ recorded outcome on t is scored. Compared with fixed strategies (always one desi
 
 Evidence sets match how the prototype runs each model: Llama with the original output caps (RQ1 + RQ4),
 Claude Haiku with caps x3 (RQ1L + RQ5 + RQ6). Candidates are the equal-compute designs that ran on every
-trip of the set. Grades: the reported (pre-registered) grader and, as a sensitivity check, the strict one.
+trip of the set. Grades: the reported (pre-specified) grader and, as a sensitivity check, the strict one.
 
 Output: results/part1/router_eval.csv
 """
