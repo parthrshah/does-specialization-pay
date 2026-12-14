@@ -60,7 +60,7 @@ def save(fig, name):
 
 
 # --------------------------------------------------------------------------- Figure 1: the flip
-def fig_regimes():
+def fig_regimes(width=6.6, name="fig1_regimes", xlabel=None, row_h=0.44):
     p1 = [r for r in rows(P1) if r["status"] == "ok"]
     p2 = rows(ROOT / "results/part2/regime_points.csv")
     settings = []   # (label, single rate, [(design key, mean, lo, hi)], note)
@@ -89,7 +89,7 @@ def fig_regimes():
             pts.append((key, float(r["rate"]), float(r["lo"]), float(r["hi"])))
         settings.append((label, float(base["rate"]), pts))
 
-    fig, ax = plt.subplots(figsize=(6.6, 0.44 * len(settings) + 0.55))
+    fig, ax = plt.subplots(figsize=(width, row_h * len(settings) + 0.55))
     ys = np.arange(len(settings))[::-1]
     for y, (label, sr, pts) in zip(ys, settings):
         for d, m, lo, hi in pts:
@@ -106,29 +106,31 @@ def fig_regimes():
     ax.axhspan(-0.5, n_tp - 0.5, color="#f3f3f3", zorder=-1)
     ax.set_xlim(-30, 62)
     ax.set_xticks([-20, -10, 0, 10, 20, 30, 40, 50])
-    ax.set_xlabel("Team minus single agent: valid / passed plans (percentage points, 95% bootstrap CI over tasks)")
+    ax.set_xlabel(xlabel or "Team minus single agent: valid / passed plans (percentage points, 95% bootstrap CI over tasks)")
     ax.text(31, ys[0] + 0.62, "team better →", fontsize=6.5, color=C["muted"], ha="center")
     ax.text(-15, ys[0] + 0.62, "← single agent better", fontsize=6.5, color=C["muted"], ha="center")
     ax.plot([], [], "o-", color=C["pipeline"], label="Pipeline / sequential team")
     ax.plot([], [], "s-", color=C["hub"], label="Supervisor hub")
     ax.legend(loc="lower right", fontsize=6.3, ncol=1)
     ax.set_ylim(-0.6, ys[0] + 0.85)
-    save(fig, "fig1_regimes")
+    save(fig, name)
 
 
 # --------------------------------------------------------------------------- Figure 2: mechanism (RQ4)
-def fig_bridge():
+def fig_bridge(width=6.2, name="fig2_bridge", titles=None):
     s = rows(ROOT / "results/part1/design_summary.csv")
     arms = [("pipeline", "Team"), ("single", "1.25×"), ("single_2.5x", "2.5×"), ("single_5x", "5×"),
             ("single_dbd", "Day\nby day")]
     models = [("llama8b", "Llama 3.1 8B"), ("haiku", "Claude Haiku 5.5"), ("haiku_L", "Haiku, output caps ×3†")]
+    if titles:
+        models = [(m, t) for (m, _), t in zip(models, titles)]
     rl = [r for r in rows(P1) if r["status"] == "ok" and r["experiment"] == "rq1L" and r["tier"] in ("medium", "hard")]
     for d in ("pipeline", "single", "single_dbd", "hub"):
         rs = [r for r in rl if r["condition"] == d]
         if rs:
             s.append({"model": "haiku_L", "design": d, "valid_mh": np.mean([int(r["valid_plan"]) for r in rs]),
                       "tokens_mh": np.mean([int(r["tokens_total"]) for r in rs])})
-    fig, axes = plt.subplots(1, len(models), figsize=(6.2, 2.2), sharey=True,
+    fig, axes = plt.subplots(1, len(models), figsize=(width, 2.2), sharey=True,
                              gridspec_kw={"width_ratios": [5, 4, 3]})
     for ax, (mk, title) in zip(axes, models):
         present = [(d, lab) for d, lab in arms
@@ -155,7 +157,7 @@ def fig_bridge():
         ax.set_axisbelow(True)
     axes[0].set_ylabel("Valid plans, medium + hard trips (%)")
     fig.tight_layout(w_pad=0.6)
-    save(fig, "fig2_bridge")
+    save(fig, name)
 
 
 # --------------------------------------------------------------------------- Figure 3: Part 2 quality + cost
@@ -201,9 +203,9 @@ def fig_part2():
 
 
 # --------------------------------------------------------------------------- Figure 4: planted errors
-def fig_errors():
+def fig_errors(width=6.9, name="fig4_errors", titles=None):
     q = rows(ROOT / "results/part1/rq3_propagation.csv")
-    fig, axes = plt.subplots(1, 2, figsize=(6.9, 1.9), gridspec_kw={"width_ratios": [1, 1.1]})
+    fig, axes = plt.subplots(1, 2, figsize=(width, 1.9), gridspec_kw={"width_ratios": [1, 1.1]})
     ax = axes[0]
     labels, i = [], 0
     for mk, ml in (("llama8b", "Llama 8B"), ("llama70b", "Llama 70B"), ("haiku", "Haiku")):
@@ -223,7 +225,7 @@ def fig_errors():
     ax.invert_yaxis()
     ax.set_xlim(0, 100)
     ax.set_xlabel("Planted fact reached the final plan (%)")
-    ax.set_title("TripMate pipeline (fake hotel or snowstorm)")
+    ax.set_title(titles[0] if titles else "TripMate pipeline (fake hotel or snowstorm)")
     ax = axes[1]
     prop = rows(P2 / "rq3/propagation.csv")
     names = {"single": "Single + self-refine", "sequential": "Sequential team", "supervisor": "Supervisor hub",
@@ -241,9 +243,9 @@ def fig_errors():
     ax.invert_yaxis()
     ax.set_xlim(0, 100)
     ax.set_xlabel("Planted entity reached the final plan (%)")
-    ax.set_title("TravelPlanner, Claude Haiku (canary entity)")
+    ax.set_title(titles[1] if titles else "TravelPlanner, Claude Haiku (canary entity)")
     fig.tight_layout(w_pad=1.2)
-    save(fig, "fig4_errors")
+    save(fig, name)
 
 
 # --------------------------------------------------------------------------- Figure 5: mechanism

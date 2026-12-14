@@ -157,12 +157,12 @@ def fig_markov():
 
 
 # ------------------------------------------------------------------ J3: chunk size (RQ8)
-def fig_chunks():
+def fig_chunks(width=6.9, name="jf_chunks", save_fn=None, compact=False):
     a = {r["arm"]: r for r in rows(J / "chunk_arms.csv")}
     order = [("single_k1", "1"), ("single_dbd", "3"), ("single_k5", "5"), ("single_k7", "7"), ("single_kall", "all")]
     order = [(k, lab) for k, lab in order if k in a]
     extra = [(k, lab) for k, lab in (("single_conv", "3, no\nreset"), ("single", "whole\nplan")) if k in a]
-    fig, (ax, bx) = plt.subplots(1, 2, figsize=(6.9, 2.5), gridspec_kw={"width_ratios": [1.6, 1]})
+    fig, (ax, bx) = plt.subplots(1, 2, figsize=(width, 2.5), gridspec_kw={"width_ratios": [1.6, 1]})
     xs = list(range(len(order)))
     xe = [len(order) + 0.7 + 1.25 * i for i in range(len(extra))]
     series = [("g1", "valid plan, strict grader", "o", "-", C["chunked"], True),
@@ -212,15 +212,17 @@ def fig_chunks():
             bar.set_hatch("///")
             bar.set_edgecolor("white")
     for i, k in enumerate(arms):
-        bx.text(i, tok[i] + 1.2, f"{tok[i]:.0f}k\n{f(a[k]['calls']):.0f} calls", ha="center", fontsize=5.8)
+        bx.text(i, tok[i] + 1.2, f"{tok[i]:.0f}k" if compact else f"{tok[i]:.0f}k\n{f(a[k]['calls']):.0f} calls",
+                ha="center", fontsize=6.2 if compact else 5.8)
     bx.set_xticks(range(len(arms)))
-    bx.set_xticklabels(labs, fontsize=6.4)
+    bx.set_xticklabels(["3,\nno\nreset" if (compact and k == "single_conv") else lab for k, lab in zip(arms, labs)],
+                       fontsize=6.4)
     bx.set_ylim(0, max(tok) * 1.25)
     bx.set_ylabel("Tokens per plan (thousands)")
     bx.set_title("(b) Compute")
     grid(bx)
     fig.tight_layout(w_pad=1.2)
-    save(fig, "jf_chunks")
+    (save_fn or save)(fig, name)
 
 
 # ------------------------------------------------------------------ J4: factorial, replication, heatmap

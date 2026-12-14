@@ -1,7 +1,8 @@
 """Tool data (hotels, weather, airports, airlines) for a trip.
 
 Two sources:
-* frozen cache (default): the Tavily / OpenWeather / AviationStack results the experiments used,
+* frozen cache (default): the Tavily and OpenWeather results the experiments used (AviationStack's free plan
+  returned no airport or airline data; the cache keeps that notice, so flight details are model estimates),
   for the 21 benchmark cities. Works offline and makes runs reproducible.
 * live tools (optional): the TripMate MCP client fetches hotels and weather for any city when
   TAVILY_API_KEY and OPENWEATHER_API_KEY are set and TRIPMATE_LIVE_TOOLS=1.

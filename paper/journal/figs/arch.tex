@@ -6,7 +6,7 @@
   lane/.style={font=\scriptsize\bfseries, text=black!70, rotate=90, anchor=center}]
 % lane 1: inputs
 \node[inp] (tasks) at (28,0)   {\textbf{Trip requests}\\TripMate: 15 + 12 held-out + 24 long trips; TravelPlanner: 180 validation queries};
-\node[inp] (tools) at (67,0)   {\textbf{Tool data, frozen}\\hotel, weather and airport results cached once; TravelPlanner's 4M-record sandbox};
+\node[inp] (tools) at (67,0)   {\textbf{Tool data, frozen}\\hotel and weather results cached once; TravelPlanner's 4M-record sandbox};
 \node[inp] (plan)  at (145,0)  {\textbf{Analysis plan}\\hypotheses, tests, decision rules and cost caps written before each experiment};
 \node[inp] (cfg)   at (106,0)  {\textbf{Configuration}\\models, output caps, repeats, seeds, the equal-compute rule};
 % lane 2: execution

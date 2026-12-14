@@ -205,7 +205,21 @@ def fig_cost():
     save(fig, "cf_cost")
 
 
+# ------------------------------------------------------------------ narrower versions of four shared figures
+# The full-width versions are drawn 6.2-6.9 inches wide for the 6.5-inch manuscript page; on the 5.5-inch NeurIPS
+# page they would be shrunk to 60-80% and their labels would print at 4-5 pt. These variants are drawn at the
+# width they are printed at, so the labels keep their nominal 6-8 pt size.
+def fig_narrow():
+    import figures as F
+    import figures_journal as FJ
+    F.fig_regimes(width=3.95, name="cf_regimes", row_h=0.36,
+                  xlabel="Team minus single agent (points, 95% bootstrap CI over tasks)")
+    F.fig_bridge(width=5.0, name="cf_bridge", titles=("Llama 3.1 8B", "Claude Haiku 5.5", "Haiku, caps ×3†"))
+    F.fig_errors(width=4.75, name="cf_errors", titles=("(a) TripMate pipeline", "(b) TravelPlanner, Haiku"))
+    FJ.fig_chunks(width=5.45, name="cf_chunks", save_fn=save, compact=True)
+
+
 if __name__ == "__main__":
-    for fn in (fig_factorial, fig_lastday, fig_cost):
+    for fn in (fig_factorial, fig_lastday, fig_cost, fig_narrow):
         fn()
         print("ok", fn.__name__)
