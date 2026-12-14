@@ -157,12 +157,12 @@ def fig_markov():
 
 
 # ------------------------------------------------------------------ J3: chunk size (RQ8)
-def fig_chunks(width=6.9, name="jf_chunks", save_fn=None, compact=False):
+def fig_chunks(width=6.9, name="jf_chunks", save_fn=None, compact=False, height=2.5):
     a = {r["arm"]: r for r in rows(J / "chunk_arms.csv")}
     order = [("single_k1", "1"), ("single_dbd", "3"), ("single_k5", "5"), ("single_k7", "7"), ("single_kall", "all")]
     order = [(k, lab) for k, lab in order if k in a]
     extra = [(k, lab) for k, lab in (("single_conv", "3, no\nreset"), ("single", "whole\nplan")) if k in a]
-    fig, (ax, bx) = plt.subplots(1, 2, figsize=(width, 2.5), gridspec_kw={"width_ratios": [1.6, 1]})
+    fig, (ax, bx) = plt.subplots(1, 2, figsize=(width, height), gridspec_kw={"width_ratios": [1.6, 1]})
     xs = list(range(len(order)))
     xe = [len(order) + 0.7 + 1.25 * i for i in range(len(extra))]
     series = [("g1", "valid plan, strict grader", "o", "-", C["chunked"], True),
@@ -479,9 +479,9 @@ def fig_timeline():
 
 
 # ------------------------------------------------------------------ J9: TravelPlanner by trip length
-def fig_part2_days(width=6.5, name="jf_part2_days", save_fn=None, legend_ax=1, legend_ncol=1):
+def fig_part2_days(width=6.5, name="jf_part2_days", save_fn=None, legend_ax=1, legend_ncol=1, height=2.0):
     d = rows(P2 / "main" / "summary_by_days.csv")
-    fig, axes = plt.subplots(1, 2, figsize=(width, 2.0), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(width, height), sharey=True)
     lab = {"single": "Single + self-refine", "sequential": "Sequential team", "supervisor": "Supervisor hub",
            "supervisor_verify": "Hub + LLM verifier"}
     col = {"single": C["single"], "sequential": C["team"], "supervisor": C["hub"], "supervisor_verify": C["verify"]}

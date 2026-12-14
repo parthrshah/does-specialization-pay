@@ -213,12 +213,12 @@ def fig_cost():
 def fig_narrow():
     import figures as F
     import figures_journal as FJ
-    F.fig_regimes(width=3.95, name="cf_regimes", row_h=0.36,
+    F.fig_regimes(width=3.95, name="cf_regimes", row_h=0.31,
                   xlabel="Team minus single agent (points, 95% bootstrap CI over tasks)")
     F.fig_bridge(width=5.0, name="cf_bridge", titles=("Llama 3.1 8B", "Claude Haiku 5.5", "Haiku, caps ×3†"))
-    F.fig_errors(width=4.75, name="cf_errors", titles=("(a) TripMate pipeline", "(b) TravelPlanner, Haiku"))
+    F.fig_errors(width=4.75, name="cf_errors", titles=("(a) TripMate pipeline", "(b) TravelPlanner, Haiku"), height=1.7)
     FJ.fig_chunks(width=5.45, name="cf_chunks", save_fn=save, compact=True)
-    FJ.fig_part2_days(width=4.9, name="cf_tplength", save_fn=save, legend_ax=1, legend_ncol=2)
+    FJ.fig_part2_days(width=4.9, name="cf_tplength", save_fn=save, legend_ax=1, legend_ncol=2, height=1.65)
 
 
 if __name__ == "__main__":

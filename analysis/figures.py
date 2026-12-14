@@ -117,7 +117,7 @@ def fig_regimes(width=6.6, name="fig1_regimes", xlabel=None, row_h=0.44):
 
 
 # --------------------------------------------------------------------------- Figure 2: mechanism (RQ4)
-def fig_bridge(width=6.2, name="fig2_bridge", titles=None):
+def fig_bridge(width=6.2, name="fig2_bridge", titles=None, height=2.2):
     s = rows(ROOT / "results/part1/design_summary.csv")
     arms = [("pipeline", "Team"), ("single", "1.25×"), ("single_2.5x", "2.5×"), ("single_5x", "5×"),
             ("single_dbd", "Day\nby day")]
@@ -130,7 +130,7 @@ def fig_bridge(width=6.2, name="fig2_bridge", titles=None):
         if rs:
             s.append({"model": "haiku_L", "design": d, "valid_mh": np.mean([int(r["valid_plan"]) for r in rs]),
                       "tokens_mh": np.mean([int(r["tokens_total"]) for r in rs])})
-    fig, axes = plt.subplots(1, len(models), figsize=(width, 2.2), sharey=True,
+    fig, axes = plt.subplots(1, len(models), figsize=(width, height), sharey=True,
                              gridspec_kw={"width_ratios": [5, 4, 3]})
     for ax, (mk, title) in zip(axes, models):
         present = [(d, lab) for d, lab in arms
@@ -203,9 +203,9 @@ def fig_part2():
 
 
 # --------------------------------------------------------------------------- Figure 4: planted errors
-def fig_errors(width=6.9, name="fig4_errors", titles=None):
+def fig_errors(width=6.9, name="fig4_errors", titles=None, height=1.9):
     q = rows(ROOT / "results/part1/rq3_propagation.csv")
-    fig, axes = plt.subplots(1, 2, figsize=(width, 1.9), gridspec_kw={"width_ratios": [1, 1.1]})
+    fig, axes = plt.subplots(1, 2, figsize=(width, height), gridspec_kw={"width_ratios": [1, 1.1]})
     ax = axes[0]
     labels, i = [], 0
     for mk, ml in (("llama8b", "Llama 8B"), ("llama70b", "Llama 70B"), ("haiku", "Haiku")):
