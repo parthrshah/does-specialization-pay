@@ -110,9 +110,10 @@ version described is mostly a last-day effect.
 ├── analysis/               every table, figure and statistic in the paper (reads the saved runs only):
 │                           part1_stats, part1_decay, part1_factorial, part1_strict, part1_robustness,
 │                           part1_grader_validity, part1_judge, router_eval, part2_extract, figures, tables;
-│                           journal_stats, journal_tables, figures_journal, part1_retention (extended manuscript)
+│                           journal_stats, journal_tables, figures_journal, part1_retention (extended manuscript),
+│                           figures_course (compact figures of the course report)
 ├── docs/                   NeurIPS paper checklist with section pointers
-├── scripts/                export (with secret scan) and prototype screenshot capture
+├── scripts/                export (with secret scan), self-contained LaTeX sources, compact bibliography, screenshots
 ├── results/                generated CSVs (part1/, part2/, journal/)
 ├── part1_tripmate/         Part 1: Mayura's TripMate (LangGraph agents, MCP tools, web app) + experiment harness
 │   ├── core/               agents, graphs (pipeline, hub, single, single day-by-day), verifier, grader, LLM clients

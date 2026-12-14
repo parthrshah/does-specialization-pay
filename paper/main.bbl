@@ -1,4 +1,4 @@
-\begin{thebibliography}{30}
+\begin{thebibliography}{29}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -11,32 +11,19 @@ A.~Anchan and N.~Sen.
   {LLM} systems help.
 \newblock \emph{arXiv preprint arXiv:2610.06069}, 2026.
 
-\bibitem[Bai et~al.(2025)Bai, Zhang, Lv, Zheng, Zhu, Hou, Dong, Tang, and
-  Li]{bai2025longwriter}
-Y.~Bai, J.~Zhang, X.~Lv, L.~Zheng, S.~Zhu, L.~Hou, Y.~Dong, J.~Tang, and J.~Li.
+\bibitem[Bai et~al.(2025)Bai, Zhang, Lv, et~al.]{bai2025longwriter}
+Y.~Bai, J.~Zhang, X.~Lv, et~al.
 \newblock {LongWriter}: Unleashing 10,000+ word generation from long context
   {LLMs}.
 \newblock In \emph{International Conference on Learning Representations
   (ICLR)}, 2025.
 \newblock arXiv:2408.07055.
 
-\bibitem[Cemri et~al.(2025)Cemri, Pan, Yang, Agrawal, Chopra, Tiwari, Keutzer,
-  Parameswaran, Klein, Ramchandran, Zaharia, Gonzalez, and
-  Stoica]{cemri2025mast}
-M.~Cemri, M.~Z. Pan, S.~Yang, L.~A. Agrawal, B.~Chopra, R.~Tiwari, K.~Keutzer,
-  A.~Parameswaran, D.~Klein, K.~Ramchandran, M.~Zaharia, J.~E. Gonzalez, and
-  I.~Stoica.
+\bibitem[Cemri et~al.(2025)Cemri, Pan, Yang, et~al.]{cemri2025mast}
+M.~Cemri, M.~Z. Pan, S.~Yang, et~al.
 \newblock Why do multi-agent {LLM} systems fail?
 \newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS),
   Datasets and Benchmarks Track}, 2025.
-
-\bibitem[Chen et~al.(2024)Chen, Davis, Hanin, Bailis, Stoica, Zaharia, and
-  Zou]{chen2024morecalls}
-L.~Chen, J.~Q. Davis, B.~Hanin, P.~Bailis, I.~Stoica, M.~Zaharia, and J.~Zou.
-\newblock Are more {LLM} calls all you need? towards the scaling properties of
-  compound {AI} systems.
-\newblock In \emph{Advances in Neural Information Processing Systems
-  (NeurIPS)}, 2024.
 
 \bibitem[Choi et~al.(2026)Choi, Yoon, Chen, Jha, and Pfister]{choi2026atlas}
 J.~Choi, J.~Yoon, J.~Chen, S.~Jha, and T.~Pfister.
@@ -54,29 +41,21 @@ Y.~Du, S.~Li, A.~Torralba, J.~B. Tenenbaum, and I.~Mordatch.
 \newblock In \emph{Proceedings of the 41st International Conference on Machine
   Learning (ICML)}, volume 235 of \emph{PMLR}, pages 11733--11763, 2024.
 
-\bibitem[Huang et~al.(2024)Huang, Chen, Mishra, Zheng, Yu, Song, and
-  Zhou]{huang2024selfcorrect}
-J.~Huang, X.~Chen, S.~Mishra, H.~S. Zheng, A.~W. Yu, X.~Song, and D.~Zhou.
+\bibitem[Huang et~al.(2024)Huang, Chen, Mishra, et~al.]{huang2024selfcorrect}
+J.~Huang, X.~Chen, S.~Mishra, et~al.
 \newblock Large language models cannot self-correct reasoning yet.
 \newblock In \emph{International Conference on Learning Representations
   (ICLR)}, 2024.
 
-\bibitem[Jwalapuram et~al.(2026)Jwalapuram, Lin, Li, Jiao, Wang, Ming, Ke, Qin,
-  Carenini, and Joty]{jwalapuram2026illusion}
-P.~Jwalapuram, H.~Lin, C.~Li, F.~Jiao, S.~Wang, Y.~Ming, Z.~Ke, C.~Qin,
-  G.~Carenini, and S.~Joty.
+\bibitem[Jwalapuram et~al.(2026)Jwalapuram, Lin, Li,
+  et~al.]{jwalapuram2026illusion}
+P.~Jwalapuram, H.~Lin, C.~Li, et~al.
 \newblock The illusion of multi-agent advantage.
 \newblock \emph{arXiv preprint arXiv:2606.13003}, 2026.
 
-\bibitem[Kapoor et~al.(2025{\natexlab{a}})Kapoor, Stroebl, Kirgis, Nadgir,
-  Siegel, Wei, Xue, Chen, Chen, Utpala, Ndzomga, Oruganty, Luskin, Liu, Yu,
-  Arora, Hahm, Trivedi, Sun, Lee, Jin, Mai, Zhou, Zhu, Bommasani, Kang, Song,
-  Henderson, Su, Liang, and Narayanan]{kapoor2026hal}
-S.~Kapoor, B.~Stroebl, P.~Kirgis, N.~Nadgir, Z.~S. Siegel, B.~Wei, T.~Xue,
-  Z.~Chen, F.~Chen, S.~Utpala, F.~Ndzomga, D.~Oruganty, S.~Luskin, K.~Liu,
-  B.~Yu, A.~Arora, D.~Hahm, H.~Trivedi, H.~Sun, J.~Lee, T.~Jin, Y.~Mai,
-  Y.~Zhou, Y.~Zhu, R.~Bommasani, D.~Kang, D.~Song, P.~Henderson, Y.~Su,
-  P.~Liang, and A.~Narayanan.
+\bibitem[Kapoor et~al.(2025{\natexlab{a}})Kapoor, Stroebl, Kirgis,
+  et~al.]{kapoor2026hal}
+S.~Kapoor, B.~Stroebl, P.~Kirgis, et~al.
 \newblock Holistic agent leaderboard: The missing infrastructure for {AI} agent
   evaluation.
 \newblock \emph{arXiv preprint arXiv:2510.11977}, 2025{\natexlab{a}}.
@@ -87,12 +66,8 @@ S.~Kapoor, B.~Stroebl, Z.~S. Siegel, N.~Nadgir, and A.~Narayanan.
 \newblock {AI} agents that matter.
 \newblock \emph{Transactions on Machine Learning Research}, 2025{\natexlab{b}}.
 
-\bibitem[Kim et~al.(2026)Kim, Gu, Park, Park, Schmidgall, Heydari, Yan, Zhang,
-  Zhuang, Liu, Malhotra, Liang, Park, Yang, Xu, Du, Patel, Althoff, McDuff, and
-  Liu]{kim2026capable}
-Y.~Kim, K.~Gu, C.~Park, C.~Park, S.~Schmidgall, A.~A. Heydari, Y.~Yan,
-  Z.~Zhang, Y.~Zhuang, Y.~Liu, M.~Malhotra, P.~P. Liang, H.~W. Park, Y.~Yang,
-  X.~Xu, Y.~Du, S.~Patel, T.~Althoff, D.~McDuff, and X.~Liu.
+\bibitem[Kim et~al.(2026)Kim, Gu, Park, et~al.]{kim2026capable}
+Y.~Kim, K.~Gu, C.~Park, et~al.
 \newblock Capable language models can outgrow the benefits of collaboration.
 \newblock \emph{Nature Machine Intelligence}, 8\penalty0 (7):\penalty0
   1157--1172, 2026.
@@ -112,20 +87,15 @@ J.~Li, Q.~Zhang, Y.~Yu, Q.~Fu, and D.~Ye.
 \newblock \emph{Transactions on Machine Learning Research}, 2024.
 \newblock arXiv:2402.05120.
 
-\bibitem[Liu et~al.(2024)Liu, Lin, Hewitt, Paranjape, Bevilacqua, Petroni, and
-  Liang]{liu2024lost}
-N.~F. Liu, K.~Lin, J.~Hewitt, A.~Paranjape, M.~Bevilacqua, F.~Petroni, and
-  P.~Liang.
+\bibitem[Liu et~al.(2024)Liu, Lin, Hewitt, et~al.]{liu2024lost}
+N.~F. Liu, K.~Lin, J.~Hewitt, et~al.
 \newblock Lost in the middle: How language models use long contexts.
 \newblock \emph{Transactions of the Association for Computational Linguistics},
   12:\penalty0 157--173, 2024.
 
-\bibitem[Madaan et~al.(2023)Madaan, Tandon, Gupta, Hallinan, Gao, Wiegreffe,
-  Alon, Dziri, Prabhumoye, Yang, Gupta, Majumder, Hermann, Welleck,
-  Yazdanbakhsh, and Clark]{madaan2023selfrefine}
-A.~Madaan, N.~Tandon, P.~Gupta, S.~Hallinan, L.~Gao, S.~Wiegreffe, U.~Alon,
-  N.~Dziri, S.~Prabhumoye, Y.~Yang, S.~Gupta, B.~P. Majumder, K.~Hermann,
-  S.~Welleck, A.~Yazdanbakhsh, and P.~Clark.
+\bibitem[Madaan et~al.(2023)Madaan, Tandon, Gupta,
+  et~al.]{madaan2023selfrefine}
+A.~Madaan, N.~Tandon, P.~Gupta, et~al.
 \newblock Self-refine: Iterative refinement with self-feedback.
 \newblock In \emph{Advances in Neural Information Processing Systems
   (NeurIPS)}, volume~36, 2023.
@@ -156,10 +126,8 @@ S.~M. Sajjadi~Mohammadabadi.
   coordination, ensembling, and test-time compute in multi-agent {LLMs}.
 \newblock \emph{arXiv preprint arXiv:2611.17610}, 2026.
 
-\bibitem[Shao et~al.(2026)Shao, Zhang, Yang, Chen, Han, Pang, Wei, Cai, Dong,
-  Guo, and Li]{shao2026chinatravel}
-J.-J. Shao, B.-W. Zhang, X.-W. Yang, B.~Chen, S.-Y. Han, J.~Pang, W.-D. Wei,
-  G.~Cai, Z.~Dong, L.-Z. Guo, and Y.-F. Li.
+\bibitem[Shao et~al.(2026)Shao, Zhang, Yang, et~al.]{shao2026chinatravel}
+J.-J. Shao, B.-W. Zhang, X.-W. Yang, et~al.
 \newblock {ChinaTravel}: An open-ended travel planning benchmark with
   compositional constraint validation for language agents.
 \newblock In \emph{International Conference on Learning Representations
@@ -193,26 +161,21 @@ Q.~Wang, Z.~Wang, Y.~Su, H.~Tong, and Y.~Song.
 \newblock In \emph{Proceedings of the 62nd Annual Meeting of the Association
   for Computational Linguistics (ACL)}, pages 6106--6131, 2024.
 
-\bibitem[Xie et~al.(2024)Xie, Zhang, Chen, Zhu, Lou, Tian, Xiao, and
-  Su]{xie2024travelplanner}
-J.~Xie, K.~Zhang, J.~Chen, T.~Zhu, R.~Lou, Y.~Tian, Y.~Xiao, and Y.~Su.
+\bibitem[Xie et~al.(2024)Xie, Zhang, Chen, et~al.]{xie2024travelplanner}
+J.~Xie, K.~Zhang, J.~Chen, et~al.
 \newblock {TravelPlanner}: A benchmark for real-world planning with language
   agents.
 \newblock In \emph{Proceedings of the 41st International Conference on Machine
   Learning (ICML)}, volume 235 of \emph{PMLR}, pages 54590--54613, 2024.
 
-\bibitem[Xu et~al.(2026)Xu, Koesdwiady, Bei, Han, Huang, Wang, Chen, Wang,
-  Wang, Li, and Ding]{xu2026strongsingle}
-J.~Xu, A.~Koesdwiady, S.~Bei, Y.~Han, B.~Huang, D.~Wang, Y.~Chen, Z.~Wang,
-  P.~Wang, P.~Li, and Y.~Ding.
+\bibitem[Xu et~al.(2026)Xu, Koesdwiady, Bei, et~al.]{xu2026strongsingle}
+J.~Xu, A.~Koesdwiady, S.~Bei, et~al.
 \newblock Rethinking the value of multi-agent workflow: A strong single agent
   baseline.
 \newblock \emph{arXiv preprint arXiv:2601.12307}, 2026.
 
-\bibitem[Xu et~al.(2025)Xu, Zhu, Wang, Wang, Athiwaratkun, Wang, Zou, and
-  Zhang]{xu2025divide}
-Z.~Xu, S.~Zhu, J.~Wang, J.~Wang, B.~Athiwaratkun, C.~Wang, J.~Zou, and
-  C.~Zhang.
+\bibitem[Xu et~al.(2025)Xu, Zhu, Wang, et~al.]{xu2025divide}
+Z.~Xu, S.~Zhu, J.~Wang, et~al.
 \newblock When does divide and conquer work for long context {LLM}? {A} noise
   decomposition framework.
 \newblock \emph{arXiv preprint arXiv:2506.16411}, 2025.
@@ -229,14 +192,8 @@ E.~Yang and X.~Shi.
   agent scaling in dual-control settings.
 \newblock \emph{arXiv preprint arXiv:2610.27655}, 2026.
 
-\bibitem[Zhu et~al.(2025)Zhu, Jin, Pruksachatkun, Zhang, Liu, Cui, Kapoor,
-  Longpre, Meng, Weiss, Barez, Gupta, Dhamala, Merizian, Giulianelli, Coppock,
-  Ududec, Sekhon, Steinhardt, Kellermann, Schwettmann, Zaharia, Stoica, Liang,
-  and Kang]{zhu2025abc}
-Y.~Zhu, T.~Jin, Y.~Pruksachatkun, A.~Zhang, S.~Liu, S.~Cui, S.~Kapoor,
-  S.~Longpre, K.~Meng, R.~Weiss, F.~Barez, R.~Gupta, J.~Dhamala, J.~Merizian,
-  M.~Giulianelli, H.~Coppock, C.~Ududec, J.~Sekhon, J.~Steinhardt,
-  A.~Kellermann, S.~Schwettmann, M.~Zaharia, I.~Stoica, P.~Liang, and D.~Kang.
+\bibitem[Zhu et~al.(2025)Zhu, Jin, Pruksachatkun, et~al.]{zhu2025abc}
+Y.~Zhu, T.~Jin, Y.~Pruksachatkun, et~al.
 \newblock Establishing best practices for building rigorous agentic benchmarks.
 \newblock \emph{arXiv preprint arXiv:2507.02825}, 2025.
 

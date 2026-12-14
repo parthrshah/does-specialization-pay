@@ -37,10 +37,10 @@ def course(out: Path):
     tex = (PAPER / "main.tex").read_text(encoding="utf-8")
     copy(PAPER / "main.tex", out / "main.tex")
     copy(PAPER / "neurips_2025.sty", out / "neurips_2025.sty")
-    copy(PAPER / "references.bib", out / "references.bib")
-    copy(JOURNAL / "numbers.tex", out / "journal" / "numbers.tex")
-    for name in re.findall(r"\\input\{(tables/[^}]+)\}", tex):
-        copy(PAPER / f"{name}.tex", out / f"{name}.tex")
+    copy(PAPER / "references_short.bib", out / "references_short.bib")
+    for name in re.findall(r"\\input\{((?:tables|journal)/[^}]+)\}", tex):     # tables, number macros, shared TikZ diagrams
+        name = name if name.endswith(".tex") else f"{name}.tex"
+        copy(PAPER / name, out / name)
     for g in used_graphics(tex):
         copy(PAPER / g, out / g)
 

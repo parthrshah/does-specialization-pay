@@ -8,6 +8,8 @@
   ck/.style={draw=yellow!55!black, fill=yellow!35, diamond, inner sep=0.5pt, minimum size=3.6mm},
   lab/.style={anchor=west, align=left, text width=37mm, font=\scriptsize},
   note/.style={anchor=west, font=\tiny, text=black!62, align=left}]
+\providecommand{\CourseMode}{0}%
+\ifnum\CourseMode=1 \tikzset{note/.append style={overlay, opacity=0, text opacity=0}}\fi
 % ---------------- (a)
 \node[lab] at (0,0) {\textbf{(a) Single agent, one call}\\[-1pt]{\tiny baseline; revises while budget remains}};
 \node[sg, minimum width=72mm, anchor=west] (a1) at (40,0) {whole plan: frame $\cdot$ Day 1 \dots\ Day $D$ $\cdot$ budget};
@@ -62,6 +64,7 @@
 \draw[<->] (sup.north west) .. controls +(-8,4.5) and +(8,4.5) .. (gflight.north east);
 \draw[<->] (sup.north east) .. controls +(8,4.5) and +(-8,4.5) .. (gitinerary.north west);
 \node[note] at (127.5,-63.5) {routes work among specialists,\\reviews, may send work back};
+\ifnum\CourseMode=0
 % ---------------- legend
 \node[sg, minimum width=5mm, minimum height=3.4mm] (l1) at (3,-73) {};
 \node[note] at (6.2,-73) {one call of the generalist};
@@ -73,4 +76,5 @@
 \node[note] at (113.2,-73) {supervisor call};
 \node[ck] (l4) at (136,-73) {};
 \node[note] at (138.6,-73) {zero-token check point};
+\fi
 \end{tikzpicture}

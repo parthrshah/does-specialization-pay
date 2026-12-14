@@ -31,8 +31,10 @@ journal-data:    ## statistics, tables, figures and number macros of the journal
 	$(PY) analysis/journal_stats.py > /dev/null
 	$(PY) analysis/journal_tables.py > /dev/null
 	$(PY) analysis/figures_journal.py > /dev/null
+	$(PY) analysis/figures_course.py > /dev/null
 
 paper: analysis journal-data  ## build paper/main.pdf (the 12-page course report)
+	$(PY) scripts/short_bib.py > /dev/null
 	cd paper && latexmk -pdf -interaction=nonstopmode -quiet main.tex
 
 journal: journal-data  ## build paper/journal/main.pdf (the extended manuscript)

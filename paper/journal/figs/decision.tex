@@ -26,8 +26,11 @@
 \draw[->, black!45, dashed] (a1) -- (n1);
 \draw[->, black!45, dashed] (a2) -- (n2);
 \draw[->, black!45, dashed] (a3) -- (n3);
+\providecommand{\CourseMode}{0}%
+\ifnum\CourseMode=0
 % evidence
 \node[ev] at (26,-58.5)  {Evidence: Sections~\ref{sec:bridge}, \ref{sec:factorial}, \ref{sec:chunks}, \ref{sec:reset}; TravelPlanner for the short case (Section~\ref{sec:tp}).};
 \node[ev] at (82,-58.5)  {Evidence: Section~\ref{sec:rq3}, Table~\ref{tab:failclosed}.};
 \node[ev] at (138,-58.5) {Evidence: roles effect and the frame--days mismatch (Section~\ref{sec:factorial}); hand-off losses (Section~\ref{sec:tp}).};
+\fi
 \end{tikzpicture}
