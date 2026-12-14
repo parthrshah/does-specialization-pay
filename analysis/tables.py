@@ -54,7 +54,7 @@ def main_table():
     names = {"single": "Single + self-refine", "sequential": "Sequential team", "supervisor": "Supervisor hub",
              "supervisor_verify": "Supervisor + LLM verifier", "pipeline": "Pipeline (5 agents)",
              "hub": "Supervisor hub"}
-    lines = [r"\begin{table}[t]", r"\centering\small", r"\setlength{\tabcolsep}{4pt}",
+    lines = [r"\begin{table}[t]", r"\centering\small", r"\setlength{\tabcolsep}{3.8pt}",
              r"\caption{\textbf{Main results at equal compute.} Pass = TravelPlanner final pass (all 8 commonsense and "
              r"all applicable hard constraints) or TripMate valid plan (every check). $\Delta$ = design minus single "
              r"agent; TravelPlanner $p$: exact McNemar, Holm over 3 contrasts (pre-specified); TripMate $p$: exact sign "

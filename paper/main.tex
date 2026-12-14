@@ -37,7 +37,8 @@
 \author{
   Parth R. Shah \quad Mayura Zadane \quad Ashish Jaiswal \\
   Khoury College of Computer Sciences, Northeastern University, Boston, MA \\
-  Team 46 \quad Supervised by Prof.\ Ryan Rad
+  Team 46 \quad Supervised by Prof.\ Ryan Rad \\
+  Code and data: \url{https://github.com/parthrshah/does-specialization-pay}
 }
 
 \begin{document}
@@ -73,7 +74,7 @@
 \setlength{\tabcolsep}{4pt}
 \caption{\textbf{Findings at a glance.} Each row is one answer, its key evidence and the section that supports it. Points (pts) are differences in the share of valid or passed plans; ``23--0'' means 23 trips better and 0 worse.}
 \label{tab:findings}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.29\linewidth}>{\raggedright\arraybackslash}p{0.62\linewidth}r@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.29\linewidth}>{\raggedright\arraybackslash}p{0.60\linewidth}r@{}}
 \toprule
 Finding & Key evidence & \S \\
 \midrule
@@ -354,7 +355,7 @@ For builders (Fig.~\ref{fig:decision}): one agent that self-reviews within the b
 \small
 \section{Reproducibility, compute, assets, AI use and contributions}
 \label{app:repro}
-\textbf{Code and data.} \texttt{part1\_tripmate/} (agents, graders, runner, tasks, every plan), \texttt{part2\_travelplanner/} (harness, configs, every episode), \texttt{analysis/} (\texttt{make paper} regenerates every table and figure) and \texttt{prototype/}; every prompt is in \texttt{part1\_tripmate/core/prompts.py} and \texttt{part2\_travelplanner/parity/prompts.py}.
+\textbf{Code and data.} \url{https://github.com/parthrshah/does-specialization-pay}: \texttt{part1\_tripmate/} (agents, graders, runner, tasks, every plan), \texttt{part2\_travelplanner/} (harness, configs, every episode), \texttt{analysis/} (\texttt{make paper} regenerates every table and figure) and \texttt{prototype/}; every prompt is in \texttt{part1\_tripmate/core/prompts.py} and \texttt{part2\_travelplanner/parity/prompts.py}.
 \textbf{Settings.} Llama~3.3~70B / 3.1~8B Instruct via OpenRouter (temperature 0.3); Claude Haiku~5.5 and Sonnet~5.5 via the Anthropic API (no sampling parameters; Part~2: effort medium, adaptive thinking in the cap; TripMate: thinking off). TripMate output caps per call: flight 500, hotel 700, weather 500, itinerary 1,500, final 2,200, single agent 2,400, day chunks 1,500 tokens (\dag, RQ5--RQ11: all $\times3$). Part~2: 250k-token cap, 20k reserve, 3 review rounds. Seeds: runs and pilot sample 0, RQ3 sample 1, bootstrap 0, judge sample 0.
 \textbf{Compute.} TripMate: \$\num{usd_part1} of model calls for \num{n_part1} runs (\$\num{usd_new} for the \num{n_new} runs of RQ6b--RQ11) and \$1.52 for the judge; TravelPlanner: \$133 for 2,439 scored episodes (Sonnet \$112), retries included. No GPUs.
 \textbf{Assets.} TravelPlanner code (MIT) and data (CC BY 4.0) \citep{xie2024travelplanner}; Llama Community Licence; Anthropic API terms; cached tool responses for research only. Our code: MIT.
