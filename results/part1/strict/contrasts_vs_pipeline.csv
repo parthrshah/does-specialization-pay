@@ -1,0 +1,17 @@
+model,design,tasks,mean_diff,ci_lo,ci_hi,better,worse,ties,sign_p
+llama8b,hub,10,-0.1,-0.25,0.0,0,2,8,0.5
+llama8b,single,10,-0.2,-0.55,0.2,2,5,3,0.4531
+llama8b,single_2.5x,10,-0.25,-0.4,-0.1,0,5,5,0.0625
+llama8b,single_5x,10,-0.2,-0.4,0.0,0,3,7,0.25
+llama8b,single_dbd,10,0.2,-0.05,0.45,4,1,5,0.375
+llama70b,hub,10,-0.1,-0.25,0.0,0,2,8,0.5
+llama70b,single,10,-0.25,-0.45,-0.05,0,4,6,0.125
+haiku,hub,10,-0.05,-0.15,0.0,0,1,9,1.0
+haiku,single,10,0.1,0.0,0.25,2,0,8,0.5
+haiku,single_5x,10,0.05,-0.15,0.3,1,1,8,1.0
+haiku,single_dbd,10,0.4,0.15,0.7,5,0,5,0.0625
+llama_pooled,hub,20,-0.1,-0.2,-0.025,0,4,16,0.125
+llama_pooled,single,20,-0.225,-0.425,0.0,2,9,9,0.0654
+llama_pooled,single_2.5x,10,-0.25,-0.4,-0.1,0,5,5,0.0625
+llama_pooled,single_5x,10,-0.2,-0.4,0.0,0,3,7,0.25
+llama_pooled,single_dbd,10,0.2,-0.05,0.45,4,1,5,0.375

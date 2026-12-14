@@ -1,0 +1,19 @@
+[
+ {
+  "id": "L00",
+  "tier": "long",
+  "request": "Plan a 10-day trip from Denver to Madrid, Barcelona and Lisbon, October 4-13 2027, under $3,900. Hotels near a metro station, travel between cities by train, and halal food every day.",
+  "days": 10,
+  "cities": [
+   "Madrid",
+   "Barcelona",
+   "Lisbon"
+  ],
+  "budget_usd": 3900.0,
+  "must_mention": [
+   "metro",
+   "train",
+   "halal"
+  ]
+ }
+]

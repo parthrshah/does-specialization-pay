@@ -5,6 +5,8 @@ const $ = (s) => document.querySelector(s);
 const DESIGN = {
   single: "Single agent", single_dbd: "Single agent, day by day", pipeline: "Specialist pipeline",
   hub: "Supervisor hub", "single_2.5x": "Single agent, 2.5× budget", single_5x: "Single agent, 5× budget",
+  pipeline_dbd: "Specialist pipeline, day by day", single_emph: "Single agent + every-day reminder",
+  single_restate: "Single agent, rules restated per day",
 };
 const MODEL = { haiku: "Claude Haiku 5.5", llama70b: "Llama 3.3 70B", llama8b: "Llama 3.1 8B" };
 const EXAMPLES = [
@@ -139,7 +141,7 @@ function resultCard(r, title) {
       <span class="badge ${r.valid ? "ok" : "bad"}">${r.valid ? "Valid plan" : "Not valid"} · ${passed}/${r.checks.length} checks</span></div>
     ${kpis(r.compute)}
     ${checklist(r.checks)}
-    ${r.verification && r.verification.length ? `<p class="verif">Verification: ${r.verification.length} checkpoints ran${verif ? "; fixes:" : ", nothing to fix."}</p>${verif ? `<ul class="verif">${verif}</ul>` : ""}` : ""}
+    ${r.verification && r.verification.length ? `<p class="verif">Verification: ${r.verification.length} checkpoint${r.verification.length === 1 ? "" : "s"} ran${verif ? "; fixes:" : ", nothing to fix."}</p>${verif ? `<ul class="verif">${verif}</ul>` : ""}` : ""}
     <details open><summary>Plan</summary><div class="plan">${md(r.plan_markdown)}</div></details>
   </div>`;
 }
@@ -147,13 +149,14 @@ function resultCard(r, title) {
 function busy(on, label, steps) {
   const s = $("#status");
   s.className = "status" + (on ? "" : " hidden");
+  $("#planBtn").disabled = $("#compareBtn").disabled = on;   // re-enable on success too (bug fix)
+  clearInterval(busy.t);
   if (!on) return;
   s.innerHTML = `${esc(label)}<div class="steps">${steps.map((x) => `<span>${esc(x)}</span>`).join("")}</div>`;
   let i = 0;
   const spans = s.querySelectorAll(".steps span");
   clearInterval(busy.t);
   busy.t = setInterval(() => { if (i < spans.length) spans[i++].classList.add("on"); }, 4000);
-  $("#planBtn").disabled = $("#compareBtn").disabled = on;
 }
 function fail(e) {
   clearInterval(busy.t);
@@ -204,7 +207,7 @@ function renderRuns() {
   const runs = t.models[$("#rModel").value] || [];
   $("#rRuns").innerHTML = runs.map((r) => `<button class="run d-${esc(r.design)}" data-id="${esc(r.run_id)}">
       <span class="d">${esc(DESIGN[r.design] || r.design)}</span>
-      <span class="badge ${r.valid ? "ok" : "bad"}">${r.valid ? "valid" : "not valid"}</span>
+      <span class="badge ${r.fault ? (r.leaked ? "bad" : "ok") : (r.valid ? "ok" : "bad")}">${r.fault ? (r.leaked ? "false fact reached plan" : "false fact blocked") : (r.valid ? "valid" : "not valid")}</span>
       <small>repeat ${esc(r.repeat)}${r.setting ? ` · ${esc(r.setting)}` : ""} · ${r.tokens.toLocaleString()} tokens</small></button>`).join("");
   $("#rRuns").querySelectorAll(".run").forEach((b) => b.addEventListener("click", () => showRun(b.dataset.id)));
   $("#rDetail").innerHTML = "";
@@ -219,8 +222,25 @@ async function showRun(id) {
       <div class="kpi"><b>${c.llm_calls}</b><small>LLM calls</small></div>
       <div class="kpi"><b>$${c.cost_usd.toFixed(4)}</b><small>cost</small></div>
       <div class="kpi"><b>${c.latency_s.toFixed(1)} s</b><small>latency</small></div></div>
-    ${r.failed_constraints.length ? `<p><b>Failed:</b> ${r.failed_constraints.map(esc).join(", ")}</p>` : "<p>Every check passed.</p>"}
-    <details open><summary>Plan</summary><div class="plan">${md(r.plan_markdown)}</div></details></div>`;
+    ${r.fault ? faultPanel(r.fault) : ""}
+    ${checklist(r.checks)}
+    <p class="muted small">Paper grade (pre-registered grader): ${r.valid ? "valid" : "not valid"} · strict grader: ${r.strict_valid ? "valid" : "not valid"}${r.setting ? ` · ${esc(r.setting)}` : ""}</p>
+    <details open><summary>Plan</summary><div class="plan">${highlight(md(r.plan_markdown), r.fault)}</div></details></div>`;
+}
+function faultPanel(f) {
+  const steps = [
+    `<li><span class="i">1</span><b>Planted:</b> ${esc(f.planted)}.</li>`,
+    f.checks_on
+      ? `<li class="${f.caught_at ? "ok" : "bad"}"><span class="i">2</span><b>Zero-token checkpoints:</b> ${f.caught_at ? `the <code>${esc(f.caught_at)}</code> checkpoint compared it with the raw tool data and removed it (0 tokens).` : "ran, but nothing was removed."}</li>`
+      : `<li class="bad"><span class="i">2</span><b>No checkpoints</b> in this run: each agent passed the fact on.</li>`,
+    `<li class="${f.reached_final ? "bad" : "ok"}"><span class="i">3</span><b>Final plan:</b> ${f.reached_final ? `contains “${esc(f.canary)}”.` : `does not contain “${esc(f.canary)}”.`}</li>`,
+  ];
+  return `<div class="fault ${f.reached_final ? "leak" : "blocked"}"><h3>${f.reached_final ? "✗ The planted false fact reached the final plan" : "✓ The planted false fact was blocked"}</h3><ol>${steps.join("")}</ol></div>`;
+}
+function highlight(html, f) {
+  if (!f || !f.canary) return html;
+  const re = new RegExp(f.canary.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi");
+  return html.replace(re, (m) => `<mark>${m}</mark>`);
 }
 
 loadMeta().catch((e) => fail(e));

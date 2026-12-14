@@ -11,7 +11,17 @@ analysis:        ## re-grade saved plans, statistics, routing policy, figures, t
 	cd part1_tripmate && $(PY) experiments/regrade.py
 	cd part1_tripmate && $(PY) experiments/regrade.py --csv experiments/results/results_rq5.csv \
 	  --out experiments/results/results_rq5_regraded.csv --tasks experiments/tasks_replication.json
+	cd part1_tripmate && $(PY) experiments/regrade.py --csv experiments/results/results_rq6.csv \
+	  --out experiments/results/results_rq6_regraded.csv --tasks experiments/tasks_long.json
+	$(PY) analysis/part1_strict.py
 	$(PY) analysis/part1_stats.py > /dev/null
+	$(PY) analysis/part1_stats.py --grader strict > /dev/null
+	$(PY) analysis/part1_decay.py > /dev/null
+	$(PY) analysis/part1_factorial.py > /dev/null
+	$(PY) analysis/part1_robustness.py > /dev/null
+	$(PY) analysis/part1_grader_validity.py > /dev/null
+	$(PY) analysis/part1_judge.py analyze > /dev/null
+	$(PY) analysis/router_eval.py > /dev/null
 	$(PY) analysis/part2_extract.py > /dev/null
 	$(PY) analysis/make_policy.py
 	$(PY) analysis/figures.py

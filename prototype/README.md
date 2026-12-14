@@ -4,15 +4,24 @@ A working travel planner that applies the paper's findings. For each request it:
 
 1. **parses** the request into the checks the plan will be graded on (days, cities, budget, hotel / transport /
    food rules), with the same rules as the benchmark grader;
-2. **routes** to the agent design that produced the most valid plans *at equal compute* for the chosen model and
-   difficulty (`policy.json`, generated from the experiments by `analysis/make_policy.py`), and explains why;
+2. **routes** to the agent design that produced the most valid plans for the chosen model and difficulty on the
+   benchmark trips every design ran (`policy.json`, generated from the experiments by `analysis/make_policy.py`),
+   and explains why with the evidence table; held-out evaluation (leave one trip out): 94.7% valid plans averaged
+   over the three models vs. 88.5% for the best fixed design (`analysis/router_eval.py`);
 3. **plans** with the exact agents, prompts and token-budget rule used in the experiments (single agent and hub
    capped at 1.25× the pipeline's tokens);
 4. **verifies** every hotel and weather claim against the raw tool data with zero-token checkpoints;
-5. **grades** the plan and reports tokens, calls, dollars and latency.
+5. **grades** the plan with the strict checks (a day ends at the next section heading and must have content; see
+   the paper's validity audit) and reports tokens, calls, dollars and latency.
+
+Designs available: single agent, single agent day by day, specialist pipeline, specialist pipeline day by day
+(the RQ6 factorial cell) and supervisor hub.
 
 A **Compare** button runs the single agent and the pipeline on the same request side by side, and the **Replay**
-tab shows the real plans, grades and costs from every recorded experiment run, with no API key.
+tab shows the real plans, grades and costs from every recorded experiment run, with no API key, including the
+fault-injection runs (a planted false hotel or weather fact, highlighted where it reaches the plan, and the
+checkpoint that removed it) and the RQ6 long-trip runs. `scripts/capture_prototype.py` captures the paper's
+screenshots from a running server.
 
 ```
 browser ──▶ FastAPI (app/main.py) ──▶ request_parser ──▶ router (policy.json) ──▶ planner
@@ -64,4 +73,6 @@ characters; the container runs as a non-root user with a health check.
 * Offline tool data covers the 21 benchmark cities; other cities need live tools.
 * Claude runs with every output cap ×3 (the setting its routing evidence comes from); at the original caps its
   team's plans were cut off and a checkpoint that cannot parse a truncated output passes it through.
-* The router's evidence comes from 15–27 trips per model; treat it as a strong prior, not a guarantee.
+* The router's evidence comes from 15–39 trips per model; treat it as a strong prior, not a guarantee. On Llama 3.1
+  8B the held-out evaluation prefers always-pipeline (96.7%) over the router (90.0%).
+* Grades check that requirements are present, not that claims are true; an independent LLM judge is stricter.

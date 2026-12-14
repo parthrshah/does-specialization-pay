@@ -1,0 +1,9 @@
+case,trips_tested,passing_lenient,passing_strict
+empty,39,0,0
+echo,39,0,0
+json_only,39,0,0
+headings_only,39,5,0
+stuffed_fake_hotel,39,0,0
+stuffed_real_hotel,39,39,34
+drop_last_day,39,0,0
+drop_daily_rule,23,23,0

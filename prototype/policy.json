@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-14 13:18 UTC",
- "source": "part1_tripmate/experiments/results: results_regraded.csv + results_rq5_regraded.csv (Llama: RQ1, RQ4, RQ5; Claude Haiku: RQ1L, RQ5; corrected grader)",
- "rule": "Derive the prototype's routing policy from the TripMate experiment results.\n\nRule (fixed before looking at RQ4 results, see docs/bridge_preregistration.md):\n* Candidates: the equal-compute designs (pipeline, hub, single, single_dbd). Budget-sweep arms\n  (single_2.5x, single_5x) use more compute and are never recommended by default.\n* Medium and hard tiers: pool both tiers (20 runs per design and model) and pick the design\n  with the highest valid-plan rate; ties go to the design with fewer tokens per run.\n* Easy tier: every design is near ceiling, so pick the cheapest design whose valid-plan rate\n  is within 5 points of the best.",
+ "generated": "2026-12-14 14:47 UTC",
+ "source": "part1_tripmate/experiments/results: results_regraded.csv + results_rq5_regraded.csv + results_rq6_regraded.csv (Llama: RQ1, RQ4, RQ5; Claude Haiku: RQ1L, RQ5, RQ6; corrected grader)",
+ "rule": "Derive the prototype's routing policy from the TripMate experiment results.\n\nRule (fixed before looking at RQ4 results, see docs/bridge_preregistration.md):\n* Candidates: the equal-compute designs (pipeline, hub, single, single_dbd). Budget-sweep arms\n  (single_2.5x, single_5x) use more compute and are never recommended by default.\n* Medium and hard tiers: pool both tiers (20 runs per design and model) and pick the design\n  with the highest valid-plan rate; ties go to the design with fewer tokens per run. The decision uses\n  the benchmark trips that every candidate ran (paired); held-out (RQ5) and long (RQ6) trips are\n  reported as additional evidence.\n* Easy tier: every design is near ceiling, so pick the cheapest design whose valid-plan rate\n  is within 5 points of the best.",
  "fallback_rationale": "No TripMate evidence for this model, so the router uses the single agent, which led every team in the controlled Part 2 study (TravelPlanner, Claude).",
  "budget_factor": 1.25,
  "models": {
@@ -27,10 +27,10 @@
       "cost_usd": 0.003508
      },
      "hard": {
-      "valid": 0.591,
-      "n": 22,
-      "tokens": 19680,
-      "cost_usd": 0.00448
+      "valid": 0.517,
+      "n": 58,
+      "tokens": 21238,
+      "cost_usd": 0.004802
      }
     },
     "hub": {
@@ -67,10 +67,10 @@
       "cost_usd": 0.003536
      },
      "hard": {
-      "valid": 0.682,
-      "n": 22,
-      "tokens": 21841,
-      "cost_usd": 0.004222
+      "valid": 0.5,
+      "n": 58,
+      "tokens": 23692,
+      "cost_usd": 0.004644
      }
     },
     "single_dbd": {
@@ -87,10 +87,80 @@
       "cost_usd": 0.002955
      },
      "hard": {
-      "valid": 0.955,
-      "n": 22,
-      "tokens": 20166,
-      "cost_usd": 0.004127
+      "valid": 0.983,
+      "n": 58,
+      "tokens": 25136,
+      "cost_usd": 0.005341
+     }
+    }
+   },
+   "evidence_core": {
+    "pipeline": {
+     "easy": {
+      "valid": 1.0,
+      "n": 10,
+      "tokens": 10192
+     },
+     "medium": {
+      "valid": 1.0,
+      "n": 10,
+      "tokens": 14980
+     },
+     "hard": {
+      "valid": 0.6,
+      "n": 10,
+      "tokens": 19248
+     }
+    },
+    "hub": {
+     "easy": {
+      "valid": 1.0,
+      "n": 10,
+      "tokens": 10344
+     },
+     "medium": {
+      "valid": 1.0,
+      "n": 10,
+      "tokens": 15360
+     },
+     "hard": {
+      "valid": 0.8,
+      "n": 10,
+      "tokens": 19724
+     }
+    },
+    "single": {
+     "easy": {
+      "valid": 1.0,
+      "n": 10,
+      "tokens": 10586
+     },
+     "medium": {
+      "valid": 1.0,
+      "n": 10,
+      "tokens": 16627
+     },
+     "hard": {
+      "valid": 0.8,
+      "n": 10,
+      "tokens": 21586
+     }
+    },
+    "single_dbd": {
+     "easy": {
+      "valid": 1.0,
+      "n": 10,
+      "tokens": 6851
+     },
+     "medium": {
+      "valid": 1.0,
+      "n": 10,
+      "tokens": 13385
+     },
+     "hard": {
+      "valid": 1.0,
+      "n": 10,
+      "tokens": 20251
      }
     }
    },
@@ -166,6 +236,59 @@
       "n": 10,
       "tokens": 10893,
       "cost_usd": 0.002459
+     }
+    }
+   },
+   "evidence_core": {
+    "pipeline": {
+     "easy": {
+      "valid": 1.0,
+      "n": 10,
+      "tokens": 4714
+     },
+     "medium": {
+      "valid": 1.0,
+      "n": 10,
+      "tokens": 7176
+     },
+     "hard": {
+      "valid": 0.9,
+      "n": 10,
+      "tokens": 9556
+     }
+    },
+    "hub": {
+     "easy": {
+      "valid": 1.0,
+      "n": 10,
+      "tokens": 4949
+     },
+     "medium": {
+      "valid": 1.0,
+      "n": 10,
+      "tokens": 7322
+     },
+     "hard": {
+      "valid": 0.9,
+      "n": 10,
+      "tokens": 9820
+     }
+    },
+    "single": {
+     "easy": {
+      "valid": 1.0,
+      "n": 10,
+      "tokens": 5060
+     },
+     "medium": {
+      "valid": 0.9,
+      "n": 10,
+      "tokens": 8068
+     },
+     "hard": {
+      "valid": 0.4,
+      "n": 10,
+      "tokens": 10893
      }
     }
    },
@@ -261,6 +384,76 @@
       "n": 10,
       "tokens": 8973,
       "cost_usd": 0.000222
+     }
+    }
+   },
+   "evidence_core": {
+    "pipeline": {
+     "easy": {
+      "valid": 1.0,
+      "n": 10,
+      "tokens": 5492
+     },
+     "medium": {
+      "valid": 1.0,
+      "n": 10,
+      "tokens": 7916
+     },
+     "hard": {
+      "valid": 0.9,
+      "n": 10,
+      "tokens": 10909
+     }
+    },
+    "hub": {
+     "easy": {
+      "valid": 1.0,
+      "n": 10,
+      "tokens": 5622
+     },
+     "medium": {
+      "valid": 1.0,
+      "n": 10,
+      "tokens": 8385
+     },
+     "hard": {
+      "valid": 0.7,
+      "n": 10,
+      "tokens": 11030
+     }
+    },
+    "single": {
+     "easy": {
+      "valid": 0.9,
+      "n": 10,
+      "tokens": 5683
+     },
+     "medium": {
+      "valid": 0.6,
+      "n": 10,
+      "tokens": 7970
+     },
+     "hard": {
+      "valid": 0.5,
+      "n": 10,
+      "tokens": 11076
+     }
+    },
+    "single_dbd": {
+     "easy": {
+      "valid": 1.0,
+      "n": 10,
+      "tokens": 3617
+     },
+     "medium": {
+      "valid": 0.9,
+      "n": 10,
+      "tokens": 6105
+     },
+     "hard": {
+      "valid": 0.9,
+      "n": 10,
+      "tokens": 8973
      }
     }
    },

@@ -173,8 +173,13 @@ SINGLE_MAX_TOKENS = 2400
 SINGLE_MAX_ITERATIONS = 4   # 1 draft + up to 3 revisions
 
 
+def _with_extra(final_format: str, extra: str) -> str:
+    """RQ6 one-call controls: append one extra instruction to the shared format block."""
+    return f"{final_format}- {extra}\n" if extra else final_format
+
+
 def run_single_agent(ctx: RunContext, user_query: str, tool_data: dict,
-                     max_iterations: int = SINGLE_MAX_ITERATIONS) -> dict:
+                     max_iterations: int = SINGLE_MAX_ITERATIONS, extra_instruction: str = "") -> dict:
     """Draft the whole plan in one call, then keep checking/revising while the
     token budget allows. The budget equals the team's compute, so both sides
     spend about the same number of tokens."""
@@ -185,7 +190,7 @@ def run_single_agent(ctx: RunContext, user_query: str, tool_data: dict,
                      airports=str(tool_data.get("airports", ""))[:3000],
                      airlines=str(tool_data.get("airlines", ""))[:3000],
                      hotel_data=hotel_block(tool_data), weather_data=weather_block(tool_data),
-                     final_format=prompts.FINAL_FORMAT),
+                     final_format=_with_extra(prompts.FINAL_FORMAT, extra_instruction)),
         SINGLE_MAX_TOKENS)
     iterations = 1
 
@@ -197,7 +202,7 @@ def run_single_agent(ctx: RunContext, user_query: str, tool_data: dict,
             "single_revise", prompts.SINGLE_SYSTEM,
             prompts.fill(prompts.SINGLE_REVISE_USER, query=user_query,
                          hotel_data=hotel_block(tool_data), weather_data=weather_block(tool_data),
-                         previous_plan=plan, final_format=prompts.FINAL_FORMAT),
+                         previous_plan=plan, final_format=_with_extra(prompts.FINAL_FORMAT, extra_instruction)),
             SINGLE_MAX_TOKENS)
         iterations += 1
 
@@ -248,3 +253,44 @@ def run_single_daybyday(ctx: RunContext, user_query: str, tool_data: dict, days:
     plan = f"{head}\n\n## 5. Day-by-Day Itinerary\n\n" + "\n\n".join(chunks) + (f"\n\n{tail}" if tail else "")
     return {"final_plan": plan, "iterations": 1 + len(chunks)}
 
+
+
+# ======================================================================
+# 5. Pipeline, day by day (RQ6 factorial cell: specialists + decomposition), Dec 14 2026
+# ======================================================================
+def _assemble(frame: str, chunks: list) -> str:
+    """Frame (everything except the detailed days) + day chunks, joined in code (no LLM call)."""
+    head = frame.split("## 5.")[0].rstrip() if "## 5." in frame else frame.rstrip()
+    tail = "\n\n".join(x for x in (_section(frame, 6), _section(frame, 7)) if x)
+    return f"{head}\n\n## 5. Day-by-Day Itinerary\n\n" + "\n\n".join(chunks) + (f"\n\n{tail}" if tail else "")
+
+
+def run_pipeline_daybyday(ctx: RunContext, user_query: str, tool_data: dict, days: int,
+                          days_per_call: int = DAYS_PER_CALL) -> dict:
+    """The same five specialist roles and prompts as the pipeline, but the long output is decomposed:
+    the Itinerary Agent outlines the days and then writes them a few per call (same wording and output
+    allowance as the single agent's day-by-day calls), and the Final Agent writes only the frame.
+    Crossing this with run_single_agent / run_single_daybyday / the pipeline gives the 2x2
+    (roles x decomposition)."""
+    from core.agents import AGENT_FUNCTIONS, MAX_TOKENS
+    state = initial_state(user_query, tool_data)
+    config = {"configurable": {"ctx": ctx}}
+    for name in SPECIALISTS:
+        state.update(AGENT_FUNCTIONS[name](state, config))
+    inputs = dict(query=user_query, flights=state["flight_results"], hotels=state["hotel_results"],
+                  weather=state["weather_results"])
+    outline = ctx.llm.call("itinerary_agent", prompts.ITINERARY_SYSTEM,
+                           prompts.fill(prompts.ITINERARY_OUTLINE_USER, **inputs), MAX_TOKENS["itinerary_agent"])
+    chunks = []
+    for start in range(1, days + 1, days_per_call):
+        end = min(days, start + days_per_call - 1)
+        chunks.append(ctx.llm.call(
+            "itinerary_agent", prompts.ITINERARY_SYSTEM,
+            prompts.fill(prompts.ITINERARY_DAYS_USER, outline=outline, start=str(start), end=str(end),
+                         total=str(days), **inputs),
+            DAYS_MAX_TOKENS).strip())
+    frame = ctx.llm.call("final_agent", prompts.FINAL_SYSTEM,
+                         prompts.fill(prompts.FINAL_FRAME_USER, outline=outline,
+                                      final_format=prompts.FINAL_FORMAT, **inputs),
+                         MAX_TOKENS["final_agent"])
+    return {"final_plan": _assemble(frame, chunks), "iterations": 2 + len(chunks)}

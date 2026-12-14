@@ -16,17 +16,17 @@
 \usepackage{graphicx}
 \usepackage{multirow}
 \usepackage{enumitem}
-\usepackage{wrapfig}
 \usepackage{caption}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,fit,calc,shapes.geometric}
 \captionsetup{font=small,labelfont=bf,skip=3pt}
 \setlist{nosep,leftmargin=*}
 \hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
-\newcommand{\pend}[1]{\textcolor{red}{#1}}
 \newcommand{\pp}{\,pts}
+\setlength{\textfloatsep}{9pt plus 2pt minus 2pt}
+\setlength{\floatsep}{7pt plus 2pt minus 2pt}
 
-\title{Decomposition, Not Specialization: When Do LLM Agent Teams\\Beat a Single Agent at Equal Compute?}
+\title{Decomposition, Not Specialization: A Pre-Registered, Compute-Matched Test of When LLM Agent Teams Beat a Single Agent}
 
 \author{
   Mayura Zadane \quad Parth R. Shah \quad Ashish Jaiswal \\
@@ -38,42 +38,35 @@
 \maketitle
 
 \begin{abstract}
-Multi-agent LLM systems are often reported to beat a single agent, but most comparisons give the team more model calls and more tokens. We ask: \emph{with compute held equal, when does a team of specialist agents produce better plans than one agent, and why?} We run the same design families in two regimes. On TravelPlanner (180 validation queries, official evaluator, Claude Haiku~5.5 and Sonnet~5.5, a shared 250k-token cap that counts hidden reasoning), a single agent that revises its own plan passes 77.8\% and 95.0\% of plans, 6.7--13.3 points above every team design (5 of 6 pre-registered paired tests significant after Holm correction), at 1.5--4.1$\times$ lower cost. On TripMate, our five-agent planner (Llama~3.3~70B and 3.1~8B, budget $1.25\times$ the pipeline's tokens), the result reverses: the pipeline produces valid plans in 96.7\% of runs against 66.7--76.7\% for the single agent. A pre-registered bridging experiment that changes one factor at a time locates the cause. Giving the single agent 2.5--5$\times$ more tokens for self-revision does not close the gap; letting the \emph{same} agent write its plan a few days per call does, with fewer tokens than the team, and lifts the single agent by 30 points across models (9 wins, 0 losses, $p=0.004$). With a stronger model the team's advantage disappears, and on 12 new trips day-by-day writing again leads on Claude Haiku (92\% vs.\ 79\%). Planted false facts reach the final plan in 20--93\% of runs in every design unless the system verifies; zero-token rule checks stop all of them in both testbeds, provided they fail closed. What looked like a benefit of specialization is a benefit of decomposing long outputs, which a single agent can do for itself. We release the harness, every run, and TripMate Router, an evidence-routed planner built on these findings.
+Multi-agent LLM systems are often reported to beat a single agent, yet most comparisons give the team more calls and tokens, and recent theory attributes team gains to \emph{decomposition} rather than to extra agents. We test that account under equal compute with pre-registered analyses in two planning regimes. On TravelPlanner (180 validation queries, official evaluator, Claude Haiku~5.5 and Sonnet~5.5, a 250k-token cap that counts hidden reasoning) a self-refining single agent passes 77.8\% and 95.0\% of plans, 6.7--13.3 points above every team (5 of 6 Holm-corrected tests significant) at 1.5--4.1$\times$ lower cost. On TripMate, our five-agent planner, the result reverses with Llama models (team 96.7\% vs.\ single 66.7--76.7\%). Changing one factor at a time locates the cause: 2.5--5$\times$ more tokens for self-revision does not help the single agent, but letting the same agent write its plan three days per call lifts it by 30 points (9--0 across trip--model pairs, $p=0.004$). A new $2\times2$ factorial on 12 long trips confirms it causally: decomposition adds 50 points (12--0, Holm $p=0.002$), specialist roles add none ($-$3 points, CI $-$13 to $+$7), and with decomposition the five-agent team does slightly worse than one agent (86\% vs.\ 100\%). Day-level analysis of 444 plans shows the mechanism: one-call plans lose 19--23 points of rule compliance between the first and last third of a trip; chunked plans lose none. Planted false facts reach 20--93\% of plans in every design, and zero-token rule checks stop all of them only if they fail closed. A validity audit of our grader (degenerate plans, a stricter variant, an independent LLM judge) reverses no conclusion. We release all 3,534 runs and TripMate Router, which routes each model to the design the evidence supports and scores 94.7\% on held-out trips vs.\ 88.5\% for the best fixed design.
 \end{abstract}
 
 % =====================================================================
 \section{Introduction}
 \label{sec:intro}
 
-Splitting a task across specialist LLM agents, a flight agent, a hotel agent, an itinerary writer, has become a default design for agentic applications. The evidence for it is mixed. Multi-agent debate and sampling-and-voting improve accuracy \citep{du2024debate,li2024moreagents}, and multi-agent systems raise TravelPlanner's final pass rate well above a single agent \citep{ou2025analyzing,choi2026atlas}. Yet several recent audits find that much of the gain disappears once the single-agent baseline gets the same budget: a strong single prompt matches multi-agent discussion \citep{wang2024rethinking}, single agents match or beat multi-agent systems at equal thinking-token budgets \citep{tran2026single}, and in a re-analysis of nine studies multi-agent accuracy is at or below a compute-matched baseline in most comparable contrasts \citep{sajjadi2026pace}. Agent evaluations that ignore cost reach wrong conclusions about where accuracy comes from \citep{kapoor2025agents}.
+Splitting a task across specialist LLM agents (a flight agent, a hotel agent, an itinerary writer) has become a default design for agentic applications, yet the evidence for it is contested. Debate and sampling-and-voting improve accuracy \citep{du2024debate,li2024moreagents}, and multi-agent systems raise TravelPlanner's final pass rate well above single agents \citep{ou2025analyzing,choi2026atlas}. Several audits, however, find that the gain disappears once the single agent gets the same budget \citep{wang2024rethinking,tran2026single,sajjadi2026pace,xu2026strongsingle}, and that evaluations which ignore cost misattribute accuracy \citep{kapoor2025agents}. Two recent accounts explain \emph{when} teams should help: coordination stops paying once the single agent is capable enough \citep{kim2026capable}, and decomposition helps when the ``attention tax'' of a long context exceeds the ``handoff tax'' paid at each boundary, so that a single agent that resets its context gains the same benefit and ``the second agent is incidental'' \citep{anchan2026attentiontax}.
 
-\textbf{Research question.} \emph{With compute held equal, when does a team of specialist agents beat a single tool-using agent on a long-horizon, multi-constraint planning task, and what mechanism decides it?} Following the course brief, we treat our systems as instruments: the goal is a controlled comparison, not a demo.
+\textbf{Research question.} \emph{With compute held equal, when does a team of specialist agents beat a single tool-using agent on long-horizon, multi-constraint planning, and is the mechanism specialization or decomposition?} We do not claim to be first to propose that decomposition matters; we provide what the theory lacks: a pre-registered, compute-matched causal test on realistic planning, with four models from two families, two testbeds with \emph{opposite} verdicts, and a released prototype that acts on the result.
 
-\textbf{What we did.} We ran the question in two regimes that a practitioner could plausibly be in (Table~\ref{tab:regimes}). In Part~2 (TravelPlanner \citep{xie2024travelplanner}, Claude, 250k-token cap) the single agent wins. In Part~1 (TripMate, our own five-agent app, Llama models, about 9k tokens) the team wins. Rather than report two contradictory results, we ran a third, pre-registered experiment inside TripMate that changes one factor at a time: the single agent's budget, the way it writes its output, and the model.
-
-\textbf{Findings.}
-\begin{itemize}
-\item \textbf{The answer flips with the regime} (Fig.~\ref{fig:regimes}): the team leads by 20--30 points with Llama on TripMate and trails by 7--13 points with Claude on TravelPlanner.
-\item \textbf{Budget is not the mechanism.} Giving TripMate's single agent 2.5$\times$ or 5$\times$ the tokens for extra self-revisions does not help it (\S\ref{sec:bridge}); on TravelPlanner, a tight 40k cap hurts the supervisor teams far more than the single agent (\S\ref{sec:tp}).
-\item \textbf{Decomposition is.} The single agent's TripMate failures are forgotten ``every day'' rules in long plans. When the same agent writes its plan a few days per call, with no specialist roles and no hand-offs, it closes the gap to the team at lower cost.
-\item \textbf{Every design needs verification.} A planted false fact reaches the final plan in 40--68\% of TravelPlanner runs and 20--93\% of TripMate pipeline runs without checks, including the single agent; explicit verification removes it.
-\end{itemize}
-
-\textbf{Contributions.} (1) A compute-matched comparison of agent designs in two regimes with opposite outcomes, 3,300+ runs, pre-registered statistics. (2) A bridging experiment and a held-out replication that isolate decomposition from specialization. (3) An error-propagation study with a zero-token verifier. (4) An open harness, all plans and grades, and \textbf{TripMate Router}, a working planner that picks the design the evidence supports for the chosen model and grades every plan. (5) A grader bug, found and fixed, with every earlier plan re-graded and the corrected numbers reproduced independently.
+\textbf{Contributions.}
+(1) \emph{Two regimes, opposite answers.} At equal compute a single agent beats every team on TravelPlanner with Claude, and a five-agent team beats the single agent on TripMate with Llama (3,534 runs; \S\ref{sec:tp}--\ref{sec:tm}).
+(2) \emph{A causal decomposition test.} One-factor bridges (budget, output decomposition, model) and a new $2\times2$ factorial of specialist roles $\times$ output decomposition show that decomposition, not roles, explains the team's advantage (\S\ref{sec:bridge}). Prompt-matched and rule-restating controls rule out a wording confound, and a day-level analysis of 444 plans measures the rule-decay mechanism directly.
+(3) \emph{Error containment.} Planted false facts propagate in every design; zero-token deterministic checks contain them, but only when they fail closed, a failure mode we document for an LLM verifier (\S\ref{sec:rq3}).
+(4) \emph{Measurement validity.} Degenerate-plan tests, a stricter grader variant and an independent LLM judge expose two grader weaknesses; every conclusion survives them (\S\ref{sec:validity}).
+(5) \emph{From findings to deployment.} TripMate Router routes each model to the design the evidence supports and is evaluated on held-out trips (\S\ref{sec:router}). Code, configurations, every plan and every grade are released.
 
 % =====================================================================
 \section{Related work}
 \label{sec:related}
 
-\textbf{Multi-agent LLM systems.} Debate among model instances improves factuality and reasoning over single-model baselines \citep{du2024debate}; simply sampling more agents and voting scales accuracy \citep{li2024moreagents}. Role-specialized teams have been applied to long-horizon planning: on TravelPlanner, a shared notebook plus an orchestrator lifts final pass from 7.5\% to 25\% \citep{ou2025analyzing}, and ATLAS reports state-of-the-art results with constraint management and iterative critique \citep{choi2026atlas}. These studies show that teams \emph{can} win; they do not hold the single agent's compute equal.
+\textbf{Multi- vs.\ single-agent at equal compute.} Without budget control, debate, voting and role-specialized teams beat single models \citep{du2024debate,li2024moreagents,ou2025analyzing,choi2026atlas}. With it, a strong single prompt matches multi-agent discussion \citep{wang2024rethinking}, single agents match or beat teams at equal thinking-token budgets \citep{tran2026single}, a single model can simulate a homogeneous workflow \citep{xu2026strongsingle}, and most published multi-agent gains vanish against sampled or budget-matched baselines \citep{sajjadi2026pace,jwalapuram2026illusion}; more calls can even lower accuracy \citep{chen2024morecalls}. Capability matters: multi-agent variants degrade sequential planning by up to 70\% and coordination stops paying beyond a capability threshold \citep{kim2026capable,yang2026dualcontrol}. Our TravelPlanner result replicates this consensus; our TripMate result is the regime where teams still win, which lets us ask why.
 
-\textbf{Compute-matched comparisons.} \citet{wang2024rethinking} find that a single agent with a strong prompt nearly matches the best multi-agent discussion; \citet{chen2024morecalls} show that more LLM calls can raise and then lower accuracy; \citet{kapoor2025agents} argue that agent evaluations must be cost-controlled. \citet{tran2026single} match thinking-token budgets and find single agents match or beat multi-agent systems on multi-hop reasoning, with teams competitive only when a single context becomes too long or corrupted; \citet{sajjadi2026pace} reach a similar conclusion across nine published studies; \citet{jwalapuram2026illusion} find automatically designed teams below self-consistency at up to $10\times$ the cost.
+\textbf{Roles vs.\ decomposition.} Removing role prompts rarely lowers first-pass accuracy \citep{yang2026beyondlabor,orogat2026frameworks}, and evolved team prompts collapse to near-empty roles at equal cost \citep{dylan2026equalcost}. \citet{anchan2026attentiontax} model decomposition as trading context degradation against hand-off loss and test it on a synthetic ledger task; chunked, plan-then-write generation is the technique behind long-output writers \citep{bai2025longwriter}, and divide-and-conquer pays when model noise grows with context \citep{xu2025divide}. These studies vary one factor; none crosses roles with output decomposition in one design. Long contexts also bury instructions \citep{liu2024lost}, and intrinsic self-correction rarely recovers them \citep{madaan2023selfrefine,huang2024selfcorrect}.
 
-\textbf{When collaboration helps.} \citet{kim2026capable} hold task prompts, tools and compute budgets fixed while varying coordination structure and model, and find that the single agent's own success rate is the most robust predictor of whether coordination helps: beyond a capability threshold, more agents rarely help, and sequential tasks suffer most. \citet{yang2026dualcontrol} test this rule with users in the loop and make the single agent the default. \citet{cemri2025mast} catalogue 14 failure modes of multi-agent systems in three classes: specification, inter-agent misalignment and task verification.
+\textbf{Error propagation and verification.} Multi-agent failures cluster in specification, inter-agent misalignment and verification \citep{cemri2025mast}. \citet{singh2026snowball} model hallucination survival through a pipeline as a Markov chain and show that boundary gates beat end-of-pipeline checks; their gates are LLM-based. Programmatic constraint checks outperform purely neural planners on ChinaTravel \citep{shao2026chinatravel}. We contribute deterministic, zero-token checks and evidence on fail-open vs.\ fail-closed behavior.
 
-\textbf{Self-refinement and long outputs.} Self-Refine improves outputs through self-feedback \citep{madaan2023selfrefine}, but intrinsic self-correction often fails without external signals \citep{huang2024selfcorrect}; models also use information in the middle of long contexts poorly \citep{liu2024lost}. Both bear on a single agent that must keep a rule stated once at the top of a request across a nine-day plan.
-
-\textbf{Gap.} Prior work compares designs in one regime. We show that the same design families give opposite answers in two regimes, and we isolate the mechanism with a controlled bridge: the team's advantage, where it exists, comes from \emph{decomposing the output}, which a single agent can do without specialists.
+\textbf{Evaluation methodology.} We follow cost-aware reporting \citep{kapoor2025agents,kapoor2026hal}, paired and clustered statistics \citep{miller2024errorbars}, the outcome-validity checks of the Agentic Benchmark Checklist \citep{zhu2025abc}, and current practice for reporting automatic judges \citep{lee2026judge,thakur2025judging}.
 
 % =====================================================================
 \section{Methodology}
@@ -82,19 +75,18 @@ Splitting a task across specialist LLM agents, a flight agent, a hotel agent, an
 \begin{table}[t]
 \centering\small
 \setlength{\tabcolsep}{4pt}
-\caption{\textbf{Two regimes, one question.} The parts differ in four factors at once; the bridging experiment (\S\ref{sec:bridgemethod}) varies them one at a time inside TripMate.}
+\caption{\textbf{Two regimes, one question.} The parts differ in several factors at once; the bridging and factorial experiments (\S\ref{sec:bridgemethod}) vary them one at a time inside TripMate.}
 \label{tab:regimes}
 \begin{tabular}{@{}lll@{}}
 \toprule
  & \textbf{Part 1: TripMate} (our app) & \textbf{Part 2: TravelPlanner} \citep{xie2024travelplanner} \\
 \midrule
-Tasks & 15 trips (+12 new, RQ5), 3 tiers & 180 validation queries, $3\times3$ tier $\times$ length \\
-Grader & 5--9 deterministic checks per plan & official evaluator, 8 commonsense + up to 5 hard \\
-Tools & frozen hotel, weather, airport data in context & 6 tools over a 4M-record sandbox, agent calls them \\
-Models & Llama 3.3 70B, 3.1 8B (+ Claude Haiku 5.5) & Claude Haiku 5.5, Claude Sonnet 5.5 \\
-Budget & $1.25\times$ pipeline's tokens ($\approx$6--12k) & 250k tokens incl.\ hidden reasoning \\
-Designs & single, pipeline, hub (+ checkpoints) & single, sequential, supervisor (+ LLM verifier) \\
-Runs & 879 & 2,439 episodes \\
+Tasks & 15 trips + 12 held-out + 12 long (10--14 days) & 180 validation queries, $3\times3$ tier $\times$ length \\
+Grader & 5--9 deterministic checks per plan & official evaluator: 8 commonsense + up to 5 hard \\
+Tools & frozen hotel, weather, airport data in context & 6 tools over a 4M-record sandbox (tool-use mode) \\
+Models & Llama 3.3 70B, Llama 3.1 8B, Claude Haiku 5.5 & Claude Haiku 5.5, Claude Sonnet 5.5 \\
+Budget & $1.25\times$ the pipeline's tokens ($\approx$6--30k) & 250k tokens incl.\ hidden reasoning \\
+Runs & 1,095 & 2,439 episodes \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -108,25 +100,21 @@ Runs & 879 & 2,439 episodes \\
   hb/.style={ag, fill=teal!12, draw=teal!60!black},
   ck/.style={draw=yellow!60!black, fill=yellow!25, diamond, inner sep=0.6pt, minimum size=6pt},
   lab/.style={font=\scriptsize\bfseries, anchor=west}]
-% single
 \node[lab] at (0,1.15) {(a) Single + self-revision};
 \node[sg, minimum width=24mm] (s1) at (1.3,0.55) {one agent: whole plan};
 \draw[->, orange!70!black] (s1.east) .. controls +(0.45,0.35) and +(0.45,-0.35) .. node[right, font=\tiny]{revise} (s1.east);
-% day by day
-\node[lab] at (0,-0.15) {(b) Single, day by day (new)};
+\node[lab] at (0,-0.15) {(b) Single, day by day};
 \node[sg] (d0) at (0.55,-0.75) {skeleton};
 \node[sg] (d1) at (1.75,-0.75) {days 1--3};
 \node[sg] (d2) at (3.0,-0.75) {days 4--6};
 \node[sg] (d3) at (3.95,-0.75) {\dots};
 \draw[->] (d0) -- (d1); \draw[->] (d1) -- (d2); \draw[->] (d2) -- (d3);
 \node[font=\tiny, text=black!60] at (2.0,-1.12) {same agent, same prompt, no hand-offs};
-% pipeline
 \node[lab] at (4.6,1.15) {(c) Sequential pipeline};
 \foreach \n/\t/\x in {f/flight/5.05,h/hotel/6.3,w/weather/7.6,i/itinerary/8.95,o/final/10.2}{
   \node[tm] (p\n) at (\x,0.55) {\t};}
 \draw[->] (pf) -- node[ck]{} (ph); \draw[->] (ph) -- node[ck]{} (pw); \draw[->] (pw) -- node[ck]{} (pi); \draw[->] (pi) -- (po);
 \node[ck] at (10.75,0.55) {};
-% hub
 \node[lab] at (4.6,-0.15) {(d) Supervisor hub};
 \node[hb, minimum width=15mm] (sup) at (7.0,-0.75) {supervisor};
 \foreach \t/\x/\y in {flight/5.2/-0.5,hotel/5.2/-1.0,weather/8.8/-0.5,itinerary/8.8/-1.0}{
@@ -135,48 +123,41 @@ Runs & 879 & 2,439 episodes \\
 \node[font=\tiny, text=black!60] at (7.0,-1.25) {routes work, reviews the plan};
 \node[ck, label={[font=\tiny]right:zero-token checkpoint (Part 1) / LLM verifier (Part 2)}] at (5.0,-1.55) {};
 \end{tikzpicture}
-\caption{\textbf{The designs compared.} All use the same model, tools and output format. Teams pass work between agents (arrows); the day-by-day single agent decomposes its own output without specialists or hand-offs.}
+\caption{\textbf{The designs compared.} All use the same model, tools and output format. (b) decomposes the output without specialists or hand-offs; RQ6 adds its mirror image, (c) with the itinerary agent writing three days per call and the final agent writing only the frame.}
 \label{fig:designs}
 \end{figure}
 
 \subsection{Designs and the equal-compute rule}
-Every design uses the same model, prompt family, tool data and output format; only the topology varies.
-\textbf{Single agent}: one agent drafts the whole plan, then checks and revises it while budget remains (Part~2: up to 3 review rounds with tools; Part~1: draft plus up to 3 revisions).
-\textbf{Sequential pipeline}: specialists in a fixed order (Part~1: flight $\rightarrow$ hotel $\rightarrow$ weather $\rightarrow$ itinerary $\rightarrow$ final; Part~2: four tool specialists then a planner).
+Every design uses the same model, prompt family, tool data and output format; only the topology varies (Fig.~\ref{fig:designs}).
+\textbf{Single agent}: drafts the whole plan, then checks and revises it while budget remains (Part~2: up to 3 tool-using review rounds; Part~1: up to 3 revisions).
+\textbf{Sequential pipeline}: specialists in a fixed order (Part~1: flight $\rightarrow$ hotel $\rightarrow$ weather $\rightarrow$ itinerary $\rightarrow$ final; Part~2: four tool specialists, then a planner).
 \textbf{Supervisor hub}: an LLM supervisor routes work among the same specialists and reviews the plan.
-\textbf{+ Verification}: Part~2 adds an LLM verifier that re-queries each specialist's findings; Part~1 adds four \emph{zero-token} rule checkpoints that compare every hotel and weather claim with the raw tool data.
-\textbf{Single, day by day} (new, \S\ref{sec:bridge}): the single agent first writes a plan skeleton with a one-line outline per day, then its own detailed days three per call; the final plan is assembled in code. It has no specialist roles and no hand-offs.
+\textbf{Verification}: Part~2 adds an LLM verifier that re-queries each specialist's findings, or a zero-token rule guardrail; Part~1 adds four zero-token checkpoints that compare every hotel and weather claim with the raw tool data.
+\textbf{Day by day}: the agent writes a skeleton with a one-line outline per day, then the detailed days three per call; code assembles the plan (no extra call).
+\textbf{Equal compute.} Let $T_d(x)$ be all tokens (prompt, completion and hidden reasoning) that design $d$ spends on request $x$. Part~2 enforces $T_d(x)\le B=250$k for every design before each call (20k reserved to finalize). Part~1 caps the single agent and the hub at $1.25\,\bar T_{\text{pipe}}(x)$, the pipeline's mean tokens on the same task and model; optional steps run only if affordable. We report tokens, calls and dollars for every arm.
 
-\textbf{Equal compute.} Let $T_d(x)$ be all tokens (prompt + completion, including hidden reasoning) that design $d$ spends on request $x$. Part~2 gives every design the same hard cap, $T_d(x) \le B = 250\text{k}$ (20k reserved to finalize), enforced before each call with exact prompt counts; no episode exceeded it. Part~1 caps the single agent and the hub at $B(x) = 1.25\,\bar T_{\text{pipe}}(x)$, the pipeline's mean tokens on the same task and model; optional steps (revisions, reviews) run only if affordable. We report tokens, calls and dollars for every design.
+\subsection{Testbeds}
+\textbf{TripMate} (Part~1). 15 requests in three tiers: easy (2--3 days, one city), medium (4--5 days, two cities, a hotel rule) and hard (7--9 days, three cities, a hotel rule, a transport rule and a daily food rule such as ``vegetarian food every day''); 12 held-out trips written before RQ5 and 12 long trips (10--14 days, 3--4 cities) written before RQ6, all from one template parsed into checks by the same parser. Hotel (Tavily), weather (OpenWeather) and airport (AviationStack) data were fetched once and frozen, so every design sees identical data. Models: Llama~3.3~70B and 3.1~8B via OpenRouter (temperature 0.3) and Claude Haiku~5.5 (thinking off; no sampling parameters). A plan is \emph{valid} if every check passes: number of days, every city, total within budget, hotels named and present in the search results, each required feature mentioned, and each daily rule present in every day. An early grader bug (escaped line breaks read as letters) was fixed and all plans re-graded before analysis; an independent re-implementation reproduces the corrected Part~1 numbers exactly.
 
-\subsection{Part 1: TripMate}
-\textbf{Tasks.} 15 trip requests in three tiers (5 each): easy (2--3 days, one city, budget), medium (4--5 days, two cities, one hotel rule) and hard (7--9 days, three cities, a hotel rule, a transport rule and a daily food rule such as ``vegetarian food every day''). \textbf{Tools.} Hotel search (Tavily), weather (OpenWeather) and airport/airline data (AviationStack) were fetched once and frozen, so every design sees identical data. \textbf{Models.} Llama~3.3~70B and Llama~3.1~8B through OpenRouter (temperature 0.3); Claude Haiku~5.5 (thinking off, no sampling parameters) for the model swap. \textbf{Grader.} A plan is \emph{valid} if every check passes: right number of days, every city, total within budget, hotels named and found in the search results, each required feature mentioned, and each daily rule present in every day's section. \textbf{Correction.} The original grader treated escaped line breaks in the cached search text as letters (``\textbackslash nOakwood'' became ``noakwood'') and failed 33 real hotels; it also rejected ``near Kyoto Station'' for ``train station''. We fixed both and re-graded all saved plans without new model calls; our re-implementation reproduces every corrected number in Mayura's Part~1 report exactly (valid plans 69\%$\rightarrow$84\% over 255 runs; 0 grade differences after a later refactor).
-
-\subsection{Part 2: TravelPlanner}
-All 180 validation queries (a $3\times3$ design of tier $\times$ trip length, 20 per cell) scored by the unmodified official evaluator \citep{xie2024travelplanner}: 8 commonsense and up to 5 hard constraints. Final pass requires all of them. Claude Haiku~5.5 ran every query in every design (720 episodes); Claude Sonnet~5.5 also ran all 180 queries in every design (720 episodes). Effort was fixed at medium, thinking adaptive and counted in the cap, six tools shared by all designs. The statistics were fixed before any run: exact McNemar tests of each team against the single agent (Holm over three), Cochran's $Q$, Wilson CIs and BCa bootstrap CIs for paired differences.
+\textbf{TravelPlanner} (Part~2). All 180 validation queries ($3\times3$ tier $\times$ trip length) in the tool-use setting, scored by the unmodified official evaluator \citep{xie2024travelplanner}; final pass requires all 8 commonsense and every applicable hard constraint. Haiku and Sonnet each ran every query in every design (1,440 episodes), effort medium with adaptive thinking counted in the cap. The validation set has been public since 2024, so absolute scores may be inflated by contamination; the paired comparison of designs on the same model is not, and TripMate's 24 new trips were written for this study.
 
 \subsection{Error propagation (RQ3)}
-Part~1 injects one false fact into one specialist's output (a non-existent ``Grand Azure Palace'' at \$9/night, or a heavy snowstorm forecast for a warm city) and records whether it reaches the final plan, with checkpoints off or on. Part~2 injects one canary entity (a non-existent stay, restaurant or attraction priced to look best) into one agent's findings.
+Part~1 plants one false fact in one specialist's output (a non-existent ``Grand Azure Palace'' at \$9/night, or a snowstorm forecast for a warm city) and records whether it reaches the final plan, with checkpoints off or on. Part~2 plants one canary entity (a non-existent stay, restaurant or attraction priced to look best) in one agent's findings.
 
-\subsection{Bridging experiment (RQ4) and replication (RQ5)}
+\subsection{Bridging (RQ4), replication (RQ5) and factorial (RQ6) experiments}
 \label{sec:bridgemethod}
-Written down before the first run (\texttt{part1\_tripmate/docs/bridge\_preregistration.md}). Inside TripMate, holding tasks, tool data, prompts and grader fixed, we vary one factor at a time:
-\textbf{M1 revision headroom}: single agent at $2.5\times$ and $5\times$ the pipeline's tokens, up to 5 revisions (Llama~3.1~8B; $5\times$ on Claude Haiku);
-\textbf{M2 decomposition without specialization}: single agent, day by day, at the usual $1.25\times$ rule (Llama~3.1~8B and Claude Haiku);
-\textbf{M3 model capability}: the RQ1 designs on Claude Haiku~5.5.
-Two repeats per task. The unit of analysis is the task (mean over repeats); we compare designs on the 10 medium and hard tasks with an exact sign test and a paired bootstrap CI (10,000 resamples). \emph{Amendment (post hoc):} Haiku writes longer answers than Llama and hit the per-agent output caps tuned for Llama, which cut off its team's plans; we therefore added a sensitivity run with every cap $\times3$ (labelled \dag). \textbf{RQ5} then tests M2 on 12 \emph{new} trips (6 medium, 6 hard) with Claude Haiku, caps $\times3$ and no truncated calls.
+All were written down with dated amendments before their first run (\path{part1_tripmate/docs/bridge_preregistration.md}; deviations in Appendix~\ref{app:dev}). Holding tasks, tool data, prompts and grader fixed, RQ4 varies one factor at a time: \textbf{M1} revision headroom (single agent at $2.5\times$ and $5\times$ the pipeline's tokens), \textbf{M2} decomposition without specialization (day by day at the usual $1.25\times$ rule), \textbf{M3} model capability (the RQ1 designs on Claude Haiku). Haiku writes longer answers than Llama and hit per-agent output caps tuned for Llama, so we added a post-hoc sensitivity run with every cap $\times3$ (\dag). \textbf{RQ5} repeats M2 on the 12 held-out trips (Haiku, caps $\times3$). \textbf{RQ6} crosses \emph{roles} (one generalist vs.\ five specialists) with \emph{output decomposition} (one call vs.\ three days per call) on the 12 long trips (Haiku, caps $\times3$, 3 repeats, 216 runs), with confirmatory hypotheses H6a (decomposition main effect $>0$), H6b (roles main effect, predicted $\approx0$) and H6c (interaction, predicted $\approx0$), Holm-corrected. Two one-call controls address a confound we found in our own prompts: the day-by-day calls end with ``Respect every requirement \ldots\ on EVERY day'', so \emph{single\,+\,EVERY-day line} receives exactly that sentence, and \emph{single\,+\,rules restated} writes a ``Rules for today:'' line under every day heading (removed before grading, so it cannot satisfy a check). A pilot trip checked code and cost and is excluded.
 
-\subsection{Pivots from the proposal}
-The proposal planned TripMate with Llama only. After Prof.\ Rad's feedback that the single-agent baseline needed explicit self-refinement up to the same cap and a scored benchmark, we added Part~2. When the two parts disagreed, we added the bridging experiment and the replication instead of choosing one result.
+\textbf{Statistics.} Part~2 (fixed before any run): exact McNemar tests of each team against the single agent with Holm correction, Cochran's $Q$, Wilson and BCa CIs. Part~1: the unit is the trip (mean over repeats); exact two-sided sign tests and paired bootstrap 95\% CIs over trips (10,000 resamples, seed 0); pooled tests over trip~$\times$~model pairs; GEE linear-probability models with trip or plan clusters as robustness checks.
 
 % =====================================================================
-\section{Experimental results and discussion}
+\section{Results and discussion}
 \label{sec:results}
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=0.98\linewidth]{figures/fig1_regimes.pdf}
-  \caption{\textbf{The answer flips with the regime.} Each row is a model on a testbed; points show the team's valid or passed plans minus the single agent's, with 95\% bootstrap CIs over tasks (TripMate: 15 tasks $\times$ 2 repeats; TravelPlanner: 180 queries per model). Grey rows: Part~2. \dag\ post-hoc sensitivity run with output caps $\times3$.}
+  \caption{\textbf{The answer flips with the regime.} Team minus single agent (valid or passed plans, points) with 95\% bootstrap CIs over tasks (TripMate: 15 tasks $\times$ 2 repeats; TravelPlanner: 180 queries). Grey rows: Part~2. \dag\ post hoc, output caps $\times3$.}
   \label{fig:regimes}
 \end{figure}
 
@@ -184,89 +165,118 @@ The proposal planned TripMate with Llama only. After Prof.\ Rad's feedback that 
 
 \subsection{TravelPlanner: the single agent wins, and costs less}
 \label{sec:tp}
-On both Claude models the single agent passes the most plans (Table~\ref{tab:main}, Fig.~\ref{fig:part2}). With Haiku it passes 77.8\% against 65.6--71.1\% for the three teams; two of the three gaps are significant after Holm correction (sequential $-$10.6\pp, $p=0.004$; supervisor $+$ verifier $-$12.2\pp, $p=0.004$; supervisor $-$6.7\pp, $p=0.088$). With Sonnet every design improves but the order holds: 95.0\% against 81.7--87.2\%, and all three gaps are significant (sequential $-$13.3\pp, $p<0.001$; supervisor $-$7.8\pp\ and supervisor $+$ verifier $-$8.3\pp, both $p=0.005$). Cochran's $Q$ rejects equal pass rates on both models ($Q=15.3$ and $24.4$, $p\le0.002$). On the primary continuous endpoint, constraint satisfaction, every team is below the single agent on both models (BCa 95\% CIs exclude zero). The teams also cost more: each hand-off is another model call (about 6 calls per plan for the single agent, 12--29 for the teams), so a team plan costs 1.5--3.1$\times$ (Haiku) and 2.0--4.1$\times$ (Sonnet) as much. The gap grows with trip length (exploratory): with Sonnet the sequential team is within 5 points on 3-day trips and 24 points behind on 7-day trips (Appendix~\ref{app:extra}).
-
-\textbf{A tighter budget does not rescue the teams.} If teams lost only because a 250k cap lets the single agent revise many times, smaller caps should favour them. In separate runs on the 36 pilot queries (Haiku), a 40k cap leaves the single agent at 50\% final pass and the supervisor designs at 6\% and 0\% (exact McNemar $p<0.001$ for both): their routing and review overhead uses the budget before a plan is finished. At 80k and 160k no team differs significantly from the single agent ($p\ge0.39$ except supervisor $+$ verifier at 80k, which is worse, $p=0.001$).
-
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=\linewidth]{figures/fig3_part2.pdf}
-  \caption{\textbf{TravelPlanner (Part 2).} Left: final pass with 95\% Wilson CIs, 180 queries per design and model. Right: dollar cost per plan relative to the single agent on the same model.}
-  \label{fig:part2}
-\end{figure}
+On both Claude models the single agent passes the most plans (Table~\ref{tab:main}). With Haiku it passes 77.8\% against 65.6--71.1\% for the teams (sequential $-$10.6\pp, $p=0.004$; supervisor~$+$~verifier $-$12.2\pp, $p=0.004$; supervisor $-$6.7\pp, $p=0.088$, Holm). With Sonnet every design improves but the order holds: 95.0\% against 81.7--87.2\%, all three gaps significant ($p\le0.005$). Cochran's $Q$ rejects equal pass rates on both models ($Q=15.3$ and $24.4$, $p\le0.002$), and on the continuous endpoint, constraint satisfaction, every team is below the single agent (BCa CIs exclude zero). Each hand-off is another call (about 6 per plan for the single agent, 12--29 for teams), so a team plan costs 1.5--3.1$\times$ (Haiku) and 2.0--4.1$\times$ (Sonnet) as much. The gap grows with trip length: with Sonnet the sequential team is within 5 points on 3-day trips and 24 points behind on 7-day trips. A tighter budget does not rescue the teams: in separate runs at 40k tokens (36 pilot queries, Haiku) the single agent passes 50\% and the supervisor designs 6\% and 0\% ($p<0.001$; Table~\ref{tab:caps}).
 
 \subsection{TripMate: the team wins with Llama}
 \label{sec:tm}
-With Llama the order reverses (Table~\ref{tab:main}). The pipeline produces valid plans in 96.7\% of runs on both models; the single agent reaches 66.7\% (8B) and 76.7\% (70B). Pooled over both models and all 15 trips, the pipeline leads by $+$25.0\pp\ (95\% CI $+$10 to $+$40; 10 trips better, 1 worse; sign test $p=0.012$) and the hub by $+$21.7\pp\ ($p=0.021$). Compute is matched: the single agent used slightly \emph{more} tokens than the pipeline (8.0k vs.\ 7.1k on 70B) because it re-reads all tool data in each call. Every design is perfect on easy trips; the gap opens on medium and hard trips. The hub behaves like the pipeline: under the $1.25\times$ cap it could rarely afford a review, and it chose the pipeline's order in 43 of 45 routing decisions.
+With Llama the order reverses. The pipeline produces valid plans in 96.7\% of runs on both models; the single agent reaches 66.7\% (8B) and 76.7\% (70B). Pooled over both models and all 15 trips the pipeline leads by $+$25.0\pp\ (95\% CI $+$10 to $+$40; 10 trips better, 1 worse; $p=0.012$) and the hub by $+$21.7\pp\ ($p=0.021$), although the single agent used slightly \emph{more} tokens (8.0k vs.\ 7.1k on 70B) because it re-reads the tool data in each call. Every design is perfect on easy trips; the gap is on medium and hard trips.
 
 \subsection{What explains the flip?}
 \label{sec:bridge}
-\input{tables/tab_mech}
 \begin{figure}[t]
   \centering
   \includegraphics[width=\linewidth]{figures/fig2_bridge.pdf}
-  \caption{\textbf{Mechanism test inside TripMate} (medium + hard trips, 2 repeats). More tokens for self-revision (2.5$\times$, 5$\times$) do not help the single agent; writing its own plan day by day closes the gap at the usual budget. \dag\ post hoc, output caps $\times3$ (no truncated calls).}
+  \caption{\textbf{One factor at a time inside TripMate} (medium + hard trips, 2 repeats). More tokens for self-revision (2.5$\times$, 5$\times$) do not help the single agent; writing its own plan day by day closes the gap at the usual budget. \dag\ post hoc, caps $\times3$.}
   \label{fig:bridge}
 \end{figure}
 
-The two regimes differ in model, budget, benchmark and tool use at once. The bridging experiment varies one at a time inside TripMate (Table~\ref{tab:mech}, Fig.~\ref{fig:bridge}).
+\textbf{M1, revision headroom: rejected.} With $2.5\times$ or $5\times$ the pipeline's tokens the Llama~8B single agent makes 2--4 more revisions but is not better: 45\% and 55\% valid on medium and hard trips vs.\ 55\% at $1.25\times$ and 95\% for the pipeline (vs.\ pipeline $-$50\pp, $p=0.016$; $-$40\pp, $p=0.031$); on Haiku $5\times$ leaves it at 70\% (Fig.~\ref{fig:bridge}). Revisions rarely restore a rule the first draft dropped \citep{huang2024selfcorrect}.
+\textbf{M2, decomposition without specialization: supported.} The same agent, prompt and $1.25\times$ rule, writing three days per call, reaches 90\% (8B) and 95\% (Haiku) vs.\ 55\% and 70\% in one call: $+$30\pp\ pooled (CI $+$15 to $+$48; 9 trip--model pairs better, 0 worse; $p=0.004$). Against the five-agent pipeline it is within $-$5\pp\ on 8B (CI $-$20 to $+$10) \emph{with fewer tokens} (7.5k vs.\ 9.4k).
+\textbf{M3, capability: the team's edge disappears.} On Claude Haiku the single agent matches the pipeline (76.7\% vs.\ 73.3\%; with caps $\times3$, 93.3\% vs.\ 86.7\%), and day by day reaches 100\% of medium and hard trips, as capability-saturation accounts predict \citep{kim2026capable}.
+\textbf{RQ5, held-out trips.} On 12 new trips day by day again leads (92\% of 24 Haiku runs vs.\ 79\% for both the pipeline and the one-call agent; $+$12\pp, CI $-$8 to $+$33, $p=0.45$, underpowered).
 
-\textbf{M1, revision headroom: rejected.} Giving the Llama~8B single agent $2.5\times$ or $5\times$ the pipeline's tokens buys 2--4 more self-revisions but no better plans: 45\% and 55\% valid on medium and hard trips, against 55\% at $1.25\times$ and 95\% for the pipeline (vs.\ pipeline: $-$50\pp, sign $p=0.016$; $-$40\pp, $p=0.031$). With Haiku, $5\times$ the budget leaves the single agent where it was (70\%). Revisions rewrite the plan but rarely restore a rule that the first draft dropped, consistent with weak intrinsic self-correction \citep{huang2024selfcorrect}.
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig5_mechanism.pdf}
+  \caption{\textbf{The mechanism.} (a) Share of written days that state the trip's daily food rule, by position in the trip, for every TripMate plan with such a rule (444 plans, 4,324 day-observations; bands: 95\% bootstrap over trips). One-call plans decay; chunked plans do not. (b) RQ6 factorial on 12 long trips (Claude Haiku, 36 runs per arm, Wilson 95\% CIs): decomposition helps both the generalist and the specialist team; roles add nothing. Hollow markers: one-call controls.}
+  \label{fig:mechanism}
+\end{figure}
 
-\textbf{M2, decomposition without specialization: supported.} The same single agent, with the same prompt and the usual $1.25\times$ rule, writing its own plan three days per call, reaches 90\% (8B) and 95\% (Haiku), against 55\% and 70\% when it writes the plan in one call. Pooled over both models the day-by-day agent beats the one-call agent on 9 of 20 trip-model pairs and loses none ($+$30\pp, 95\% CI $+$15 to $+$48, sign $p=0.004$). Against the five-agent pipeline it is within $-$5\pp\ on 8B (CI $-$20 to $+$10) and ahead on Haiku, \emph{while using fewer tokens} (7.5k vs.\ 9.4k on 8B). No roles, no hand-offs: what the team contributed was a smaller writing unit.
+\textbf{RQ6, roles $\times$ decomposition: decomposition is causal, roles are not.} On the 12 long trips (Fig.~\ref{fig:mechanism}b) writing three days per call raises valid plans from 39\% to 100\% for the generalist and from 47\% to 86\% for the specialist team. The decomposition main effect is $+$50.0\pp\ (CI $+$37.5 to $+$62.5; 12 trips better, 0 worse; Holm $p=0.002$; H6a supported). The roles main effect is $-$2.8\pp\ (CI $-$12.5 to $+$6.9; $p=1.0$; H6b supported). The interaction is negative ($-$22.2\pp, CI $-$38.9 to $-$5.6; sign $p=0.039$, Holm $p=0.078$), so H6c's ``no interaction'' is not supported: decomposition helps the generalist more, and once both decompose, the team is worse than one agent (86\% vs.\ 100\%; 0 trips better, 4 worse), consistent with a hand-off tax \citep{anchan2026attentiontax}. A GEE model agrees (decomposition $+$0.61, roles $+$0.08, interaction $-$0.22; $p<0.001$, $0.23$, $0.007$). \textbf{Wording is not the cause}: the one-call agent given the exact ``EVERY day'' sentence reaches 56\% (vs.\ 39\%, $p=0.51$), still 44 points below day by day ($p=0.004$). \textbf{Distance to the instruction is part of it}: restating the rules under every day heading lifts the one-call agent to 67\% ($+$28\pp, $p=0.039$), but chunking adds 33 points more ($p=0.016$) at similar cost (27.2k vs.\ 28.2k tokens). The day-by-day generalist used 1.27$\times$ the pipeline's tokens here (above the $1.25\times$ rule); M1 shows that extra tokens alone do not buy this gain.
 
-\textbf{M3, model capability: the team's edge disappears.} With Claude Haiku on the same tasks, the team no longer leads: the single agent passes 76.7\% vs.\ 73.3\% for the pipeline. Part of Haiku's team deficit came from output caps tuned for Llama (Haiku's itinerary and final agents were cut off on hard trips); with every cap $\times3$ (post hoc, no truncated calls) the single agent still matches or beats the team (93.3\% vs.\ 86.7\%), and day by day reaches 100\% of medium and hard trips. This is consistent with the capability-saturation account of \citet{kim2026capable}: once a single agent is strong enough, coordination stops paying.
-
-\textbf{RQ5, replication on 12 new trips.} On Claude Haiku (caps $\times3$, no truncated calls) day-by-day writing again produced the most valid plans, 92\% of 24 runs, against 79\% for both the pipeline and the one-call single agent. On 12 trips this lead is not significant ($+$12\pp, 95\% CI $-$8 to $+$33, sign test $p=0.45$), and the single agent and the pipeline tie exactly, as M3 predicts for a capable model.
+\textbf{The decay curve.} Across all 444 plans with a daily rule (Fig.~\ref{fig:mechanism}a), days written in one call state the rule 84\% of the time in the first third of the trip and 65\% in the last third (teams: 95\%$\rightarrow$72\%), while chunked days stay at 99.7--100\%. In a GEE model of day-level compliance, one-call writing has a 25.5-point steeper decline over the trip than chunked writing (CI 21.9--29.1; Llama 21.0, Haiku 25.5; all $p\le0.002$). Restating the rule flattens the curve (97\%$\rightarrow$90\%) without removing it. The team's advantage in TripMate is that its itinerary agent writes from short specialist summaries, which slows the decay; it does not prevent it.
 
 \subsection{Error propagation and verification}
 \label{sec:rq3}
 \begin{figure}[t]
   \centering
   \includegraphics[width=\linewidth]{figures/fig4_errors.pdf}
-  \caption{\textbf{How often one planted error reaches the final plan.} Left: TripMate pipeline, one false hotel or weather fact injected into a specialist's output, with the four zero-token checkpoints off or on (Llama: re-run with the fixed hotel checkpoint; Haiku: caps $\times3$). Right: TravelPlanner, one canary entity injected into one agent's findings (Haiku).}
+  \caption{\textbf{How often one planted error reaches the final plan.} Left: TripMate pipeline, one false hotel or weather fact in a specialist's output, zero-token checkpoints off or on (Llama: re-run with the fixed hotel checkpoint; Haiku: caps $\times3$). Right: TravelPlanner, one canary entity in one agent's findings (Haiku).}
   \label{fig:errors}
 \end{figure}
-We planted one false fact per run and asked whether it reached the final plan. \textbf{No design is immune.} On TravelPlanner the canary entity, priced to look like the best option, reached 68\% of single-agent plans (43/63, planted in one of its own tool results) and 40\% and 44\% of sequential and supervisor plans (Fig.~\ref{fig:errors}). On TripMate, where it was planted in one specialist's output, it reached the pipeline's final plan in 20\% of Llama~70B runs, 67\% of Llama~8B runs and 93\% of Claude Haiku runs. The most capable model propagated \emph{most}: Llama~70B never used the out-of-place \$9/night hotel but repeated the invented snowstorm in 6 of 8 runs, while Haiku built both into its plans, even with output caps $\times3$ (14/15). A stronger downstream agent trusts its teammates' outputs more fluently.
+\textbf{No design is immune} (Fig.~\ref{fig:errors}). On TravelPlanner the canary reached 68\% of single-agent plans (43/63) and 40\% and 44\% of sequential and supervisor plans. On TripMate it reached the pipeline's final plan in 20\% of Llama~70B, 67\% of Llama~8B and 93\% of Claude Haiku runs: the most capable model propagated \emph{most}, building the invented hotel or snowstorm fluently into its plans.
+\textbf{Deterministic checks contain errors, if they fail closed.} On TravelPlanner the LLM verifier let 1/63 canaries through at 3--4$\times$ the single agent's cost; a zero-token rule guardrail in the same position let none through (0/63) with 25\% fewer tokens than the LLM verifier (91k vs.\ 122k). On TripMate four rule checkpoints that compare hotel and weather claims with the raw tool data stopped every planted fact on both Llama models (0/45, and 0/45 with the corrected hotel checkpoint) and on Haiku (0/15). At the original caps 2/15 Haiku runs leaked: a checkpoint that cannot parse a truncated JSON output passed it on unchanged. Unlike LLM gates \citep{singh2026snowball}, rule checks cost nothing, but they are only as safe as their failure mode.
 
-\textbf{Verification is what works.} On TravelPlanner the LLM verifier, which re-queries each specialist's findings, let 1 of 63 canaries through ($p<0.001$ vs.\ the hub) at 3--4$\times$ the single agent's cost, and a zero-token rule guardrail in the same position, which checks each named entity against the sandbox, let none through (0/63) with about a quarter fewer tokens per episode than the LLM verifier. Both rule checks work because the tool data is the source of truth; a fact that cannot be looked up needs a different check. On TripMate four rule-based checkpoints that compare hotel and weather claims with the raw tool data cost zero tokens and stopped every planted fact on both Llama models (0/45 in the original runs; 0/45 with the corrected hotel checkpoint) and on Haiku once its outputs were not truncated (0/15). At the original caps 2/15 Haiku runs leaked: a checkpoint that cannot parse a truncated JSON output passes it through unchanged. \emph{Verification must fail closed.}
+\subsection{Measurement validity}
+\label{sec:validity}
+\textbf{Degenerate plans.} Following \citet{zhu2025abc} we graded up to eight synthetic or corrupted plans per trip (39 trips). Empty plans, the request echoed back, a lone JSON summary and keyword-stuffed plans with an invented hotel all fail. Two weaknesses surfaced: on the five easy trips a summary plus empty day headings passes, and removing the daily food word from a valid plan's last day goes unnoticed (23/23 trips) because the grader counted the budget and recommendation sections after the last day as part of it. A keyword-stuffed plan that names a real hotel passes, as expected of a presence check.
+\textbf{Strict grader.} We therefore re-graded all 1,095 plans with a strict variant (a day ends at the next section heading and must have content), which fails both weaknesses and changes 127 verdicts (11.6\%). No conclusion reverses (Table~\ref{tab:robust}): the decomposition effects grow (RQ4 $+$35\pp; RQ6 generalist $+$92\pp), the Llama team advantage shrinks ($+$17\pp\ over all trips, $p=0.039$), and on Llama~8B the day-by-day single agent moves ahead of the pipeline ($+$20\pp, CI $-$5 to $+$45). The pre-registered grader remains the primary measure.
+\textbf{Independent judge.} Claude Sonnet~5.5 judged each requirement semantically on a stratified sample of 200 plans (195 parsable, \$1.52). Plan-level agreement with our grader is 75.9\% ($\kappa=0.52$) and with the strict variant 79.5\% ($\kappa=0.58$); on the daily rule $\kappa$ rises from 0.48 to 0.65, supporting the fix. The judge is stricter overall (33\% vs.\ 51\% pass): it rejects hedged amenities (``free breakfast, to be confirmed'') that a keyword check accepts, so our absolute pass rates are upper bounds. Its stratum-weighted rates preserve the ordering: day by day 37\% vs.\ 25--26\% for one-call designs on Haiku, 66\% vs.\ 42\% (single) and 62\% (team) on Llama~8B.
+
+\subsection{From findings to deployment: TripMate Router}
+\label{sec:router}
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig6_prototype.pdf}
+  \caption{\textbf{TripMate Router operationalizes the findings.} (a) A request is parsed into the checks it will be graded on, and the router picks the design that produced the most valid plans for the chosen model on the benchmark trips every design ran (evidence from \S\ref{sec:bridge}). (b) A live Claude Haiku plan (day by day, 20k tokens, \$0.004, 30\,s) passing all ten strict checks. (c, d) Replay of two recorded RQ3 runs on the same trip: without checkpoints the planted hotel reaches the plan; the zero-token hotel checkpoint removes it (\S\ref{sec:rq3}).}
+  \label{fig:prototype}
+\end{figure}
+TripMate Router (FastAPI; Fig.~\ref{fig:prototype}) turns the evidence into a deployment rule: for each model and difficulty tier it runs the equal-compute design with the highest valid-plan rate on the paired benchmark trips (ties to fewer tokens), applies the strict checks and the zero-token checkpoints to every plan, and shows the evidence behind its choice; a replay mode exposes every recorded run without an API key. It routes Llama~70B to the pipeline and Claude Haiku to the day-by-day single agent. \textbf{Held-out evaluation.} Re-deriving the rule with each trip left out and scoring the chosen design on that trip gives 94.7\% valid plans averaged over the three models (Haiku 97.4\% on 39 trips; Llama~70B 96.7\%; Llama~8B 90.0\%), against 88.5\% for the best fixed design (always the pipeline) and 71.9\% for always the single agent; with the strict grader the margin widens (Haiku 97.4\% vs.\ 56.8\%). No fixed design is best for every model, which is the practical consequence of \S\ref{sec:tp}--\ref{sec:bridge}. The router errs on Llama~8B, where held-out folds sometimes prefer day by day over the slightly better pipeline.
 
 \subsection{Error analysis}
 \label{sec:errors}
-\textbf{TripMate.} The single agent's failures are almost all forgotten requirements, not wrong facts: in the Llama RQ1 runs the single agent accounts for 18 of the 25 failed checks (a daily food rule missing on one or more days 11 times, a required hotel or transport feature never mentioned 6 times). They cluster on long trips and on travel days (``Take a domestic flight from Chiang Mai to Phuket'' with no vegan note); in one 9-day plan the vegetarian rule appears only on day~9. A rule stated once at the top of the request is lost over a long single generation \citep{liu2024lost}. Writing day by day puts the request next to every three days of output, and the rule survives. Counting a plan as valid if the daily rule holds on all but one day leaves the single agent last on both Llama models (83\% vs.\ 97\% on 70B; 70\% vs.\ 97--100\% on 8B).
-
-\textbf{TravelPlanner.} The teams' extra failures are hand-off losses. On \emph{Complete Information} (a required field such as a meal or a stay is missing) the sequential team fails 16.1\% of Haiku plans against 2.8\% for the single agent (Sonnet: 7.8\% vs.\ 1.1\%); on \emph{Non-conflicting Transportation} 7.2\% vs.\ 0.6\%; and the supervisor designs invent more entities that are not in the database (\emph{Within Sandbox} 8.3\% vs.\ 1.7\%). The single agent's weakest point is \emph{Reasonable City Route} (12.8\% with Haiku). These are the inter-agent and verification failure classes catalogued by \citet{cemri2025mast}.
-
-\subsection{Limitations and what we would do differently}
-\label{sec:limits}
-\textbf{Sample size.} TripMate has 15 original and 12 new trips; per-model tests are underpowered and we rely on pooled tests and CIs. \textbf{Keyword grading.} TripMate checks requirements by keywords, not meaning; we fixed two grader bugs and report a lenient variant, but a semantic grader would be stronger. \textbf{Model coverage.} The bridging arms ran on Llama~3.1~8B and Claude Haiku, and the replication on Claude Haiku; Llama~3.3~70B enters the main comparison and the error-propagation study only. \textbf{Post-hoc analyses.} The caps-$\times3$ runs (\dag) were added after we saw truncation; we label them and keep the pre-registered numbers. \textbf{Providers.} Llama ran through OpenRouter's cheapest provider, which can change between runs; Claude 5.5 accepts no temperature, so its runs are not seeded (run-to-run variance in Appendix~\ref{app:extra}). \textbf{Scope.} Two travel-planning testbeds; whether decomposition explains team gains in coding or research agents is untested. With more time we would fix the RQ4 and RQ5 plans at the start of the project, add a semantic grader, and run every arm on every model and on more trips.
+\textbf{TripMate.} The single agent's failures are forgotten requirements, not wrong facts: in the Llama RQ1 runs it accounts for 18 of the 25 failed checks (a daily food rule missing on one or more days 11 times, a hotel or transport feature never mentioned 6 times), clustered on long trips and travel days. \textbf{TravelPlanner.} The teams' extra failures are hand-off losses: on \emph{Complete Information} the sequential team fails 16.1\% of Haiku plans vs.\ 2.8\% for the single agent (Sonnet 7.8\% vs.\ 1.1\%), and supervisor designs invent more entities outside the sandbox (8.3\% vs.\ 1.7\%), matching the inter-agent and verification classes of \citet{cemri2025mast}.
 
 % =====================================================================
+\section{Limitations and broader impact}
+\label{sec:limits}
+\textbf{Scope.} Two travel-planning testbeds and four models from two families; whether decomposition explains team gains in coding or research agents is untested. RQ4--RQ6 ran on Claude Haiku and Llama~8B only (Llama~70B enters RQ1 and RQ3), and the factorial on Claude Haiku only, where the one-call team has no advantage to explain; the Llama result rests on the one-factor bridge and the decay curve. \textbf{Measurement.} TripMate's checks test the presence of requirements, not plan quality; a semantic judge is far stricter (\S\ref{sec:validity}), and no human labels were collected. \textbf{Power.} 27 short and 12 long TripMate trips; per-model tests are underpowered, so we rely on pooled tests and confidence intervals. \textbf{Post-hoc steps.} The caps-$\times3$ runs, the strict grader and the judge were added after seeing data; they are labelled, and the pre-registered numbers are reported unchanged. \textbf{Reproducibility.} Claude 5.5 accepts no temperature, and OpenRouter may route Llama to different providers; run-to-run variance is reported in the repository. \textbf{Broader impact.} Travel plans with invented hotels or unverifiable claims can mislead users; our results argue for deterministic checks at every boundary and for evaluating agents with cost and validity reporting. No human subjects or personal data were involved.
+
 \section{Conclusion and future work}
 \label{sec:conclusion}
-At equal compute, whether a team of specialist agents beats one agent depends on the regime: on TravelPlanner with Claude the single agent passes 7--13 points more plans at a fraction of the cost; on TripMate with Llama the five-agent team leads by 20--30 points. Changing one factor at a time shows why. More budget does not rescue the single agent; letting it write its plan a few days per call does, without specialists, hand-offs or extra tokens, and with a stronger model the team's edge disappears. Specialization looked useful because it forced a long output into small, focused writes; a single agent can do that itself and avoid the cost of hand-offs. Neither design protects against a wrong fact in its inputs: planted errors reached up to 68\% of single-agent and 93\% of team plans, and zero-token rule checks stopped all of them. For builders: start with one agent, decompose long outputs inside it, and put a zero-token check wherever information enters or crosses a boundary.
+At equal compute, whether a team of specialist agents beats one agent depends on the regime: on TravelPlanner with Claude the single agent passes 7--13 points more plans at a fraction of the cost, and on TripMate with Llama the five-agent team leads by 20--30 points. Changing one factor at a time and then crossing roles with decomposition shows why: extra budget does not help the single agent, writing its plan a few days per call does, specialist roles add nothing once the output is decomposed, and one-call plans visibly lose their rules as they grow. The benefit attributed to specialization is a benefit of decomposition, which one agent can obtain without hand-offs. For builders: start with one agent, decompose long outputs inside it, and put a fail-closed, zero-token check wherever information enters or crosses a boundary. Next we will (i) run the factorial on Llama models and on coding and research agents, (ii) validate the grader against blind human labels from two annotators, (iii) scale the held-out set to 50+ trips, and (iv) test whether restating rules near their point of use can replace chunking for frontier models.
 
-Next we will (i) extend the bridging and replication arms to Llama~3.3~70B and further open models, and RQ5 to 50+ trips; (ii) replace keyword grading with a semantic grader validated against human labels; (iii) test the decomposition account outside travel planning (coding and research agents) and against the capability threshold of \citet{kim2026capable}; and (iv) make the checkpoints fail closed and measure the cost of re-asking. TripMate Router already routes each model to the design the evidence supports and grades every plan it returns.
-
+{\small
+\setlength{\bibsep}{2pt plus 1pt}
 \bibliographystyle{abbrvnat}
 \bibliography{references}
+}
 
 \appendix
-\section{Reproducibility}
+\section{Reproducibility, compute, assets and AI use}
 \label{app:repro}
-\textbf{Code and data.} Everything is in the repository: \texttt{part1\_tripmate/} (agents, graphs, grader, runner, all 1,000+ saved plans and CSVs), \texttt{part2\_travelplanner/} (the compute-parity harness, configs, every episode as JSONL), \texttt{analysis/} (every table and figure in this paper is regenerated by \texttt{make paper}), and \texttt{prototype/}.
-\textbf{Models and settings.} Llama~3.3~70B Instruct and Llama~3.1~8B Instruct via OpenRouter (cheapest provider, temperature 0.3); Claude Haiku~5.5 and Sonnet~5.5 via the Anthropic API (no sampling parameters; Part~2: effort medium, adaptive thinking counted in the cap; TripMate: thinking off). Per-agent output caps in TripMate: flight 500, hotel 700, weather 500, itinerary 1,500, final 2,200, single agent 2,400 tokens per call (\dag: all $\times3$). Part~2: 250k-token cap, 20k reserve, step/plan/routing output limits 4,096/16,000/4,096, 3 review rounds.
-\textbf{Seeds and splits.} TravelPlanner validation split (180 queries); Sonnet order and pilot sample seeded (0); RQ3 sample seed 1; bootstrap seed 0 with 10,000 resamples. TripMate tasks and the replication set are fixed JSON files.
-\textbf{Commands.} \texttt{python experiments/run\_experiments.py} (TripMate), \texttt{python -m parity run configs/claude/<name>.yaml} (TravelPlanner), \texttt{python experiments/regrade.py}, then \texttt{make paper}.
-\textbf{Cost.} TripMate: \$2.02 of model calls for 879 runs; TravelPlanner: \$133 for 2,439 scored episodes (Claude Sonnet accounts for \$112), including attempts that were retried.
+\textbf{Code and data.} The repository contains \texttt{part1\_tripmate/} (agents, graphs, grader, runner, tasks, every saved plan and CSV), \texttt{part2\_travelplanner/} (the compute-parity harness, configs, every episode as JSONL), \texttt{analysis/} (every table and figure here is regenerated by \texttt{make paper}) and \texttt{prototype/}. A NeurIPS paper checklist with section pointers is in \texttt{docs/NEURIPS\_CHECKLIST.md}.
+\textbf{Settings.} Llama~3.3~70B / 3.1~8B Instruct via OpenRouter (cheapest provider, temperature 0.3); Claude Haiku~5.5 and Sonnet~5.5 via the Anthropic API (no sampling parameters; Part~2: effort medium, adaptive thinking counted in the cap; TripMate: thinking off). TripMate per-call output caps: flight 500, hotel 700, weather 500, itinerary 1,500, final 2,200, single agent 2,400, day chunks 1,500 tokens (\dag, RQ5, RQ6: all $\times3$). Part~2: 250k-token cap, 20k reserve, 3 review rounds. Seeds: Sonnet order and pilot sample 0; RQ3 sample 1; bootstrap 0 (10,000 resamples); judge sample 0.
+\textbf{Compute.} TripMate: \$3.32 of model calls for 1,101 runs (incl.\ a 6-run pilot) and \$1.52 for the judge; TravelPlanner: \$133 for 2,439 scored episodes (Sonnet \$112), including retried attempts. No GPUs were used.
+\textbf{Assets and licences.} TravelPlanner code (MIT) and data (CC BY 4.0) \citep{xie2024travelplanner}; Llama 3.1 and 3.3 under the Llama Community Licence via OpenRouter's terms; Claude under Anthropic's API terms; cached Tavily, OpenWeather and AviationStack responses are used for research only. Our code is released under MIT.
+\textbf{Use of AI assistants.} LLMs are the object of study. The team also used Claude (Anthropic) as a coding and writing assistant for the harness, analysis scripts, prototype and drafting; every number is produced by the released code from the released logs, and the authors are responsible for all content.
+
+\section{Deviations from the pre-registration}
+\label{app:dev}
+\begin{table}[h]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{0.34\linewidth}p{0.62\linewidth}@{}}
+\toprule
+Change & Status and effect \\
+\midrule
+TripMate grader bug fix (escaped line breaks; named stations count as ``train station'') & Before analysis; all plans re-graded, no new model calls. \\
+Haiku output caps $\times3$ (\dag) and RQ3L & Post hoc, after seeing truncation; labelled; pre-registered numbers unchanged. \\
+RQ3 re-run with the corrected hotel checkpoint & Reported next to the original runs (0/45 in both). \\
+RQ6 factorial and controls (Amendment 4) & Written before any RQ6 run; H6c (no interaction) not supported. \\
+RQ6 day-by-day tokens 1.27$\times$ the pipeline & Slightly above the $1.25\times$ rule; reported as more compute, with a token-matched control. \\
+Strict grader and LLM judge & Post hoc validity audit; sensitivity analyses only. \\
+TravelPlanner anytime curves & Not used as budget evidence (level differs from separate-cap runs; mean gap 0.32). \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \section{Contributions}
-\textbf{Mayura Zadane}: TripMate design and implementation (agents, LangGraph pipeline and hub, MCP tools, verification checkpoints, error injection), the Part~1 Llama runs, the grader correction, and the statistics plan. \textbf{Parth R. Shah}: the Part~2 compute-parity harness and pilot, the Claude Haiku sweep, the bridging and replication experiments, and TripMate Router. \textbf{Ashish Jaiswal}: the Claude Sonnet replication and the Part~2 error-injection study. All authors contributed to the analysis and the writing.
+\textbf{Mayura Zadane}: TripMate design and implementation (agents, LangGraph pipeline and hub, MCP tools, verification checkpoints, error injection), the Part~1 Llama runs, the grader correction, and the statistics plan. \textbf{Parth R. Shah}: the Part~2 compute-parity harness and pilot, the Claude Haiku sweep, the bridging, replication and factorial experiments, the validity audit, and TripMate Router. \textbf{Ashish Jaiswal}: the Claude Sonnet replication and the Part~2 error-injection study. All authors contributed to the analysis and the writing.
 
 \section{Additional results}
 \label{app:extra}
-\textbf{Trip length} (Table~\ref{tab:days}): on TravelPlanner the teams match the single agent on 3-day trips and fall behind on 5- and 7-day trips, the same long-output pattern as on TripMate. \textbf{Separate caps} (Table~\ref{tab:caps}): exact McNemar tests against the single agent on the same 36 queries: 40k, supervisor and supervisor $+$ verifier worse ($p<0.001$), sequential $p=0.23$; 80k, supervisor $+$ verifier worse ($p=0.001$), others $p\ge0.58$; 160k, all $p\ge0.39$. Anytime curves computed inside the 250k runs differ from separate-cap runs in level (mean absolute gap in constraint satisfaction 0.32) though not in rank order, so we use only the separate-cap runs as budget evidence. \textbf{Variance} (Table~\ref{tab:variance}): Claude 5.5 accepts no temperature, so repeated runs can differ.
-
-\input{tables/tab_appendix}
+\input{tables/tab_robust}
+\input{tables/tab_caps}
 
 \end{document}

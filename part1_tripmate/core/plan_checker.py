@@ -35,6 +35,14 @@ def strip_summary(text: str) -> str:
 MENTION_ALTERNATIVES = {"train station": [r"\btrain station\b", r"\bstation\b"]}
 
 
+RULE_LINE = re.compile(r"^\s*[*_>-]*\s*[*_]*rules for today[*_]*\s*:.*$", flags=re.IGNORECASE | re.MULTILINE)
+
+
+def strip_rule_lines(text: str) -> str:
+    """Drop 'Rules for today: ...' lines (RQ6 restate control) so a restated rule cannot satisfy a check."""
+    return RULE_LINE.sub("", text or "")
+
+
 def mentions(word: str, text_norm: str) -> bool:
     patterns = MENTION_ALTERNATIVES.get(word)
     if patterns:
@@ -47,8 +55,27 @@ def max_day_number(text: str) -> int:
     return max(days) if days else 0
 
 
-def check_plan(final_text: str, task: dict, tool_data: dict | None = None) -> dict:
-    results = constraint_results(final_text, task, tool_data)
+# Strict variant (validity audit, Dec 14 2026; reported as a sensitivity analysis, never as the
+# primary grade): a day section ends at the next non-day top-level heading (so the budget and
+# recommendation sections after the last day no longer count as part of it), and every day must
+# contain at least STRICT_MIN_WORDS words (so a plan of empty day headings cannot pass).
+STRICT_MIN_WORDS = 3
+_DAY_HEAD = re.compile(r"^\s*#{1,6}\s*\**\s*day\s*(\d{1,2})\b[^\n]*$", re.IGNORECASE | re.MULTILINE)
+_OTHER_HEAD = re.compile(r"^\s*#{1,2}\s+(?!.*\bday\s*\d)", re.IGNORECASE | re.MULTILINE)
+
+
+def strict_day_sections(text: str) -> list:
+    heads = list(_DAY_HEAD.finditer(text or ""))
+    out = []
+    for i, m in enumerate(heads):
+        end = heads[i + 1].start() if i + 1 < len(heads) else len(text)
+        stop = _OTHER_HEAD.search(text, m.end(), end)
+        out.append(text[m.end(): stop.start() if stop else end])
+    return out
+
+
+def check_plan(final_text: str, task: dict, tool_data: dict | None = None, strict: bool = False) -> dict:
+    results = constraint_results(final_text, task, tool_data, strict=strict)
     passed = sum(1 for ok in results.values() if ok)
     summary = extract_json(final_text or "")
     return {
@@ -61,9 +88,9 @@ def check_plan(final_text: str, task: dict, tool_data: dict | None = None) -> di
     }
 
 
-def constraint_results(final_text: str, task: dict, tool_data: dict | None = None) -> dict:
+def constraint_results(final_text: str, task: dict, tool_data: dict | None = None, strict: bool = False) -> dict:
     """{constraint name: passed} for every check, in a fixed order (used by check_plan and the app)."""
-    text = final_text or ""
+    text = strip_rule_lines(final_text or "")
     text_norm = normalize(text)
     summary = extract_json(text)
     json_ok = isinstance(summary, dict)
@@ -97,7 +124,10 @@ def constraint_results(final_text: str, task: dict, tool_data: dict | None = Non
             hotel_is_grounded(str(h), raw) for h in hotels)
 
     # daily requirements: e.g. "vegetarian food every day" must appear in EVERY day section
-    sections = day_sections(strip_summary(text))
+    sections = (strict_day_sections if strict else day_sections)(strip_summary(text))
+    if strict:
+        results["days_have_content"] = len(sections) >= task["days"] and all(
+            len(re.findall(r"[A-Za-z]{2,}", sec)) >= STRICT_MIN_WORDS for sec in sections[:task["days"]])
     for word in task.get("must_mention", []):
         if word in DAILY_WORDS:
             hits = sum(1 for sec in sections if normalize(word).strip() in normalize(sec))

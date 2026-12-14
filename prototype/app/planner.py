@@ -70,16 +70,36 @@ class Job:
     reference_tokens: int | None
 
 
+def check_labels(results: dict, task: dict, labels: dict | None = None) -> list[dict]:
+    """[{name, label, passed}] in grader order, with plain-language labels (shared with replay)."""
+    labels = labels or {}
+    checks = []
+    for name, passed in results.items():
+        kind, _, word = name.partition(":")
+        if kind == "mention" and word in ("vegetarian", "vegan", "halal", "gluten-free"):
+            label = f"{word.capitalize()} food mentioned"
+        elif kind == "mention":
+            label = labels.get(word, f"Mentions '{word}'")
+        elif kind == "daily":
+            label = f"{word.capitalize()} food on every day"
+        elif name == "days_have_content":
+            label = "Every day has content"
+        else:
+            label = CHECK_LABELS.get(name, name)
+        checks.append({"name": name, "label": label, "passed": bool(passed)})
+    return checks
+
+
 def run(job: Job) -> dict:
     from core.context import RunContext
-    from core.graphs import initial_state, run_single_agent, run_single_daybyday
+    from core.graphs import initial_state, run_pipeline_daybyday, run_single_agent, run_single_daybyday
     from core.llm_client import LLMClient, UsageTracker
     from core.plan_checker import constraint_results, strip_summary
     from core.json_utils import extract_json
 
     model = MODELS[job.model]
     ref = job.reference_tokens or DEFAULT_REFERENCE_TOKENS[job.task["tier"]]
-    budget = None if job.design == "pipeline" else int(ref * BUDGET_FACTOR)
+    budget = None if job.design in ("pipeline", "pipeline_dbd") else int(ref * BUDGET_FACTOR)
     tracker = UsageTracker(budget_tokens=budget)
     llm = LLMClient(model=model["id"], tracker=tracker, mock=mock_mode(), temperature=TEMPERATURE,
                     tags=["prototype", job.design, job.model], max_tokens_scale=model["output_scale"])
@@ -91,6 +111,9 @@ def run(job: Job) -> dict:
         plan, iterations = out["final_plan"], out["iterations"]
     elif job.design == "single_dbd":
         out = run_single_daybyday(ctx, job.task["request"], job.tool_data, job.task["days"])
+        plan, iterations = out["final_plan"], out["iterations"]
+    elif job.design == "pipeline_dbd":
+        out = run_pipeline_daybyday(ctx, job.task["request"], job.tool_data, job.task["days"])
         plan, iterations = out["final_plan"], out["iterations"]
     else:
         state = _graph(job.design).invoke(initial_state(job.task["request"], job.tool_data),
@@ -104,19 +127,10 @@ def run(job: Job) -> dict:
         check_final(plan, ctx, job.tool_data, "")
     latency = time.time() - started
 
-    results = constraint_results(plan, job.task, job.tool_data)
-    checks = []
-    for name, passed in results.items():
-        kind, _, word = name.partition(":")
-        if kind == "mention" and word in ("vegetarian", "vegan", "halal", "gluten-free"):
-            label = f"{word.capitalize()} food mentioned"
-        elif kind == "mention":
-            label = job.labels.get(word, f"Mentions '{word}'")
-        elif kind == "daily":
-            label = f"{word.capitalize()} food on every day"
-        else:
-            label = CHECK_LABELS.get(name, name)
-        checks.append({"name": name, "label": label, "passed": bool(passed)})
+    # Live plans use the strict checks (a day ends at the next section heading and must have content):
+    # the validity audit in the paper (Sec. 4.6) shows the lenient day boundary can miss a missing rule.
+    results = constraint_results(plan, job.task, job.tool_data, strict=True)
+    checks = check_labels(results, job.task, job.labels)
     return {
         "design": job.design,
         "model": job.model,

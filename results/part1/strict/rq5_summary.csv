@@ -1,0 +1,4 @@
+model,design,runs,valid,lo,hi,cpr,tokens,calls,cost,truncated_calls
+haiku,pipeline,24,0.625,0.4271,0.7884,0.9769,17469.5,5.0,0.0043,0
+haiku,single,24,0.6667,0.4671,0.8203,0.9769,19323.7917,2.0,0.004,0
+haiku,single_dbd,24,0.9167,0.7415,0.9768,0.9884,16758.625,3.5,0.0036,0

@@ -8,6 +8,10 @@ Analysis plan fixed in docs/bridge_preregistration.md:
 * pooled test over models = sign test on all (task, model) pairs.
 
 Writes results/part1/*.csv and paper/numbers_part1.tex (LaTeX macros used by the paper).
+
+Sensitivity analysis: `python analysis/part1_stats.py --grader strict` re-runs everything with the strict
+grader variant (results/part1/strict_grades.csv from analysis/part1_strict.py) and writes the CSVs to
+results/part1/strict/ (no LaTeX macros). The reported results use the pre-registered grader.
 """
 from __future__ import annotations
 
@@ -31,12 +35,19 @@ HARD_TIERS = ("medium", "hard")
 RNG = np.random.default_rng(0)
 
 
+GRADER = "reported"
+
+
 def load():
     rows = [r for r in csv.DictReader(open(CSV, newline="", encoding="utf-8")) if r["status"] == "ok"]
     if CSV_RQ5.exists():
         rows += [r for r in csv.DictReader(open(CSV_RQ5, newline="", encoding="utf-8")) if r["status"] == "ok"]
+    strict = {}
+    if GRADER == "strict":
+        strict = {x["run_id"]: int(x["valid_strict"])
+                  for x in csv.DictReader(open(ROOT / "results/part1/strict_grades.csv", encoding="utf-8"))}
     for r in rows:
-        r["valid"] = int(r["valid_plan"])
+        r["valid"] = strict[r["run_id"]] if GRADER == "strict" else int(r["valid_plan"])
         r["cpr"] = float(r["constraint_pass_rate"])
         r["tokens"] = int(r["tokens_total"])
         r["cost"] = float(r["cost_usd"] or 0)
@@ -265,4 +276,9 @@ def write(path, rows):
 
 
 if __name__ == "__main__":
+    import sys
+    if "--grader" in sys.argv and sys.argv[sys.argv.index("--grader") + 1] == "strict":
+        GRADER = "strict"
+        OUT = OUT / "strict"
+        MACROS = ROOT / "results/part1/strict/numbers_part1_strict.tex"
     main()

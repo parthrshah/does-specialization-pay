@@ -1,0 +1,13 @@
+contrast,model,tasks,mean_diff,ci_lo,ci_hi,better,worse,ties,sign_p
+rq4: day-by-day minus single,llama8b,10,0.4,0.15,0.7,5,0,5,0.0625
+rq4: day-by-day minus single,haiku,10,0.3,0.1,0.55,4,0,6,0.125
+rq1L: day-by-day minus pipeline,haiku,10,0.3,0.05,0.55,4,0,6,0.125
+rq1L: single minus pipeline,haiku,10,0.0,-0.25,0.2,2,1,7,1.0
+rq1L: day-by-day minus single,haiku,10,0.3,0.1,0.5,5,0,5,0.0625
+rq5: day-by-day minus single,haiku,12,0.25,-0.0417,0.5417,5,2,5,0.4531
+rq5: day-by-day minus pipeline,haiku,12,0.2917,0.0,0.625,5,2,5,0.4531
+rq5: single minus pipeline,haiku,12,0.0417,-0.0833,0.1667,2,1,9,1.0
+rq4: day-by-day minus single,pooled,20,0.35,0.175,0.55,9,0,11,0.0039
+rq5: day-by-day minus single,pooled,12,0.25,-0.0417,0.5417,5,2,5,0.4531
+rq5: day-by-day minus pipeline,pooled,12,0.2917,0.0,0.625,5,2,5,0.4531
+rq5: single minus pipeline,pooled,12,0.0417,-0.0833,0.1667,2,1,9,1.0

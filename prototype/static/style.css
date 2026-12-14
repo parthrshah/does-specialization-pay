@@ -90,3 +90,17 @@ details { margin-top: .5rem; } summary { cursor: pointer; color: var(--purple); 
 .request-text { font-style: italic; color: var(--title); }
 .prose li { margin-bottom: .4rem; }
 footer { text-align: center; color: var(--muted); font-size: .8rem; padding: 1.5rem; }
+
+/* fault-injection replay panel */
+.fault { border-radius: 10px; padding: 10px 14px; margin: 10px 0; border: 1px solid var(--line, #d9dde3); }
+.fault.blocked { background: #eaf7f1; border-color: #9fd8bf; }
+.fault.leak { background: #fdeeee; border-color: #f0b4b4; }
+.fault h3 { margin: 0 0 6px; font-size: 1rem; }
+.fault ol { list-style: none; margin: 0; padding: 0; }
+.fault li { display: flex; gap: 8px; align-items: baseline; margin: 4px 0; }
+.fault li .i { flex: none; width: 1.4em; height: 1.4em; border-radius: 50%; background: #fff; border: 1px solid #c8ccd2;
+  display: inline-flex; align-items: center; justify-content: center; font-size: .8em; font-weight: 600; }
+.fault li.ok .i { border-color: #2f9e6f; color: #2f9e6f; }
+.fault li.bad .i { border-color: #c94a4a; color: #c94a4a; }
+mark { background: #ffe08a; padding: 0 2px; border-radius: 3px; }
+.small { font-size: .85em; }

@@ -9,9 +9,9 @@ COPY prototype/requirements.txt prototype/requirements.txt
 RUN pip install --no-cache-dir -r prototype/requirements.txt
 # only what the service needs: agents, grader, tool cache, recorded runs for replay
 COPY part1_tripmate/core part1_tripmate/core
-COPY part1_tripmate/experiments/__init__.py part1_tripmate/experiments/config.py part1_tripmate/experiments/tasks.json part1_tripmate/experiments/tasks_replication.json part1_tripmate/experiments/
+COPY part1_tripmate/experiments/__init__.py part1_tripmate/experiments/config.py part1_tripmate/experiments/tasks.json part1_tripmate/experiments/tasks_replication.json part1_tripmate/experiments/tasks_long.json part1_tripmate/experiments/
 COPY part1_tripmate/experiments/cache/tool_cache.json part1_tripmate/experiments/cache/
-COPY part1_tripmate/experiments/results/results_regraded.csv part1_tripmate/experiments/results/results_rq5_regraded.csv part1_tripmate/experiments/results/
+COPY part1_tripmate/experiments/results/results_regraded.csv part1_tripmate/experiments/results/results_rq5_regraded.csv part1_tripmate/experiments/results/results_rq6_regraded.csv part1_tripmate/experiments/results/
 COPY part1_tripmate/experiments/results/plans part1_tripmate/experiments/results/plans
 COPY part1_tripmate/llm_provider.py part1_tripmate/
 COPY prototype prototype

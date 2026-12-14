@@ -94,7 +94,8 @@ def reference_budget(rows: list, model_key: str, task_id: str, tier: str,
 # ------ one run
 def execute_run(spec, task, task_index, tool_data, budget, graphs, mock, plans_dir) -> dict:
     from core.context import RunContext
-    from core.graphs import initial_state, run_single_agent, run_single_daybyday
+    from core import prompts
+    from core.graphs import initial_state, run_pipeline_daybyday, run_single_agent, run_single_daybyday
     from core.injection import choose_injection, contains_canary
     from core.llm_client import LLMClient, UsageTracker
     from core.plan_checker import check_plan
@@ -123,9 +124,15 @@ def execute_run(spec, task, task_index, tool_data, budget, graphs, mock, plans_d
         if spec["condition"] == config.DAYBYDAY:
             result = run_single_daybyday(ctx, task["request"], tool_data, task["days"])
             final_plan, iterations = result["final_plan"], result["iterations"]
+        elif spec["condition"] == config.PIPELINE_DBD:
+            result = run_pipeline_daybyday(ctx, task["request"], tool_data, task["days"])
+            final_plan, iterations = result["final_plan"], result["iterations"]
         elif spec["condition"] in config.SINGLE_VARIANTS:
             max_iter = config.SINGLE_VARIANTS[spec["condition"]][1]
-            result = run_single_agent(ctx, task["request"], tool_data, max_iterations=max_iter)
+            extra = {"single_emph": prompts.EVERY_DAY_SENTENCE,
+                     "single_restate": prompts.RESTATE_INSTRUCTION}.get(spec["condition"], "")
+            result = run_single_agent(ctx, task["request"], tool_data, max_iterations=max_iter,
+                                      extra_instruction=extra)
             final_plan, iterations = result["final_plan"], result["iterations"]
         else:
             graph = graphs[spec["condition"]]
@@ -180,13 +187,13 @@ def run_phase(specs, tasks_by_id, task_index, tool_data, graphs, args, csv_path,
                 task = tasks_by_id[spec["task_id"]]
                 budget = None
                 cond = spec["condition"]
-                if spec["experiment"] in ("rq1", "rq4", "rq1L", "rq5") and (cond in config.SINGLE_VARIANTS or cond in
-                                                                            ("hub", config.DAYBYDAY)):
+                if spec["experiment"] in ("rq1", "rq4", "rq1L", "rq5", "rq6") and (
+                        cond in config.SINGLE_VARIANTS or cond in ("hub", config.DAYBYDAY)):
                     factor = config.SINGLE_VARIANTS.get(cond, (config.BUDGET_FACTOR, 0))[0]
                     budget = reference_budget(read_rows(csv_path), spec["model_key"], spec["task_id"],
                                               spec["tier"], factor,
-                                              experiment=spec["experiment"] if spec["experiment"] in ("rq1L", "rq5")
-                                              else "rq1")
+                                              experiment=spec["experiment"] if spec["experiment"] in
+                                              ("rq1L", "rq5", "rq6") else "rq1")
                 future = pool.submit(execute_run, spec, task, task_index[spec["task_id"]], tool_data[spec["task_id"]],
                                      budget, graphs, args.mock, plans_dir)
                 in_flight[future] = spec
@@ -218,6 +225,7 @@ def main():
     parser.add_argument("--tasks", default=str(config.TASKS_FILE), help="task file (replication: tasks_replication.json)")
     parser.add_argument("--csv-name", default="", help="results file name (default results.csv)")
     parser.add_argument("--conditions", default="", help="only these conditions, e.g. single_dbd,single")
+    parser.add_argument("--max-repeat", type=int, default=0, help="only repeats <= N (e.g. 1 for a pilot)")
     args = parser.parse_args()
 
     if args.mock:
@@ -252,6 +260,8 @@ def main():
     if args.conditions:
         keep = {c.strip() for c in args.conditions.split(",") if c.strip()}
         plan = [p for p in plan if p["condition"] in keep]
+    if args.max_repeat:
+        plan = [p for p in plan if int(p["repeat"]) <= args.max_repeat]
     rows = read_rows(csv_path)
     if rows and list(rows[0].keys()) != CSV_COLUMNS:      # older file: rewrite with the current columns
         with csv_path.open("w", newline="", encoding="utf-8") as f:

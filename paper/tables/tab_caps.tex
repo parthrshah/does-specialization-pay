@@ -1,0 +1,15 @@
+\begin{table}[!h]
+\centering\small
+\caption{\textbf{TravelPlanner at separate token caps} (Claude Haiku 5.5, the 36 pilot queries; final pass, mean tokens used).}
+\label{tab:caps}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Design & 40k cap & 80k cap & 160k cap \\
+\midrule
+Single + self-refine & 50\% \,(27k, n=36) & 67\% \,(46k, n=36) & 64\% \,(60k, n=36) \\
+Sequential & 36\% \,(35k, n=36) & 61\% \,(54k, n=36) & 61\% \,(63k, n=36) \\
+Supervisor hub & 6\% \,(36k, n=36) & 58\% \,(63k, n=36) & 75\% \,(84k, n=36) \\
+Supervisor + verifier & 0\% \,(36k, n=36) & 31\% \,(72k, n=36) & 53\% \,(102k, n=36) \\
+\bottomrule
+\end{tabular}
+\end{table}

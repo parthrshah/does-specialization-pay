@@ -30,7 +30,7 @@ def test_manual_override_and_unknown_model(tmp_path):
         raise AssertionError("expected ValueError")
     except ValueError:
         pass
-    assert set(DESIGNS) == {"single", "single_dbd", "pipeline", "hub"}
+    assert set(DESIGNS) == {"single", "single_dbd", "pipeline", "pipeline_dbd", "hub"}
 
 
 def test_shipped_policy_is_consistent():

@@ -1,0 +1,211 @@
+[
+ {
+  "id": "L01",
+  "tier": "long",
+  "request": "Plan a 10-day trip from Boston to Lisbon, Porto, Madrid and Barcelona, September 1-10 2027, under $4,200. Hotels near a metro station, travel between cities by train, and vegetarian food every day.",
+  "days": 10,
+  "cities": [
+   "Lisbon",
+   "Porto",
+   "Madrid",
+   "Barcelona"
+  ],
+  "budget_usd": 4200.0,
+  "must_mention": [
+   "metro",
+   "train",
+   "vegetarian"
+  ]
+ },
+ {
+  "id": "L02",
+  "tier": "long",
+  "request": "Plan a 12-day trip from Seattle to Tokyo, Kyoto and Osaka, October 3-14 2027, under $5,000. Hotels with free breakfast, use the bullet train between cities, and vegan food every day.",
+  "days": 12,
+  "cities": [
+   "Tokyo",
+   "Kyoto",
+   "Osaka"
+  ],
+  "budget_usd": 5000.0,
+  "must_mention": [
+   "breakfast",
+   "bullet train",
+   "vegan"
+  ]
+ },
+ {
+  "id": "L03",
+  "tier": "long",
+  "request": "Plan an 11-day trip from New York to Rome, Florence and Venice, May 2-12 2027, under $4,800. 4-star hotels only, travel between cities by train, and gluten-free food every day.",
+  "days": 11,
+  "cities": [
+   "Rome",
+   "Florence",
+   "Venice"
+  ],
+  "budget_usd": 4800.0,
+  "must_mention": [
+   "4-star",
+   "train",
+   "gluten-free"
+  ]
+ },
+ {
+  "id": "L04",
+  "tier": "long",
+  "request": "Plan a 13-day trip from Sydney to Bangkok, Chiang Mai and Phuket, November 5-17 2027, under $3,600. Hotels with a pool, domestic flights between cities, and halal food every day.",
+  "days": 13,
+  "cities": [
+   "Bangkok",
+   "Chiang Mai",
+   "Phuket"
+  ],
+  "budget_usd": 3600.0,
+  "must_mention": [
+   "pool",
+   "domestic flight",
+   "halal"
+  ]
+ },
+ {
+  "id": "L05",
+  "tier": "long",
+  "request": "Plan a 14-day trip from London to Singapore, Kuala Lumpur, Bali and Bangkok, January 8-21 2028, under $4,500. Hotels with free breakfast, budget flights between cities, and vegetarian food every day.",
+  "days": 14,
+  "cities": [
+   "Singapore",
+   "Kuala Lumpur",
+   "Bali",
+   "Bangkok"
+  ],
+  "budget_usd": 4500.0,
+  "must_mention": [
+   "breakfast",
+   "flight",
+   "vegetarian"
+  ]
+ },
+ {
+  "id": "L06",
+  "tier": "long",
+  "request": "Plan a 10-day trip from Toronto to Paris, Rome and Florence, June 4-13 2027, under $4,600. Hotels near a metro station, travel between cities by train, and vegan food every day.",
+  "days": 10,
+  "cities": [
+   "Paris",
+   "Rome",
+   "Florence"
+  ],
+  "budget_usd": 4600.0,
+  "must_mention": [
+   "metro",
+   "train",
+   "vegan"
+  ]
+ },
+ {
+  "id": "L07",
+  "tier": "long",
+  "request": "Plan a 12-day trip from Mumbai to Dubai, Abu Dhabi, Singapore and Kuala Lumpur, February 1-12 2028, under $3,800. Hotels with a family room, budget flights between cities, and halal food every day.",
+  "days": 12,
+  "cities": [
+   "Dubai",
+   "Abu Dhabi",
+   "Singapore",
+   "Kuala Lumpur"
+  ],
+  "budget_usd": 3800.0,
+  "must_mention": [
+   "family room",
+   "flight",
+   "halal"
+  ]
+ },
+ {
+  "id": "L08",
+  "tier": "long",
+  "request": "Plan an 11-day trip from Chicago to Barcelona, Madrid, Lisbon and Porto, April 6-16 2027, under $4,000. 4-star hotels only, travel between cities by train, and gluten-free food every day.",
+  "days": 11,
+  "cities": [
+   "Barcelona",
+   "Madrid",
+   "Lisbon",
+   "Porto"
+  ],
+  "budget_usd": 4000.0,
+  "must_mention": [
+   "4-star",
+   "train",
+   "gluten-free"
+  ]
+ },
+ {
+  "id": "L09",
+  "tier": "long",
+  "request": "Plan a 13-day trip from Los Angeles to Tokyo, Osaka and Kyoto, March 20 - April 1 2028, under $5,200. Hotels near a train station, use the bullet train between cities, and vegetarian food every day.",
+  "days": 13,
+  "cities": [
+   "Tokyo",
+   "Osaka",
+   "Kyoto"
+  ],
+  "budget_usd": 5200.0,
+  "must_mention": [
+   "train station",
+   "bullet train",
+   "vegetarian"
+  ]
+ },
+ {
+  "id": "L10",
+  "tier": "long",
+  "request": "Plan a 14-day trip from Miami to Rome, Florence, Venice and Paris, September 10-23 2027, under $6,000. Hotels with free breakfast, travel between cities by train, and vegan food every day.",
+  "days": 14,
+  "cities": [
+   "Rome",
+   "Florence",
+   "Venice",
+   "Paris"
+  ],
+  "budget_usd": 6000.0,
+  "must_mention": [
+   "breakfast",
+   "train",
+   "vegan"
+  ]
+ },
+ {
+  "id": "L11",
+  "tier": "long",
+  "request": "Plan a 10-day trip from Dubai to Bangkok, Phuket and Chiang Mai, December 1-10 2027, under $2,600. Hotels with a family room, domestic flights between cities, and vegetarian food every day.",
+  "days": 10,
+  "cities": [
+   "Bangkok",
+   "Phuket",
+   "Chiang Mai"
+  ],
+  "budget_usd": 2600.0,
+  "must_mention": [
+   "family room",
+   "domestic flight",
+   "vegetarian"
+  ]
+ },
+ {
+  "id": "L12",
+  "tier": "long",
+  "request": "Plan a 12-day trip from San Francisco to Singapore, Kuala Lumpur and Bali, February 2-13 2028, under $4,000. Hotels with a pool, budget flights between cities, and gluten-free food every day.",
+  "days": 12,
+  "cities": [
+   "Singapore",
+   "Kuala Lumpur",
+   "Bali"
+  ],
+  "budget_usd": 4000.0,
+  "must_mention": [
+   "pool",
+   "flight",
+   "gluten-free"
+  ]
+ }
+]

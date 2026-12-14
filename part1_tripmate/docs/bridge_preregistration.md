@@ -77,3 +77,75 @@ With checkpoints on, 2 of 15 Haiku pipeline runs still carried the planted fact 
 weather), both on hard trips where Haiku's specialists hit their output caps. Hypothesis: a
 checkpoint that cannot parse a truncated JSON output returns it unchanged (fails open). RQ3L
 re-runs Haiku RQ3 (15 trips, checkpoints off and on, 1 repeat) with output caps x3.
+
+## Amendment 4: RQ6 factorial (written 2026-12-14 ~14:10 UTC, before any RQ6 run, pilot included)
+
+**Why.** RQ4/RQ5 vary one factor at a time. Concurrent work (Anchan & Sen, arXiv 2610.06069) predicts
+that decomposition, not the number of agents, is what helps; recent role ablations (arXiv 2611.03931,
+2602.03128) vary roles only. No study crosses the two factors. We also found a wording confound in
+our own design: the day-by-day chunk prompt ends with "Respect every requirement in the request on
+EVERY day, including food, transport and hotel rules", which the one-call single prompt lacks.
+
+**Design.** Claude Haiku 5.5 (thinking off, no sampling parameters), output caps x3 for every agent
+(no design truncated), frozen tool cache, 12 NEW long trips (`experiments/tasks_long.json`, L01-L12:
+10-14 days, 3-4 cities, three requirements each, one of them a daily food rule), 3 repeats.
+A pilot trip L00 (`tasks_long_pilot.json`, 6 runs) checks the code and cost and is excluded from all
+analyses. Six arms:
+
+| Arm | Roles | Long output |
+|---|---|---|
+| `single` | generalist | one call (+ self-revision within 1.25x pipeline tokens, as in RQ1) |
+| `single_dbd` | generalist | skeleton, then 3 days per call, assembled in code |
+| `pipeline` | five specialists | Itinerary Agent writes all days; Final Agent rewrites the plan |
+| `pipeline_dbd` | five specialists | Itinerary Agent outlines, then writes 3 days per call; Final Agent writes only the frame; assembled in code |
+| `single_emph` | generalist | one call + the exact "on EVERY day" sentence of the chunk prompt |
+| `single_restate` | generalist | one call + "Rules for today:" line restating the daily rules under every day heading |
+
+Lines starting "Rules for today:" are removed before grading, so a restated rule cannot satisfy a
+check (verified: 0 grade changes on all 879 earlier plans).
+
+**Primary endpoint.** Valid plan (all checks pass). Unit of analysis = trip (12 clusters); trip-level
+mean over repeats.
+
+**Confirmatory hypotheses** (family F6, Holm over three tests; exact sign test on trip-level
+differences, paired bootstrap 95% CI over trips, 10,000 resamples, seed 0):
+* H6a decomposition main effect: mean of (single_dbd - single) and (pipeline_dbd - pipeline) > 0.
+* H6b roles main effect: mean of (pipeline - single) and (pipeline_dbd - single_dbd); two-sided,
+  prediction: CI includes 0.
+* H6c interaction: (pipeline_dbd - pipeline) - (single_dbd - single); two-sided, prediction: CI includes 0.
+
+**Secondary** (no correction, reported with CIs): wording confound single_dbd - single_emph > 0;
+distance-to-instruction single_restate - single > 0 and single_dbd - single_restate (direction
+not predicted); GEE logistic regression valid ~ roles x decomposition (cluster = trip, exchangeable)
+as a robustness check; per-day rule satisfaction by day position (see below).
+
+**Position-dependent decay** (all saved plans with a daily food rule: RQ1, RQ1L, RQ4, RQ5 hard trips
+and RQ6): for each plan and each day section present, whether the daily food word appears; outcome
+by relative position d/D (thirds) and absolute day; early-to-late delta = satisfaction in the first
+third minus the last third; cluster bootstrap over trips. Prediction: delta > 0 for one-call designs,
+about 0 for day-by-day designs.
+
+**Cost cap.** $5 for RQ6 (runner `--max-spend`); if the cap stops the run early, only complete
+trip x arm x repeat blocks are analysed and the shortfall is reported.
+
+## Amendment 5: post-hoc validity audit and router evaluation (2026-12-14 ~14:50 UTC, after the RQ6 results)
+
+Not pre-registered; reported as sensitivity analyses only, never as primary results.
+* **Degenerate-plan tests** (`analysis/part1_grader_validity.py`) found two grader weaknesses: on easy trips a
+  summary plus empty day headings passes, and the last day's section runs to the end of the plan, so a daily rule
+  mentioned only in the budget or recommendation sections satisfies the last day.
+* **Strict grader** (`check_plan(..., strict=True)`): a day ends at the next non-day heading and must contain
+  words. Re-grading all 1,095 plans changes 127 verdicts; key contrasts under both graders are in
+  `results/part1/robustness.csv`.
+* **Independent judge**: Claude Sonnet 5.5 rated each requirement on a stratified sample of 200 plans (seed 0;
+  invalid plans oversampled; stratum weights used for design-level rates); agreement in
+  `results/part1/judge_agreement.csv`.
+* **Router evaluation**: leave-one-trip-out re-derivation of the routing rule (`analysis/router_eval.py`). The rule
+  now decides on the benchmark trips that every candidate design ran (paired), so held-out and long trips no longer
+  tilt the comparison toward designs that ran on them; recommendations are unchanged.
+
+### RQ6 outcome (recorded after the run)
+H6a supported (+50.0 points, 12/0 trips, Holm p = 0.0015); H6b supported (-2.8 points, CI -12.5 to +6.9);
+H6c not supported (interaction -22.2 points, CI -38.9 to -5.6, sign p = 0.039, Holm p = 0.078).
+The day-by-day generalist used 1.27x the pipeline's tokens on the long trips (rule: 1.25x), so it is reported
+as using slightly more compute, alongside the near token-matched restate control (27.2k vs. 28.2k tokens).

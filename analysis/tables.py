@@ -226,6 +226,12 @@ if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "tab_main.tex").write_text(main_table() + "\n", encoding="utf-8")
     (OUT / "tab_mech.tex").write_text(mech_table() + "\n", encoding="utf-8")
-    (OUT / "tab_appendix.tex").write_text(appendix_tables() + "\n", encoding="utf-8")
+    appendix = appendix_tables()
+    (OUT / "tab_appendix.tex").write_text(appendix + "\n", encoding="utf-8")
+    # the separate-cap table alone (used in the paper's appendix; the others live in the repository)
+    import re as _re
+    caps = _re.search(r"\\begin\{table\}\[h\](?:(?!\\end\{table\}).)*?label\{tab:caps\}.*?\\end\{table\}", appendix, _re.S)
+    (OUT / "tab_caps.tex").write_text((caps.group(0).replace("\\begin{table}[h]", "\\begin{table}[!h]") if caps else "")
+                                      + "\n", encoding="utf-8")
     print((OUT / "tab_main.tex").read_text()[-1800:])
     print((OUT / "tab_mech.tex").read_text())

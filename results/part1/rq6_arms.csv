@@ -1,0 +1,13 @@
+grader,arm,runs,valid,wilson_lo,wilson_hi,tokens,calls,cost_usd,truncated_calls
+lenient,single,36,0.389,0.248,0.551,24823,2.0,0.0049,0
+lenient,single_dbd,36,1.0,0.904,1.0,28173,5.3,0.00608,0
+lenient,pipeline,36,0.472,0.32,0.63,22191,5.0,0.005,0
+lenient,pipeline_dbd,36,0.861,0.713,0.939,37728,9.3,0.00819,0
+lenient,single_emph,36,0.556,0.396,0.705,25775,2.0,0.00523,0
+lenient,single_restate,36,0.667,0.503,0.798,27216,2.0,0.00575,0
+strict,single,36,0.083,0.029,0.218,24823,2.0,0.0049,0
+strict,single_dbd,36,1.0,0.904,1.0,28173,5.3,0.00608,0
+strict,pipeline,36,0.222,0.117,0.381,22191,5.0,0.005,0
+strict,pipeline_dbd,36,0.861,0.713,0.939,37728,9.3,0.00819,0
+strict,single_emph,36,0.389,0.248,0.551,25775,2.0,0.00523,0
+strict,single_restate,36,0.5,0.345,0.655,27216,2.0,0.00575,0

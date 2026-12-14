@@ -194,6 +194,78 @@ Use exactly one heading per day: ### Day $start ... ### Day $end. Follow your ou
 the hotels you chose. Respect every requirement in the request on EVERY day, including food,
 transport and hotel rules. Output only these day sections.""")
 
+# ------------- RQ6 factorial (roles x output decomposition), Dec 14 2026 --------------
+# The day-by-day prompts above end with an explicit "on EVERY day" instruction that the one-call
+# single prompt lacks. These two one-call controls separate that wording from decomposition:
+#   single_emph    = one-call single agent + the SAME sentence the day-by-day chunks receive
+#   single_restate = one-call single agent that restates the daily rules under every day heading
+#                    (moves the instruction next to its point of use; lines starting
+#                    "Rules for today:" are ignored by the grader so they cannot satisfy a check)
+EVERY_DAY_SENTENCE = ("Respect every requirement in the request on EVERY day, including food, "
+                      "transport and hotel rules.")
+RESTATE_INSTRUCTION = ("Directly under every ### Day heading, first write one line that starts with "
+                       "'Rules for today:' and restates every requirement from the request that applies "
+                       "to that day (food, transport, hotel rules); then write the day so that it "
+                       "follows them.")
+
+# Pipeline with day-by-day itinerary writing (specialists + decomposition): the Itinerary Agent first
+# outlines the days, then writes the detailed days a few per call (same wording as the single agent's
+# day-by-day prompt); the Final Agent writes everything EXCEPT the detailed days; code assembles the plan.
+ITINERARY_OUTLINE_USER = Template("""Trip request:
+$query
+
+Flight agent output:
+$flights
+
+Hotel agent output:
+$hotels
+
+Weather agent output:
+$weather
+
+Outline the day-by-day itinerary: exactly one line per trip day ("Day N: city - main plan").
+You will write the detailed days in later steps. Only use hotels from the hotel agent output.""")
+
+ITINERARY_DAYS_USER = Template("""Trip request:
+$query
+
+Flight agent output:
+$flights
+
+Hotel agent output:
+$hotels
+
+Weather agent output:
+$weather
+
+Your day outline:
+$outline
+
+Now write the detailed itinerary for Day $start to Day $end of the $total-day trip.
+Use exactly one heading per day: ### Day $start ... ### Day $end. Follow your outline and use only
+the hotels from the hotel agent output. Respect every requirement in the request on EVERY day, including food,
+transport and hotel rules. Output only these day sections.""")
+
+FINAL_FRAME_USER = Template("""Trip request:
+$query
+
+Flights:
+$flights
+
+Hotels:
+$hotels
+
+Weather:
+$weather
+
+Itinerary outline (the Itinerary Agent writes the detailed days separately):
+$outline
+
+Combine the team's work into the plan. In THIS step write every part of the format below EXCEPT the
+detailed days: under "## 5. Day-by-Day Itinerary" give only the one-line outline per day.
+$final_format""")
+
+
 # ----------------------------- Supervisor (hub only) ------------------------
 SUPERVISOR_SYSTEM = "You are the Supervisor of a travel-planning team. You decide which specialist works next."
 SUPERVISOR_USER = Template("""Trip request:

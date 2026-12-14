@@ -1,0 +1,10 @@
+model,family,n,judge_pass,lenient_pass,strict_pass
+haiku,day_by_day,19,0.316,0.684,0.684
+haiku,single_one_call,39,0.154,0.308,0.231
+haiku,team_one_call,37,0.135,0.324,0.324
+llama70b,day_by_day,2,1.0,1.0,1.0
+llama70b,single_one_call,16,0.625,0.688,0.625
+llama70b,team_one_call,15,0.6,0.867,0.667
+llama8b,day_by_day,12,0.583,0.833,0.75
+llama8b,single_one_call,36,0.278,0.361,0.361
+llama8b,team_one_call,19,0.474,0.684,0.632

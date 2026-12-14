@@ -61,7 +61,8 @@ def main():
     import csv
     res = out / "part1_tripmate" / "experiments" / "results"
     ok_ids = set()
-    for name in ("results.csv", "results_regraded.csv", "results_rq5.csv", "results_rq5_regraded.csv"):
+    for name in ("results.csv", "results_regraded.csv", "results_rq5.csv", "results_rq5_regraded.csv",
+                 "results_rq6.csv", "results_rq6_regraded.csv", "results_rq6_pilot.csv"):
         f = res / name
         if not f.exists():
             continue

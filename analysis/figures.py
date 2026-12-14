@@ -54,7 +54,7 @@ def tripmate_task_means(data, exp, model, design):
 
 def save(fig, name):
     FIG.mkdir(parents=True, exist_ok=True)
-    fig.savefig(FIG / f"{name}.pdf", bbox_inches="tight")
+    fig.savefig(FIG / f"{name}.pdf", bbox_inches="tight", metadata={"CreationDate": None})
     fig.savefig(FIG / f"{name}.png", dpi=200, bbox_inches="tight")
     plt.close(fig)
 
@@ -246,8 +246,120 @@ def fig_errors():
     save(fig, "fig4_errors")
 
 
+# --------------------------------------------------------------------------- Figure 5: mechanism
+DBD = "#7a2e0e"     # day-by-day (dark shade of the single-agent orange)
+
+
+def fig_mechanism():
+    """(a) Share of days that state the daily food rule, by position in the trip (pre-registered decay
+    analysis, all plans with a daily rule); (b) RQ6 factorial, roles x decomposition, + two controls."""
+    days = [r for r in rows(ROOT / "results/part1/decay_days.csv") if r["present"] == "1"]
+    groups = [("One call: single agent", {"single", "single_2.5x", "single_5x"}, C["single"], "-", "o"),
+              ("One call: team", {"pipeline", "hub"}, C["pipeline"], "-", "s"),
+              ("One call, rules restated", {"single_restate"}, C["single"], ":", "D"),
+              ("Day by day (single or team)", {"single_dbd", "pipeline_dbd"}, DBD, "-", "^")]
+    fig, (ax, bx) = plt.subplots(1, 2, figsize=(6.3, 2.35), gridspec_kw={"width_ratios": [1.15, 1]})
+    xs = [0, 1, 2]
+    for label, designs, color, ls, mk in groups:
+        sub = [r for r in days if r["design"] in designs]
+        trips = sorted({r["task_id"] for r in sub})
+        by_trip = defaultdict(lambda: defaultdict(list))
+        for r in sub:
+            by_trip[r["task_id"]][int(r["third"])].append(int(r["satisfied"]))
+        means, lo, hi = [], [], []
+        for k in xs:
+            vals = [v for t in trips for v in by_trip[t][k]]
+            means.append(100 * np.mean(vals))
+            boots = []
+            for _ in range(2000):
+                samp = RNG.choice(trips, size=len(trips), replace=True)
+                vv = [v for t in samp for v in by_trip[t][k]]
+                boots.append(100 * np.mean(vv))
+            lo.append(np.percentile(boots, 2.5))
+            hi.append(np.percentile(boots, 97.5))
+        ax.plot(xs, means, ls=ls, marker=mk, color=color, lw=1.6, ms=4.5, mfc="white" if ls == ":" else color,
+                mec=color, zorder=3)
+        ax.fill_between(xs, lo, hi, color=color, alpha=0.12, lw=0)
+        n_plans = len({r["run_id"] for r in sub})
+        ax.text(2.08, means[-1], f"{label}\n({n_plans} plans)", fontsize=6.0, color=C["ink"], va="center")
+    ax.set_xticks(xs)
+    ax.set_xticklabels(["first third", "middle third", "last third"], fontsize=6.8)
+    ax.set_xlim(-0.15, 3.35)
+    ax.set_ylim(55, 102)
+    ax.set_ylabel("Days that state the daily food rule (%)")
+    ax.set_title("(a) Rule decay across the trip")
+    ax.grid(axis="y", color=C["grid"], lw=0.5)
+    ax.set_axisbelow(True)
+
+    arms = {r["arm"]: r for r in rows(ROOT / "results/part1/rq6_arms.csv") if r["grader"] == "lenient"}
+
+    def pct(a, key="valid"):
+        return 100 * float(arms[a][key])
+
+    handles = []
+    for arm_one, arm_dbd, color, label, mk, off in (
+            ("single", "single_dbd", C["single"], "Generalist (1 agent)", "o", -0.035),
+            ("pipeline", "pipeline_dbd", C["pipeline"], "Specialists (5 agents)", "s", 0.035)):
+        xs2 = [0 + off, 1 + off]
+        ys = [pct(arm_one), pct(arm_dbd)]
+        err = [[ys[0] - pct(arm_one, "wilson_lo"), ys[1] - pct(arm_dbd, "wilson_lo")],
+               [pct(arm_one, "wilson_hi") - ys[0], pct(arm_dbd, "wilson_hi") - ys[1]]]
+        h = bx.errorbar(xs2, ys, yerr=err, color=color, marker=mk, ms=5, lw=1.6, capsize=2, elinewidth=0.8,
+                        zorder=3, label=label)
+        handles.append(h)
+        bx.text(xs2[1] + 0.09, ys[1], f"{ys[1]:.0f}%", fontsize=6.6, fontweight="bold", ha="left", va="center")
+        bx.text(xs2[0] + (-0.09 if arm_one == "single" else 0.09), ys[0], f"{ys[0]:.0f}%", fontsize=6.6,
+                fontweight="bold", ha="right" if arm_one == "single" else "left", va="center")
+    for arm, label, mk in (("single_emph", "control: + “EVERY day” line", "D"),
+                           ("single_restate", "control: + rules restated", "v")):
+        y = pct(arm)
+        h, = bx.plot([-0.42], [y], marker=mk, ms=4.6, mfc="white", mec=C["single"], mew=1.2, ls="none",
+                     zorder=3, label=f"{label} ({y:.0f}%)")
+        handles.append(h)
+    bx.legend(handles=handles, loc="upper left", fontsize=5.6, handlelength=1.4, borderaxespad=0.15,
+              labelspacing=0.25)
+    bx.set_xticks([-0.42, 0, 1])
+    bx.set_xticklabels(["controls", "one call", "day by day"], fontsize=6.8)
+    bx.set_xlim(-0.7, 1.45)
+    bx.set_ylim(0, 138)
+    bx.set_yticks([0, 20, 40, 60, 80, 100])
+    bx.set_ylabel("Valid plans, 12 long trips (%)")
+    bx.set_title("(b) Roles \u00d7 decomposition (RQ6)")
+    bx.grid(axis="y", color=C["grid"], lw=0.5)
+    bx.set_axisbelow(True)
+    fig.tight_layout(w_pad=1.0)
+    save(fig, "fig5_mechanism")
+
+
+# --------------------------------------------------------------------------- Figure 6: prototype
+def fig_prototype():
+    """2 x 2 composite of TripMate Router screenshots (scripts/capture_prototype.py)."""
+    from PIL import Image
+    shots = [("a_routing.png", "(a) Parsed request and routing decision"),
+             ("b_plan.png", "(b) Live plan, graded by zero-token checks"),
+             ("c_leak.png", "(c) Replay, checkpoints off: false fact leaks"),
+             ("d_block.png", "(d) Replay, checkpoints on: blocked")]
+    imgs = [Image.open(FIG / "proto" / f).convert("RGB") for f, _ in shots]
+    target_h = [int(min(im.height, im.width * 0.68)) for im in imgs]
+    fig, axes = plt.subplots(2, 2, figsize=(6.5, 4.75))
+    for ax, im, h, (_, title) in zip(axes.flat, imgs, target_h, shots):
+        ax.imshow(np.asarray(im.crop((0, 0, im.width, h))), interpolation="lanczos")
+        ax.set_title(title, fontsize=7.4, loc="left", fontweight="bold", pad=3)
+        ax.set_xticks([])
+        ax.set_yticks([])
+        for sp in ax.spines.values():
+            sp.set_visible(True)
+            sp.set_color("#bbbbbb")
+            sp.set_linewidth(0.6)
+    fig.tight_layout(h_pad=0.6, w_pad=0.6)
+    FIG.mkdir(parents=True, exist_ok=True)
+    fig.savefig(FIG / "fig6_prototype.pdf", bbox_inches="tight", dpi=400, metadata={"CreationDate": None})
+    fig.savefig(FIG / "fig6_prototype.png", bbox_inches="tight", dpi=200)
+    plt.close(fig)
+
+
 if __name__ == "__main__":
-    for f in (fig_regimes, fig_bridge, fig_part2, fig_errors):
+    for f in (fig_regimes, fig_bridge, fig_part2, fig_errors, fig_mechanism, fig_prototype):
         try:
             f()
             print("ok", f.__name__)

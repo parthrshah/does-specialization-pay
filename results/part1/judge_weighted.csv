@@ -1,0 +1,10 @@
+model,family,population,judge_valid_w,lenient_valid_w,strict_valid_w
+haiku,day_by_day,156,0.371,0.936,0.936
+haiku,single_one_call,222,0.252,0.685,0.514
+haiku,team_one_call,180,0.255,0.733,0.733
+llama70b,day_by_day,3,1.0,1.0,1.0
+llama70b,single_one_call,39,0.746,0.821,0.746
+llama70b,team_one_call,60,0.669,0.967,0.744
+llama8b,day_by_day,33,0.658,0.939,0.845
+llama8b,single_one_call,93,0.422,0.634,0.634
+llama8b,team_one_call,84,0.618,0.893,0.824

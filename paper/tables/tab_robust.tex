@@ -1,0 +1,23 @@
+\begin{table}[!h]
+\centering\small
+\setlength{\tabcolsep}{3.5pt}
+\caption{\textbf{Key TripMate contrasts under the reported grader and the strict grader} (day ends at the next section heading; every day must have content). Points, 95\% paired bootstrap CI over trips, trips better/worse, exact sign-test $p$. No conclusion reverses: the decomposition effects grow, the Llama team advantage shrinks, and on Llama~8B day by day moves from slightly behind to ahead of the pipeline (both n.s.).}
+\label{tab:robust}
+\begin{tabular}{@{}lrclrcl@{}}
+\toprule
+ & \multicolumn{3}{c}{\textbf{Reported grader}} & \multicolumn{3}{c}{\textbf{Strict grader}} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Contrast (unit: trip $\times$ model) & $\Delta$ [95\% CI] & W/L & $p$ & $\Delta$ [95\% CI] & W/L & $p$ \\
+\midrule
+RQ1: pipeline $-$ single, Llama 8B+70B, all trips & $+25$ [+10, +40] & 10/1 & 0.012 & $+17$ [+2, +32] & 10/2 & 0.039 \\
+RQ1: pipeline $-$ single, Llama 8B+70B, medium+hard & $+35$ [+15, +55] & 9/1 & 0.021 & $+22$ [+0, +42] & 9/2 & 0.065 \\
+RQ4: day by day $-$ single, 8B+Haiku, medium+hard & $+30$ [+15, +48] & 9/0 & 0.004 & $+35$ [+18, +55] & 9/0 & 0.004 \\
+RQ4: day by day $-$ pipeline, Llama 8B, medium+hard & $-5$ [-20, +10] & 1/2 & 1.000 & $+20$ [-5, +45] & 4/1 & 0.375 \\
+RQ5: day by day $-$ pipeline, Haiku, 12 new trips & $+12$ [-8, +33] & 5/2 & 0.453 & $+29$ [+0, +62] & 5/2 & 0.453 \\
+RQ6: day by day $-$ one call, generalist & $+61$ [+44, +78] & 11/0 & <0.001 & $+92$ [+83, +100] & 12/0 & <0.001 \\
+RQ6: day by day $-$ one call, specialists & $+39$ [+25, +53] & 10/0 & 0.002 & $+64$ [+47, +81] & 11/0 & <0.001 \\
+RQ6: specialists $-$ generalist, one call & $+8$ [-6, +22] & 5/2 & 0.453 & $+14$ [+0, +28] & 7/2 & 0.180 \\
+RQ6: specialists $-$ generalist, day by day & $-14$ [-28, -3] & 0/4 & 0.125 & $-14$ [-28, -3] & 0/4 & 0.125 \\
+\bottomrule
+\end{tabular}
+\end{table}

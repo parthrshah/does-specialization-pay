@@ -1,0 +1,7 @@
+candidates,grader,model,oracle_valid,picks,routed_tokens,routed_valid,trips,always_hub,always_pipeline,always_single,always_single_dbd
+pipeline+hub+single+single_dbd,lenient,llama8b,1.0,pipeline:8;single_dbd:7,7258,0.9,15,0.9,0.967,0.667,0.933
+pipeline+hub+single,lenient,llama70b,0.967,pipeline:15,7148,0.967,15,0.967,0.967,0.767,
+pipeline+single+single_dbd,lenient,haiku,1.0,single_dbd:39,19016,0.974,39,,0.722,0.722,0.974
+pipeline+hub+single+single_dbd,strict,llama8b,0.967,pipeline:4;single_dbd:11,6747,0.9,15,0.733,0.8,0.633,0.9
+pipeline+hub+single,strict,llama70b,0.8,pipeline:15,7148,0.8,15,0.733,0.8,0.633,
+pipeline+single+single_dbd,strict,haiku,1.0,single_dbd:39,19016,0.974,39,,0.568,0.538,0.974

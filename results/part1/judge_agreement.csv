@@ -1,0 +1,15 @@
+check,grader,n,agreement,kappa,pabak,judge_pass,grader_pass
+budget,lenient,195,0.969,0.0,0.938,0.969,1.0
+budget,strict,195,0.969,0.0,0.938,0.969,1.0
+cities,lenient,195,1.0,nan,1.0,1.0,1.0
+cities,strict,195,1.0,nan,1.0,1.0,1.0
+daily,lenient,113,0.788,0.48,0.575,0.204,0.345
+daily,strict,113,0.876,0.652,0.752,0.204,0.257
+days,lenient,195,0.944,0.615,0.887,0.933,0.908
+days,strict,195,0.944,0.615,0.887,0.933,0.908
+hotel,lenient,195,1.0,nan,1.0,1.0,1.0
+hotel,strict,195,1.0,nan,1.0,1.0,1.0
+mention,lenient,389,0.828,0.277,0.656,0.792,0.949
+mention,strict,389,0.828,0.277,0.656,0.792,0.949
+PLAN (all checks),lenient,195,0.759,0.52,0.518,0.328,0.508
+PLAN (all checks),strict,195,0.795,0.579,0.59,0.328,0.462

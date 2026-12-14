@@ -17,6 +17,7 @@ DESIGNS = {
     "single": "Single agent (draft + self-revision)",
     "single_dbd": "Single agent, day by day",
     "pipeline": "Specialist pipeline (5 agents)",
+    "pipeline_dbd": "Specialist pipeline, day by day",
     "hub": "Supervisor hub (5 agents + supervisor)",
 }
 
@@ -60,7 +61,7 @@ class Router:
         # the decision rule pools medium and hard trips (see analysis/make_policy.py); quote what it used
         tiers = ("medium", "hard") if tier in ("medium", "hard") else ("easy",)
         pooled = {}
-        for d, cells in (mp.get("evidence") or {}).items():
+        for d, cells in (mp.get("evidence_core") or mp.get("evidence") or {}).items():
             got = [cells[t] for t in tiers if t in cells]
             n = sum(c["n"] for c in got)
             if n:
@@ -72,7 +73,7 @@ class Router:
             v, n, tok = pooled[design]
             o = others[0]
             scope = "medium and hard" if len(tiers) == 2 else "easy"
-            why += (f" On {scope} TripMate trips with {mp['label']} it produced valid plans in {v:.0%} of {n} runs, "
-                    f"vs. {pooled[o][0]:.0%} for {DESIGNS[o].lower()}, at equal compute "
+            why += (f" On the {scope} benchmark trips that every design ran with {mp['label']}, it produced valid "
+                    f"plans in {v:.0%} of {n} runs vs. {pooled[o][0]:.0%} for {DESIGNS[o].lower()} "
                     f"({tok:,.0f} vs. {pooled[o][2]:,.0f} tokens per run).")
         return Decision(design, True, why, rows)

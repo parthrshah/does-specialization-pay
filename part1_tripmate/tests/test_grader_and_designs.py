@@ -85,3 +85,46 @@ def test_output_cap_scale_and_truncation_flag():
     tr.add("a", 10, 5, 0.0, 0.1, truncated=True)
     tr.add("b", 10, 5, 0.0, 0.1)
     assert tr.truncated_calls == 1
+
+
+# ---------------- RQ6 factorial arms and the strict grader variant (Dec 14 2026)
+def test_pipeline_day_by_day_uses_specialists_then_chunks():
+    from core.graphs import run_pipeline_daybyday
+    tool_data = load_tool_data([TASKS["H01"]], EXP / "cache" / "tool_cache_mock.json")["H01"]
+    ctx = _ctx()
+    out = run_pipeline_daybyday(ctx, TASKS["H01"]["request"], tool_data, days=7)
+    calls = [c["agent"] for c in ctx.llm.tracker.calls]
+    assert calls[:3] == ["flight_agent", "hotel_agent", "weather_agent"]
+    assert calls[3:] == ["itinerary_agent"] * 4 + ["final_agent"]   # outline + 3 chunks, then the frame
+    assert out["iterations"] == 2 + 3 and "## 5. Day-by-Day Itinerary" in out["final_plan"]
+
+
+def test_one_call_controls_add_exactly_one_instruction():
+    from core import prompts
+    from core.graphs import _with_extra
+    assert _with_extra(prompts.FINAL_FORMAT, "") == prompts.FINAL_FORMAT
+    assert _with_extra(prompts.FINAL_FORMAT, prompts.EVERY_DAY_SENTENCE).endswith(prompts.EVERY_DAY_SENTENCE + "\n")
+    assert prompts.EVERY_DAY_SENTENCE in prompts.SINGLE_DAYS_USER.template.replace("\n", " ")
+
+
+def test_restated_rule_lines_cannot_satisfy_a_check():
+    task = {"days": 2, "cities": ["Rome"], "budget_usd": 1000, "must_mention": ["vegetarian"]}
+    head = ('```json\n{"days": 2, "cities": ["Rome"], "total_cost_usd": 900, "hotels": ["Hotel X"]}\n```\n'
+            "## 5. Day-by-Day Itinerary\n")
+    stuffed = head + "### Day 1\nRules for today: vegetarian food\nPasta lunch.\n### Day 2\nRules for today: vegetarian\nPizza.\n"
+    real = head + "### Day 1\nVegetarian pasta lunch.\n### Day 2\nVegetarian pizza.\n"
+    assert constraint_results(stuffed, task)["daily:vegetarian"] is False
+    assert constraint_results(real, task)["daily:vegetarian"] is True
+
+
+def test_strict_grader_closes_both_audit_gaps():
+    task = {"days": 2, "cities": ["Rome"], "budget_usd": 1000, "must_mention": ["vegetarian"]}
+    head = ('```json\n{"days": 2, "cities": ["Rome"], "total_cost_usd": 900, "hotels": ["Hotel X"]}\n```\n'
+            "## 5. Day-by-Day Itinerary\n")
+    # the last day lacks the rule, but the recommendations section after it mentions it
+    plan = head + ("### Day 1\nVegetarian lunch at Da Mario near the Pantheon.\n### Day 2\nFly home after breakfast.\n"
+                   "## 7. Final Recommendations\nLook for vegetarian menus.\n")
+    assert check_plan(plan, task)["valid_plan"] == 1                    # reported grader (lenient boundary)
+    assert check_plan(plan, task, strict=True)["valid_plan"] == 0       # strict: day 2 ends at the heading
+    empty = head + "### Day 1\n### Day 2\n vegetarian"
+    assert check_plan(empty, task, strict=True)["valid_plan"] == 0      # empty days fail

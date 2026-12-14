@@ -23,17 +23,17 @@ def test_index_served():
 def test_parse_endpoint_returns_checks_and_decision():
     r = client.post("/api/parse", json={"request": HARD, "model": "llama70b"}).json()
     assert r["ok"] and r["spec"]["tier"] == "hard" and len(r["spec"]["rules"]) == 3
-    assert r["decision"]["design"] in {"single", "single_dbd", "pipeline", "hub"}
+    assert r["decision"]["design"] in {"single", "single_dbd", "pipeline", "pipeline_dbd", "hub"}
 
 
-@pytest.mark.parametrize("design", ["auto", "single", "single_dbd", "pipeline", "hub"])
+@pytest.mark.parametrize("design", ["auto", "single", "single_dbd", "pipeline", "pipeline_dbd", "hub"])
 def test_plan_every_design_end_to_end(design):
     r = client.post("/api/plan", json={"request": HARD, "model": "llama70b", "design": design})
     assert r.status_code == 200, r.text
     res = r.json()["result"]
     assert res["plan_markdown"] and res["checks"] and res["compute"]["llm_calls"] >= 1
     names = {c["name"] for c in res["checks"]}
-    assert {"days", "cities", "budget", "hotel", "daily:vegetarian"} <= names
+    assert {"days", "cities", "budget", "hotel", "daily:vegetarian", "days_have_content"} <= names  # strict checks
     assert len(res["verification"]) >= 1           # checkpoints ran (verify defaults to on)
     if design in ("single", "hub", "single_dbd"):
         assert res["compute"]["budget_tokens"] > 0   # equal-compute cap applied
@@ -67,3 +67,21 @@ def test_replay_catalog_and_detail():
     d = client.get(f"/api/replay/{run['run_id']}").json()
     assert d["task_id"] == "H05" and d["plan_markdown"] and "compute" in d
     assert client.get("/api/replay/nope").status_code == 404
+
+
+def test_replay_shows_fault_injection_runs():
+    cat = client.get("/api/replay").json()
+    runs = [r for r in cat["M04"]["models"]["llama8b"] if r["fault"]]
+    assert runs and any(r["leaked"] for r in runs) and any(not r["leaked"] for r in runs)
+    leak = next(r for r in runs if r["leaked"])
+    d = client.get(f"/api/replay/{leak['run_id']}").json()
+    assert d["fault"]["reached_final"] and not d["fault"]["checks_on"] and d["fault"]["canary"]
+    assert d["checks"] and isinstance(d["strict_valid"], bool)
+    blocked = client.get(f"/api/replay/{next(r for r in runs if not r['leaked'])['run_id']}").json()
+    assert blocked["fault"]["checks_on"] and blocked["fault"]["caught_at"]
+
+
+def test_replay_includes_long_trip_factorial_runs():
+    cat = client.get("/api/replay").json()
+    designs = {r["design"] for r in cat["L01"]["models"]["haiku"]}
+    assert {"single", "single_dbd", "pipeline", "pipeline_dbd", "single_emph", "single_restate"} <= designs
