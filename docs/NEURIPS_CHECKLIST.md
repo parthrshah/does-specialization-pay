@@ -11,7 +11,7 @@ Teams Beat a Single Agent* (CS 6180 final report, Team 46). Section numbers refe
 | 4 | Experimental results reproducible? | Yes | §3 and Appendix A give designs, budgets, caps, seeds and commands; `make analysis` regenerates every number from the released logs. |
 | 5 | Open access to data and code? | Yes | Whole repository (code, configs, tasks, every plan and episode log, grades, analysis). The TravelPlanner database is downloaded by `python -m parity download` (CC BY 4.0). |
 | 6 | Experimental settings specified? | Yes | §3, Appendix A, `part1_tripmate/experiments/config.py`, `part2_travelplanner/configs/`. |
-| 7 | Statistical significance reported? | Yes | Exact McNemar / sign tests, Holm within pre-declared families, Wilson, BCa and paired-bootstrap CIs (unit: trip or query; clustering by trip), GEE robustness models; §3.4, Tables 2–3, Fig. 2–5. |
+| 7 | Statistical significance reported? | Yes | Exact McNemar / sign tests, Holm within pre-declared families, Wilson, BCa and paired-bootstrap CIs (unit: trip or query; clustering by trip), GEE robustness models; §3.4, Table 2, Fig. 3 and 5–8. |
 | 8 | Compute resources reported? | Yes | Appendix A: dollars per part, runs, retries included; tokens and calls per arm in Table 2 and `results/`. No GPUs. |
 | 9 | NeurIPS Code of Ethics followed? | Yes | No human subjects, no personal data; synthetic trip requests. |
 | 10 | Broader impacts discussed? | Yes | §5 (misleading plans with invented entities; deterministic checks as mitigation). |

@@ -319,3 +319,39 @@ Secondary: single_kall on L01-L12 against single and single_dbd.
 
 **Cost caps (runner --max-spend).** RQ8b $1.00, RQ9b $0.40, RQ11 $0.60, RQ10 $13.50; total at most
 $15.50 of the $20 approved.
+
+### Outcomes of Amendment 8: RQ8b, RQ9b, RQ11 and RQ10 (recorded 2026-12-14 17:45 UTC, after those runs and after the papers were written; 336 runs, 0 errors, $14.60 of the $15.50 cap)
+Runs took place between 16:15:08 and 16:38:46 UTC on 2026-12-14. Numbers are read from
+`results/journal/*.csv`, which `make journal-data` rebuilds from the raw result files.
+* **R8 met (RQ8b, new trips L13-L24).** valid(single_kall) - valid(single) = +47.2 points (95% CI +33.3
+  to +61.1; 11 trips better, 0 worse; sign test p = 0.001) with the reported grader and +69.4 (+55.6 to
+  +83.3; 12-0) with the strict grader. All days in one call after a skeleton call gave 88.9% valid plans
+  (strict 83.3%) at 14.5k tokens per plan, against 41.7% (13.9%) at 23.4k for the whole plan in one call.
+  Other arms, reported / strict: 1 day per call 97.2 / 75.0, 3 days 94.4 / 94.4, 5 days 97.2 / 97.2,
+  7 days 86.1 / 83.3.
+* **R9 met (RQ9b, new trips).** valid(single_dbd) - valid(single_conv) = 0.0 points (95% CI -11.1 to
+  +11.1); the difference is below 10 points and the CI excludes 20. single_conv: 94.4% valid at 71.7k
+  tokens per plan (2.67x single_dbd), so the no-reset arm remains a mechanism probe outside the
+  equal-compute rule.
+* **RQ11: P-spec supported.** With the departure-day sentence, the last day states the daily rule in
+  94.4% of one-call plans (trip-cluster 95% CI 87.5 to 100; the point estimate meets the >= 90% rule,
+  the lower bound does not), against 34.7% without it; ordinary days 95.1%. Valid plans: 77.8% reported
+  and 76.4% strict, against 40.3% and 11.1% for the one-call agent (+37.5 points, CI +23.6 to +50.0,
+  20-1; strict +65.3, CI +52.8 to +77.8, 22-0). Day by day stays ahead of the repaired one-call prompt:
+  +19.4 points (CI +9.7 to +30.6; 11-0; p = 0.001) reported and +20.8 (+11.1 to +31.9; 11-0) strict.
+* **RQ10 (Claude Sonnet 5.5, 24 trips, one run per cell).** Valid plans, reported (strict): single 9/24
+  (4/24), single_dbd 23/24 (23/24), pipeline 9/24 (8/24), pipeline_dbd 24/24 (24/24).
+  * S10a supported: decomposition main effect +60.4 points (95% CI +45.8 to +75.0; 20 trips better,
+    0 worse; Holm p < 0.001). On the 12 new trips alone: +66.7 (CI +45.8 to +87.5; 10-0; p = 0.002).
+  * S10b: roles main effect +2.1 points (95% CI -10.4 to +14.6) with the reported grader: no benefit,
+    and the CI is inside +/-15. With the strict grader +10.4 (0.0 to +20.8): not inside +/-15, so
+    equivalence is not claimed.
+  * S10c: pipeline_dbd - single_dbd = +4.2 points (95% CI 0.0 to +12.5; 1 trip better, 0 worse) with
+    the reported and the structural grader.
+  * Secondary (L01-L12): single_kall 11/12 valid; single_kall - single = +41.7 points (CI +16.7 to
+    +66.7; 5-0; p = 0.0625) reported and +66.7 (+41.7 to +91.7; 8-0; p = 0.008) strict.
+* **Cost.** RQ8b $0.74 of $1.00, RQ9b $0.23 of $0.40, RQ11 $0.37 of $0.60, RQ10 $13.27 of $13.50.
+* **Status of these results.** RQ8b and RQ9b had replication criteria fixed in advance; RQ11 had a
+  decision rule fixed in advance; in RQ10 half of the single-agent cells (L01-L12, from RQ7) had been
+  seen before the amendment, which is why the new-trip estimate is reported next to the 24-trip one.
+  The pooled 24-trip estimates for RQ8 and RQ9 are descriptive.

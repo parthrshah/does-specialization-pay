@@ -14,7 +14,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
-from figures_journal import C, J, f, grid, rows  # noqa: E402
+from figures_journal import C, J, P2, f, grid, rows  # noqa: E402
 
 FIG = Path(__file__).resolve().parents[1] / "paper" / "figures"
 
@@ -146,7 +146,66 @@ def fig_lastday():
     save(fig, "cf_lastday")
 
 
+# ------------------------------------------------------------------ cost against quality (compact)
+def fig_cost():
+    c = [r for r in rows(J / "cost_tripmate.csv") if r["experiment"].startswith("TripMate long trips")
+         and r["arm"] not in ("single_conv", "single_lastday")]
+    fig, (ax, bx) = plt.subplots(1, 2, figsize=(5.6, 1.72), gridspec_kw={"width_ratios": [1.25, 1]})
+    lab = {"single": "one call", "single_emph": "+ EVERY-day line", "single_restate": "+ rules restated",
+           "pipeline": "team, one call", "pipeline_dbd": "team, 3 days/call"}
+    chunk = {"single_kall": "all", "single_k7": "7", "single_k5": "5", "single_dbd": "3", "single_k1": "1"}
+    for r in c:
+        a = r["arm"]
+        fam = "team" if a.startswith("pipeline") else ("chunked" if a in chunk else "single")
+        x, y1, y0 = 100 * f(r["cost_usd"]), 100 * f(r["valid_g1"]), 100 * f(r["valid_g0"])
+        ax.plot([x, x], [y1, y0], color=C[fam], lw=0.7, alpha=0.6)
+        ax.plot(x, y0, "o", mfc="white", mec=C[fam], mew=1.0, ms=3.6)
+        ax.plot(x, y1, "s" if fam == "team" else "o", color=C[fam], ms=4.4)
+        if a in chunk:
+            ax.text(x, min(y0, y1) - 6, chunk[a], fontsize=6.0, va="top", ha="center", color=C["chunked"], fontweight="bold")
+        elif a == "pipeline_dbd":
+            ax.text(x, y1 - 9, lab[a], fontsize=5.8, va="top", ha="center", color=C["ink"])
+        else:
+            dy = {"single": -7, "pipeline": 5, "single_emph": 0, "single_restate": 0}[a]
+            ax.text(x + 0.02, y1 + dy, " " + lab[a], fontsize=5.8, va="center", ha="left", color=C["ink"])
+    ax.text(0.215, 108, "skeleton call, then N days per call:", fontsize=6.0, color=C["chunked"], va="center", ha="left")
+    ax.set_xlabel("Cost per plan (US cents, Claude Haiku 5.5)", fontsize=6.6)
+    ax.set_ylabel("Valid plans (%)", fontsize=6.8)
+    ax.set_ylim(-6, 116)
+    ax.set_yticks([0, 25, 50, 75, 100])
+    ax.set_xlim(0.2, 1.08)
+    ax.tick_params(labelsize=6.3)
+    ax.set_title("(a) TripMate, 24 long trips", fontsize=7.0)
+    h = [plt.Line2D([], [], marker="o", color=C["muted"], ls="none", ms=4.4, label="strict grader"),
+         plt.Line2D([], [], marker="o", mfc="white", mec=C["muted"], ls="none", ms=3.6, label="reported grader")]
+    ax.legend(handles=h, loc="lower right", fontsize=5.8, handletextpad=0.2, borderaxespad=0.2)
+    grid(ax)
+    cq = rows(P2 / "main" / "cost_quality.csv")
+    names = {"single": "single agent", "sequential": "sequential team", "supervisor": "supervisor hub",
+             "supervisor_verify": "hub + LLM verifier"}
+    col = {"single": C["single"], "sequential": C["team"], "supervisor": C["hub"], "supervisor_verify": C["verify"]}
+    for r in cq:
+        mk = "o" if "haiku" in r["model"] else "^"
+        x, y = 100 * f(r["cost_usd_mean"]), 100 * f(r["final_pass"])
+        bx.plot([x, x], [100 * f(r["fpr_ci_low"]), 100 * f(r["fpr_ci_high"])], color=col[r["condition"]], lw=0.7)
+        bx.plot(x, y, mk, color=col[r["condition"]], ms=4.8)
+    for cond in names:
+        bx.plot([], [], "s", color=col[cond], ms=4.4, label=names[cond])
+    bx.plot([], [], "o", color=C["muted"], ms=4.4, label="Claude Haiku 5.5")
+    bx.plot([], [], "^", color=C["muted"], ms=4.4, label="Claude Sonnet 5.5")
+    bx.set_xscale("log")
+    bx.set_xlabel("Cost per plan (US cents, log scale)", fontsize=6.6)
+    bx.set_ylabel("Final pass (%)", fontsize=6.8)
+    bx.set_title("(b) TravelPlanner, 180 queries", fontsize=7.0)
+    bx.set_ylim(55, 100)
+    bx.tick_params(labelsize=6.3)
+    bx.legend(loc="center left", fontsize=5.8, bbox_to_anchor=(1.02, 0.5), handletextpad=0.2, labelspacing=0.35)
+    grid(bx)
+    fig.subplots_adjust(left=0.075, right=0.80, bottom=0.2, top=0.9, wspace=0.3)
+    save(fig, "cf_cost")
+
+
 if __name__ == "__main__":
-    for fn in (fig_factorial, fig_lastday):
+    for fn in (fig_factorial, fig_lastday, fig_cost):
         fn()
         print("ok", fn.__name__)
