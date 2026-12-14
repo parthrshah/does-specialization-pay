@@ -78,7 +78,7 @@
 \toprule
 Finding & Key evidence & \S \\
 \midrule
-\textbf{1. The verdict depends on the regime.} & TravelPlanner (Claude): single 77.8\% / 95.0\% vs.\ teams 65.6--87.2\%, at 1.5--4.1$\times$ lower cost. TripMate (Llama): team 96.7\% vs.\ single 66.7--76.7\%. & \ref{sec:regime} \\
+\textbf{1. The verdict depends on the regime.} & TravelPlanner (Claude): single 77.8\% / 95.0\% vs.\ teams 65.6--87.2\%; teams cost 1.5--4.1$\times$ as much. TripMate (Llama): team 96.7\% vs.\ single 66.7--76.7\%. & \ref{sec:regime} \\
 \textbf{2. Decomposition, not budget or roles, explains the edge.} & 5$\times$ the budget: no gain. Factorial, 24 long trips: decomposition \num{c_pooled_g0_dec_0}\pp\ (\num{c_pooled_g0_dec_wl}), roles \num{c_pooled_g0_roles_0}\pp; Claude Sonnet \num{sc_all_g0_dec_0} vs.\ \num{sc_all_g0_roles_0}\pp. & \ref{sec:mech} \\
 \textbf{3. One dedicated writing call does the work.} & All days in one extra call: \num{kp_share_call_g0}\% of the gain at \num{kp_tokratio_kall_single}$\times$ the tokens. No context reset needed (\num{kp_single_conv_g0}\% vs.\ \num{kp_single_dbd_g0}\% valid). & \ref{sec:unit} \\
 \textbf{4. One-call plans drop rules on the last day.} & Daily rule stated on \num{an_single_ord}\% of ordinary days vs.\ \num{an_single_last}\% of last days; one departure-day sentence lifts the last day to \num{ld_lastday_last_0}\%. & \ref{sec:lastday} \\
@@ -247,7 +247,7 @@ RQ3 & Does one planted false fact reach the plan? & pipeline, check points off o
 \end{figure}
 
 \textbf{Roles $\times$ decomposition: decomposition matters, roles do not} (Fig.~\ref{fig:mechanism}). The pre-specified factorial crosses one generalist vs.\ five specialists with one call vs.\ three days per call on 12 long trips (RQ6) and 12 new ones (RQ6b). Decomposition adds \num{c_rq6_g0_dec}\pp\ in RQ6 (\num{c_rq6_g0_dec_wl}; Holm \num{c_rq6_g0_dec_holme}) and \num{c_rq6b_g0_dec}\pp\ in RQ6b (\num{c_rq6b_g0_dec_wl}). Pooled, decomposition adds \num{c_pooled_g0_dec}\pp\ (CI \num{c_pooled_g0_dec_ci}) and roles \num{c_pooled_g0_roles}\pp\ (CI \num{c_pooled_g0_roles_ci}): no benefit, although equivalence within $\pm15$\pp\ is not established. A stronger model still needs decomposition: Claude Sonnet~5.5 (RQ10) writes \num{sf_all_g0_single_k} valid long plans in one call as a single agent and \num{sf_all_g0_pipeline_k} as a team, but \num{sf_all_g0_single_dbd_k} and \num{sf_all_g0_pipeline_dbd_k} day by day (decomposition \num{sc_all_g0_dec}\pp, \num{sc_all_g0_dec_wl}, Holm \num{sc_all_g0_dec_holme}; roles \num{sc_all_g0_roles}\pp).
-\textbf{Wording alone is not the cause.} Adding the ``EVERY day'' sentence to one call gives \num{f_pooled_g0_single_emph}\% valid plans and restating the rules under every day \num{f_pooled_g0_single_restate}\%; both stay \num{c_pooled_g0_dbd_emph_0} and \num{c_pooled_g0_dbd_rest_0}\pp\ below day by day (\num{c_pooled_g0_dbd_emph_wl}, \num{c_pooled_g0_dbd_rest_wl}).
+\textbf{Wording alone is not the cause.} Adding the ``EVERY day'' sentence to one call gives \num{f_pooled_g0_single_emph}\% valid plans and restating the rules under every day \num{f_pooled_g0_single_restate}\%; day by day leads them by \num{c_pooled_g0_dbd_emph_0} and \num{c_pooled_g0_dbd_rest_0}\pp\ (\num{c_pooled_g0_dbd_emph_wl}, \num{c_pooled_g0_dbd_rest_wl}).
 
 \begin{figure}[t]
   \centering
@@ -304,7 +304,7 @@ RQ3 & Does one planted false fact reach the plan? & pipeline, check points off o
 \label{sec:validity}
 \textbf{Degenerate plans exposed two grader weaknesses.} Following Zhu et al.~\cite{zhu2025abc} we graded up to eight corrupted plans per trip (39 trips). Empty, echoed and keyword-stuffed plans with an invented hotel fail; but on the five easy trips a summary with empty day headings passes, and a missing food word on the last day goes unnoticed (23/23 trips). A keyword-stuffed plan with a real hotel passes (39/39): presence checks cannot judge quality.
 \textbf{Three stricter graders reverse nothing} (Table~\ref{tab:robustj}). The strict grader fixes both weaknesses and changes \num{n_changed_g1} of \num{n_part1} verdicts (\num{pct_changed_g1}\%); decomposition grows under it, and the Llama team advantage shrinks ($+$17\pp, $p=0.039$). The pre-specified grader remains primary.
-\textbf{An LLM judge keeps the ordering.} Claude Sonnet~5.5 judged each requirement on 200 stratified plans (195 parsable): agreement is 75.9\% with our grader ($\kappa=0.52$) and 79.5\% with the strict one ($\kappa=0.58$). It is stricter (33\% vs.\ 51\% pass), so our absolute rates are upper bounds, but its stratum-weighted rates rank the designs the same way (day by day 37\% vs.\ 25--26\% for one-call designs on Haiku).
+\textbf{An LLM judge keeps the ordering.} Claude Sonnet~5.5 judged each requirement on 200 stratified plans (195 parsable): agreement is 75.9\% with our grader ($\kappa=0.52$) and 79.5\% with the strict one ($\kappa=0.58$). It is stricter (33\% vs.\ 51\% pass), so our absolute rates are likely optimistic, but its stratum-weighted rates rank the designs the same way (day by day 37\% vs.\ 25--26\% for one-call designs on Haiku).
 
 \input{journal/tables/tab_robust_course}
 
