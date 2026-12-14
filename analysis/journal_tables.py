@@ -435,8 +435,7 @@ def tab_chunks():
     L = [r"\begin{table}[t]", r"\centering\small", r"\setlength{\tabcolsep}{4pt}",
          r"\caption{\textbf{How small must the writing unit be, and is the context reset needed? (RQ8, RQ9 and their "
          r"replications).} Single agent on the " + str(n_tr) + r" long trips (Claude Haiku~5.5, 3 repeats per trip and "
-         r"arm). Every day-by-day arm starts with one skeleton call. In the one-conversation arm all calls form one "
-         r"conversation, so the tool data and every earlier day stay in context. Valid plans with Wilson 95\% intervals; "
+         r"arm). Valid plans with Wilson 95\% intervals; "
          r"day-level compliance as in Table~\ref{tab:retention}.}",
          r"\label{tab:chunks}", r"\begin{tabular}{@{}lrrrccrr@{}}", r"\toprule",
          r"Days written per call & Runs & Calls & Tokens & Valid, reported (\%) & Valid, strict (\%) & Ordinary days & Last day \\",
@@ -467,10 +466,9 @@ def tab_sonnet():
             "single_kall": "Single agent, skeleton then all days"}
     L = [r"\begin{table}[t]", r"\centering\small", r"\setlength{\tabcolsep}{4pt}",
          r"\caption{\textbf{Roles $\times$ decomposition on Claude Sonnet~5.5 (RQ10; 24 long trips, one run per trip and "
-         r"arm).} Top: valid plans as count and \% (Wilson 95\% interval). The single-agent rows for trips L01--L12 are "
-         r"the RQ7 runs; the all-days arm ran on L01--L12 only. Last day: plans whose last day states the daily rule. "
-         r"Bottom: contrasts over the 24 trips in points with paired bootstrap 95\% intervals, trips better--worse and "
-         r"the exact sign test (Holm-adjusted $p$ in parentheses for the confirmatory family S10a--S10c).}",
+         r"arm).} Top: valid plans, count and \% (Wilson 95\% interval); single-agent rows for L01--L12 are the RQ7 "
+         r"runs; the all-days arm ran on L01--L12 only; last day: plans whose last day states the daily rule. Bottom: "
+         r"contrasts in points (paired bootstrap 95\% interval), trips better--worse, exact sign test (Holm $p$ for S10a--S10c).}",
          r"\label{tab:sonnet}", r"\begin{tabular}{@{}lrllrrr@{}}", r"\toprule",
          r"Design & Runs & Valid, reported & Valid, strict & Last day & Tokens & USD \\", r"\midrule"]
     for a in ("single", "single_dbd", "pipeline", "pipeline_dbd", "single_kall"):
@@ -785,10 +783,9 @@ def extra():
         M[key + "_n"], M[key + "_leak"], M[key + "_pct"] = r["truncated_outputs"], r["planted_fact_passed"], pct(r["share"])
         M[key + "_intact_n"], M[key + "_intact_leak"] = r["intact_outputs"], r["intact_passed"]
     L = [r"\begin{table}[t]", r"\centering\small",
-         r"\caption{\textbf{Fail-open versus fail-closed checkpoints (deterministic test, no model calls).} A specialist "
-         r"output is cut off at 19 points (5\% to 95\% of its length) for every benchmark trip, the planted fact is "
-         r"inserted by the same code as in RQ3, and the checkpoint is run in the mode used in the experiments (an output "
-         r"that cannot be parsed is passed on) and in a fail-closed mode (it is withheld or replaced by the tool data).}",
+         r"\caption{\textbf{Fail-open versus fail-closed checkpoints (deterministic test, no model calls).} Specialist "
+         r"outputs cut off at 19 points (5\% to 95\% of their length) for every benchmark trip, with the RQ3 planted fact. "
+         r"Fail-open (as run): an unparsable output is passed on; fail-closed: it is withheld or replaced by the tool data.}",
          r"\label{tab:failclosed}", r"\begin{tabular}{@{}llrrr@{}}", r"\toprule",
          r"Checkpoint & Mode & Cut-off outputs & Planted fact passed on & Intact outputs: passed on \\", r"\midrule"]
     for r in fz:

@@ -51,8 +51,14 @@ We thank Ryan Rad (Northeastern University) for supervising this project and for
 \bibliographystyle{tmlr}
 
 \appendix
+% Appendix float placement: allow more floats per text page and pack float pages from the top.
+\setcounter{topnumber}{4}\setcounter{bottomnumber}{3}\setcounter{totalnumber}{6}
+\renewcommand{\topfraction}{0.95}\renewcommand{\bottomfraction}{0.9}
+\renewcommand{\textfraction}{0.05}\renewcommand{\floatpagefraction}{0.8}
+\makeatletter\setlength{\@fptop}{0pt}\setlength{\@fpsep}{12pt plus 4pt}\setlength{\@fpbot}{0pt plus 1fil}\makeatother
 \input{sec/09_appendix}
 \input{sec/09c_details}
 \input{sec/09d_results}
+\input{sec/09e_repro}
 
 \end{document}

@@ -415,7 +415,7 @@ def fig_speccurve():
         if r["effect"] not in effects:
             effects.append(r["effect"])
     sizes = [sum(1 for r in s if r["effect"] == e) for e in effects]
-    fig, axes = plt.subplots(len(effects), 1, figsize=(6.5, 0.125 * sum(sizes) + 1.3), sharex=True,
+    fig, axes = plt.subplots(len(effects), 1, figsize=(6.5, 0.105 * sum(sizes) + 1.3), sharex=True,
                              gridspec_kw={"height_ratios": sizes, "hspace": 0.22})
     gcol = {"g0": C["ink"], "g1": C["team"], "g2": C["hub"]}
     gmk = {"g0": "o", "g1": "s", "g2": "^"}
