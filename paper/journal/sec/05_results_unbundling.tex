@@ -2,7 +2,7 @@
 \section{Taking the team apart}
 \label{sec:unbundle}
 
-This section uses 24 long trips (10 to 14 days, three or four cities, three requirements including a daily food rule), Claude Haiku~5.5 with output caps $\times3$, and three repeats per trip and arm unless stated. Hypotheses, decision rules and every cell are in Appendix~\ref{app:results}.
+This section uses 24 long trips (10 to 14 days, three or four cities, three requirements including a daily food rule), Claude Haiku~5.5 with output caps $\times3$, and three repeats per trip and arm unless stated. Each subsection removes one rival explanation of the decomposition effect: specialist roles, prompt wording, the number of calls, context length and model capability. Hypotheses and every cell: Appendix~\ref{app:results}.
 
 \subsection{Roles $\times$ output decomposition}
 \label{sec:factorial}
@@ -39,7 +39,7 @@ The day-by-day calls end with a sentence the one-call prompt lacks (``Respect ev
   \label{fig:chunks}
 \end{figure}
 
-RQ8 writes the days 1, 3, 5 or 7 per call, or all in one call, after the skeleton (Figure~\ref{fig:chunks}, Table~\ref{tab:chunks}). \emph{One separate call is most of the effect}: all days in one extra call give \num{kp_single_kall_g0}\% valid plans against \num{kp_single_g0}\% for the whole plan in one call (\num{kpc_g0_kall_one}\pp, CI \num{kpc_g0_kall_one_ci}), replicated on the new trips by the criterion fixed in advance, at \num{kp_tokratio_kall_single} times the one-call agent's tokens; this recovers \num{kp_share_call_g0}\% of the gain of three days per call. Smaller units add \num{kpc_g0_dbd_kall_0} (reported grader) to \num{kpc_g1_dbd_kall_0}\pp\ (strict). One day per call is worse under the strict grader (\num{kp_single_k1_g1}\%), because stitching many pieces duplicates or empties day headings, and costs \num{kp_tokratio_k1_dbd} times the tokens. The interior optimum has the shape that a trade between context and boundary costs predicts \citep{anchan2026attentiontax}.
+RQ8 writes the days 1, 3, 5 or 7 per call, or all in one call, after the skeleton (Figure~\ref{fig:chunks}, Table~\ref{tab:chunks}). \emph{One separate call is most of the effect}: all days in one extra call give \num{kp_single_kall_g0}\% valid plans against \num{kp_single_g0}\% for the whole plan in one call (\num{kpc_g0_kall_one}\pp, CI \num{kpc_g0_kall_one_ci}), replicated on the new trips by the criterion fixed in advance, at \num{kp_tokratio_kall_single} times the one-call agent's tokens; this recovers \num{kp_share_call_g0}\% of the gain of three days per call. Smaller units add \num{kpc_g0_dbd_kall_0} (reported grader) to \num{kpc_g1_dbd_kall_0}\pp\ (strict). One day per call is worse under the strict grader (\num{kp_single_k1_g1}\%), because stitching many pieces duplicates or empties day headings, and costs \num{kp_tokratio_k1_dbd} times the tokens. The interior optimum fits the context--boundary trade-off of \citet{anchan2026attentiontax}.
 
 \subsection{Is the context reset needed?}
 \label{sec:reset}
