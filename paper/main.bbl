@@ -43,17 +43,6 @@ J.~Xu, A.~Koesdwiady, S.~Bei, {\em et~al.}, ``Rethinking the value of
   multi-agent workflow: A strong single agent baseline,'' {\em arXiv preprint
   arXiv:2601.12307}, 2026.
 
-\bibitem{kapoor2025agents}
-S.~Kapoor, B.~Stroebl, Z.~S. Siegel, N.~Nadgir, and A.~Narayanan, ``{AI} agents
-  that matter,'' {\em Transactions on Machine Learning Research}, 2025.
-
-\bibitem{kim2026capable}
-Y.~Kim, K.~Gu, C.~Park, {\em et~al.}, ``Capable language models can outgrow the
-  benefits of collaboration,'' {\em Nature Machine Intelligence}, vol.~8,
-  no.~7, pp.~1157--1172, 2026.
-\newblock Preprint: Towards a Science of Scaling Agent Systems,
-  arXiv:2512.08296.
-
 \bibitem{anchan2026attentiontax}
 A.~Anchan and N.~Sen, ``Attention tax, handoff tax: A stylised model of when
   multi-agent {LLM} systems help,'' {\em arXiv preprint arXiv:2610.06069},
@@ -63,10 +52,21 @@ A.~Anchan and N.~Sen, ``Attention tax, handoff tax: A stylised model of when
 P.~Jwalapuram, H.~Lin, C.~Li, {\em et~al.}, ``The illusion of multi-agent
   advantage,'' {\em arXiv preprint arXiv:2606.13003}, 2026.
 
+\bibitem{kim2026capable}
+Y.~Kim, K.~Gu, C.~Park, {\em et~al.}, ``Capable language models can outgrow the
+  benefits of collaboration,'' {\em Nature Machine Intelligence}, vol.~8,
+  no.~7, pp.~1157--1172, 2026.
+\newblock Preprint: Towards a Science of Scaling Agent Systems,
+  arXiv:2512.08296.
+
 \bibitem{yang2026dualcontrol}
 E.~Yang and X.~Shi, ``Does multi-agent collaboration pay when agents serve
   users? {T}esting agent scaling in dual-control settings,'' {\em arXiv
   preprint arXiv:2610.27655}, 2026.
+
+\bibitem{kapoor2025agents}
+S.~Kapoor, B.~Stroebl, Z.~S. Siegel, N.~Nadgir, and A.~Narayanan, ``{AI} agents
+  that matter,'' {\em Transactions on Machine Learning Research}, 2025.
 
 \bibitem{yang2026beyondlabor}
 C.-H. Yang, X.~Li, R.~Thakur, and F.~Yan, ``Beyond division of labor: How roles

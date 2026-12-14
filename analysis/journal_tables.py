@@ -619,6 +619,7 @@ def tab_robust():
          r"Contrast & \textbf{Reported} & \textbf{Strict} & \textbf{Structural} & \textbf{Departure exempt} \\",
          r"\midrule"]
     out = []
+    rowlines = []
     for i, (label, fn) in enumerate(specs):
         cells = []
         for g in js.GRADERS:
@@ -632,10 +633,27 @@ def tab_robust():
             out.append({"contrast": label, "grader": g, **{kk: c[kk] for kk in ("trips", "diff", "lo", "hi", "better", "worse", "ties", "p", "perm_p")}})
             contrast_macros(f"rb_{i}_{g}", c)
         L.append(f"{label} & " + " & ".join(cells) + r" \\")
+        rowlines.append(f"{label} & " + " & ".join(cells) + r" \\")
         if i in (2, 6, 9):
             L.append(r"\addlinespace")
     L += [r"\bottomrule", r"\end{tabular}", r"\end{table}"]
     w("tab_robustj.tex", L)
+    # compact variant for the 12-page course report: the contrasts its text relies on
+    C = [r"\begin{table}[t]", r"\centering\footnotesize", r"\setlength{\tabcolsep}{4pt}",
+         r"\caption{\textbf{No conclusion changes under four graders.} Points with paired bootstrap 95\% "
+         r"intervals over trips. \emph{Reported}: fixed before the experiments; \emph{Strict}: a day ends at the next "
+         r"heading and must have content; \emph{Structural}: day count from the headings; \emph{Departure exempt}: "
+         r"the last day need not state the rule. ``Long'': Claude Haiku~5.5, 24 long trips. Sign test: "
+         r"$^{*}p<0.05$, $^{**}p<0.01$, $^{***}p<0.001$.}",
+         r"\label{tab:robustj}", r"\begin{tabular}{@{}lllll@{}}", r"\toprule",
+         r"Contrast & \textbf{Reported} & \textbf{Strict} & \textbf{Structural} & \textbf{Departure exempt} \\",
+         r"\midrule"]
+    for k, i in enumerate((0, 1, 3, 4, 5, 7, 9, 10)):
+        C.append(rowlines[i])
+        if k in (1, 4):
+            C.append(r"\addlinespace")
+    C += [r"\bottomrule", r"\end{tabular}", r"\end{table}"]
+    w("tab_robust_course.tex", C)
     js.OUT.mkdir(parents=True, exist_ok=True)
     js.write("robustness_four_graders.csv", out)
 

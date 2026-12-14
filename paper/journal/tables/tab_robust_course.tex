@@ -1,0 +1,23 @@
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{\textbf{No conclusion changes under four graders.} Points with paired bootstrap 95\% intervals over trips. \emph{Reported}: fixed before the experiments; \emph{Strict}: a day ends at the next heading and must have content; \emph{Structural}: day count from the headings; \emph{Departure exempt}: the last day need not state the rule. ``Long'': Claude Haiku~5.5, 24 long trips. Sign test: $^{*}p<0.05$, $^{**}p<0.01$, $^{***}p<0.001$.}
+\label{tab:robustj}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Contrast & \textbf{Reported} & \textbf{Strict} & \textbf{Structural} & \textbf{Departure exempt} \\
+\midrule
+RQ1: team $-$ single, Llama 8B + 70B & $+$25\,{\scriptsize[$+$10, $+$40]}$^{*}$ & $+$17\,{\scriptsize[$+$2, $+$32]}$^{*}$ & $+$15\,{\scriptsize[$+$0, $+$30]} & $+$23\,{\scriptsize[$+$10, $+$38]}$^{*}$ \\
+RQ4: day by day $-$ one call, 8B + Haiku & $+$30\,{\scriptsize[$+$15, $+$48]}$^{**}$ & $+$35\,{\scriptsize[$+$18, $+$55]}$^{**}$ & $+$38\,{\scriptsize[$+$20, $+$57]}$^{**}$ & $+$30\,{\scriptsize[$+$15, $+$48]}$^{**}$ \\
+\addlinespace
+Long: day by day $-$ one call, single agent & $+$57\,{\scriptsize[$+$46, $+$68]}$^{***}$ & $+$86\,{\scriptsize[$+$78, $+$94]}$^{***}$ & $+$88\,{\scriptsize[$+$79, $+$94]}$^{***}$ & $+$57\,{\scriptsize[$+$46, $+$68]}$^{***}$ \\
+Long: day by day $-$ one call, team & $+$46\,{\scriptsize[$+$33, $+$58]}$^{***}$ & $+$65\,{\scriptsize[$+$53, $+$78]}$^{***}$ & $+$82\,{\scriptsize[$+$74, $+$89]}$^{***}$ & $+$46\,{\scriptsize[$+$33, $+$58]}$^{***}$ \\
+Long: team $-$ single, both one call & $-$3\,{\scriptsize[$-$17, $+$11]} & $+$7\,{\scriptsize[$-$6, $+$19]} & $+$7\,{\scriptsize[$-$6, $+$19]} & $-$3\,{\scriptsize[$-$17, $+$11]} \\
+\addlinespace
+Long: all days in one call $-$ whole plan & $+$49\,{\scriptsize[$+$39, $+$58]}$^{***}$ & $+$72\,{\scriptsize[$+$61, $+$82]}$^{***}$ & $+$74\,{\scriptsize[$+$62, $+$83]}$^{***}$ & $+$49\,{\scriptsize[$+$39, $+$58]}$^{***}$ \\
+Long: with reset $-$ one conversation & $+$1\,{\scriptsize[$-$4, $+$7]} & $+$1\,{\scriptsize[$-$4, $+$7]} & $+$0\,{\scriptsize[$-$4, $+$4]} & $+$1\,{\scriptsize[$-$4, $+$7]} \\
+Long: departure-day sentence $-$ one call & $+$38\,{\scriptsize[$+$24, $+$50]}$^{***}$ & $+$65\,{\scriptsize[$+$53, $+$78]}$^{***}$ & $+$67\,{\scriptsize[$+$54, $+$79]}$^{***}$ & $+$38\,{\scriptsize[$+$24, $+$50]}$^{***}$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
