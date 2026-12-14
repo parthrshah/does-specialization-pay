@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14 18:55 UTC",
+ "generated": "2026-12-14 19:03 UTC",
  "source": "part1_tripmate/experiments/results: results_regraded.csv + results_rq5_regraded.csv + results_rq6_regraded.csv (Llama: RQ1, RQ4, RQ5; Claude Haiku: RQ1L, RQ5, RQ6; corrected grader)",
  "rule": "Derive the prototype's routing policy from the TripMate experiment results.\n\nRule (fixed before looking at RQ4 results, see docs/bridge_preregistration.md):\n* Candidates: the equal-compute designs (pipeline, hub, single, single_dbd). Budget-sweep arms\n  (single_2.5x, single_5x) use more compute and are never recommended by default.\n* Medium and hard tiers: pool both tiers (20 runs per design and model) and pick the design\n  with the highest valid-plan rate; ties go to the design with fewer tokens per run. The decision uses\n  the benchmark trips that every candidate ran (paired); held-out (RQ5) and long (RQ6) trips are\n  reported as additional evidence.\n* Easy tier: every design is near ceiling, so pick the cheapest design whose valid-plan rate\n  is within 5 points of the best.",
  "fallback_rationale": "No TripMate evidence for this model, so the router uses the single agent, which led every team in the controlled Part 2 study (TravelPlanner, Claude).",
