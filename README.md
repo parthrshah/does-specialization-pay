@@ -4,7 +4,7 @@
 **Team 46** · Parth R. Shah, Mayura Zadane, Ashish Jaiswal · CS 6180 Generative AI, Khoury College of Computer
 Sciences, Northeastern University · supervised by Prof. Ryan Rad · December 2026
 
-📄 **Course report:** [`paper/main.pdf`](paper/main.pdf) (NeurIPS template, IEEE-style numbered references, 12 pages plus one appendix page of figures, 14 figures and 6 tables, answer-first structure) · 📚 **Extended manuscript:** [`paper/journal/main.pdf`](paper/journal/main.pdf) · 🧭 **Prototype:** [`prototype/`](prototype/) ·
+📄 **Course report:** [`paper/main.pdf`](paper/main.pdf) (NeurIPS template, IEEE-style numbered references, 13 pages, 14 figures and 6 tables, answer-first structure) · 📚 **Extended manuscript:** [`paper/journal/main.pdf`](paper/journal/main.pdf) · 🧭 **Prototype:** [`prototype/`](prototype/) ·
 🔬 **Data:** every run, plan and grade is in this repository
 
 ---

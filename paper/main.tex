@@ -207,6 +207,12 @@ RQ3 & Does one planted false fact reach the plan? & pipeline, check points off o
 \end{tabular}}
 \end{table}
 
+\begin{figure}[t]
+\centering
+\resizebox{\linewidth}{!}{\input{journal/figs/arch}}
+\caption{\textbf{How the equal-compute rule is enforced and every result is reproduced.} Inputs are frozen before a run; the model client counts every token and enforces the caps before each call; every plan is saved with its usage record, graded (four TripMate graders, the official TravelPlanner evaluator, an LLM judge on a sample) and analysed by the scripts that also write the tables and figures.}
+\label{fig:arch}
+\end{figure}
 
 % =====================================================================
 \section{Experimental Results and Discussion}
@@ -226,6 +232,13 @@ RQ3 & Does one planted false fact reach the plan? & pipeline, check points off o
   \includegraphics[width=0.84\linewidth]{figures/cf_regimes.pdf}
   \caption{\textbf{The verdict flips with the regime.} Team minus single agent (valid or passed plans, points) with 95\% bootstrap CIs over tasks (TripMate: 15 tasks $\times$ 2 repeats; TravelPlanner: 180 queries). Grey rows: Part~2. \dag\ post hoc, output caps $\times3$.}
   \label{fig:regimes}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.9\linewidth]{figures/cf_tplength.pdf}
+  \caption{\textbf{On TravelPlanner the single agent's lead grows with trip length.} Final pass rate by trip length with 95\% CIs (60 queries per point; exploratory, not pre-specified).}
+  \label{fig:tplength}
 \end{figure}
 
 \input{tables/tab_main}
@@ -266,6 +279,13 @@ RQ3 & Does one planted false fact reach the plan? & pipeline, check points off o
   \includegraphics[width=0.95\linewidth]{figures/cf_chunks.pdf}
   \caption{\textbf{One dedicated call for the days captures most of the gain.} Single agent, Claude Haiku~5.5, 24 long trips. (a) Valid plans and last-day compliance against the number of days written per call after a skeleton call; band: Wilson 95\% CI of the strict rate. Right of the dashed lines: three days per call inside one conversation (no context reset), and the whole plan in one call. (b) Tokens per plan.}
   \label{fig:chunks}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.95\linewidth]{figures/cf_cost.pdf}
+  \caption{\textbf{The most valid designs are also among the cheapest.} (a) TripMate long trips, Claude Haiku~5.5: dedicated-call designs with five or more days per call are cheaper and more often valid than every one-call design. (b) TravelPlanner: final pass rate (95\% CIs) against cost per plan.}
+  \label{fig:cost}
 \end{figure}
 
 
@@ -371,26 +391,5 @@ For builders (Fig.~\ref{fig:decision}): one agent that self-reviews within the b
 \textbf{RQ6b, RQ7--RQ11} (Amendments 6--8): each written before its runs; cost caps respected; the day-level analysis is exploratory.
 \textbf{Day-by-day tokens 1.27$\times$ the pipeline}: above the $1.25\times$ rule; reported next to arms that stay inside it.
 \textbf{Stricter graders, LLM judge}: post-hoc audit; sensitivity analyses only.
-
-\section{Additional figures}
-\label{app:figs}
-\begin{figure}[h]
-\centering
-\resizebox{\linewidth}{!}{\input{journal/figs/arch}}
-\caption{\textbf{How the equal-compute rule is enforced and every result is reproduced.} Inputs are frozen before a run; the model client counts every token and enforces the caps before each call; every plan is saved with its usage record, graded (four TripMate graders, the official TravelPlanner evaluator, an LLM judge on a sample) and analysed by the scripts that also write the tables and figures.}
-\label{fig:arch}
-\end{figure}
-\begin{figure}[h]
-  \centering
-  \includegraphics[width=0.9\linewidth]{figures/cf_tplength.pdf}
-  \caption{\textbf{On TravelPlanner the single agent's lead grows with trip length.} Final pass rate by trip length with 95\% CIs (60 queries per point; exploratory, not pre-specified).}
-  \label{fig:tplength}
-\end{figure}
-\begin{figure}[h]
-  \centering
-  \includegraphics[width=0.95\linewidth]{figures/cf_cost.pdf}
-  \caption{\textbf{The most valid designs are also among the cheapest.} (a) TripMate long trips, Claude Haiku~5.5: dedicated-call designs with five or more days per call are cheaper and more often valid than every one-call design. (b) TravelPlanner: final pass rate (95\% CIs) against cost per plan.}
-  \label{fig:cost}
-\end{figure}
 
 \end{document}
